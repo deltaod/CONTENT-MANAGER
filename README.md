@@ -1,40 +1,56 @@
 # DealDock content manager
 
-DealDock's own content system, kept separate from the multi-client VIDEO EDITOR workspace.
+DealDock's own content system, in one repo. It serves **DealDock only**. Anyone on the DealDock team can clone it, run one setup command, then plan, research, write and design carousels, and build, render and sound-check Reels, with nothing else installed or linked.
+
+## First run
+
+You need **Node.js 20+**, **Python 3.11+** and **ffmpeg** (with ffprobe) on the PC. Then:
+
+```
+git clone https://github.com/deltaod/CONTENT-MANAGER.git
+cd CONTENT-MANAGER
+python content-head/tools/setup.py
+```
+
+Setup checks those three tools, runs `npm ci` in `video-studio/`, installs `requirements.txt`, copies the skills and agents into `.claude/` and creates the working folders (`folders.py init`, then `check`). It is safe to run again. `python content-head/tools/setup.py --check` only reports what is missing; `--heavy` also installs speech-to-text, voice separation and OCR (large downloads, optional).
+
+Not in the repo, by design: the voice-over MP3s (the team records or supplies them) and any API keys or bot tokens (set them as environment variables on the PC that needs them).
+
+Open a chat in this folder and talk normally: "what's pending", "give me Instagram content", "make a Reel about net terms". Claude uses `dealdock-content-head`.
 
 ## Folders
+The fixed layout is in [FOLDERS.md](FOLDERS.md) (generated from `content-head/folders.json`). `python content-head/tools/folders.py check` must report 0 problems. In short:
 ```
-DEALDOCK CONTENT MANAGER/
-  CLAUDE.md          rules for every chat opened here
-  content-head/      the engine, DealDock-only
-    skills/          dealdock-content-head (router), dealdock-content-radar, dealdock-idea-bank,
-                     dealdock-script-writer, dealdock-make-video, dealdock-publish-pack, dealdock-repurpose,
-                     dealdock-analytics-review, dealdock-content-research, dealdock-brand-setup
-    agents/          dealdock-trend-scout, -content-auditor, -fact-checker, -audience-panel, -data-analyst, -competitor-watch
-    playbooks/       workflow, scoring, formats-and-hooks, rules, video-styles, sound-check, content-dna
-    platforms/       instagram/ linkedin/ x/
-    templates/brand/ blank strategy files
-    tools/           status.py, sound_check.py, install-dealdock.ps1
-  brands/dealdock/   CLIENT.md, client.json, strategy/, platforms/, plan/, pieces/, analytics/, research/, brand/
-  video-code/        DealDock's video code (Remotion), linked into VIDEO EDITOR/motion-studio/src/clients/dealdock
-  video-assets/      DealDock's runtime assets, linked into VIDEO EDITOR/motion-studio/public/clients/dealdock
-  VIDEO/DealDock/    your side: _STATUS.md, _Content/, projects, _Archive/
-  VIDEO/_Inbox/      unsorted drops
+CLAUDE.md, SKILL.md   rules and entry point for every chat opened here
+content-head/         the engine: skills, agents, playbooks, platforms, templates, tools
+brands/dealdock/      CLIENT.md, client.json, strategy/, platforms/, plan/, pieces/, analytics/, research/, brand/
+skills/reg*/          REG: DealDock's image and carousel design skills
+video-studio/         the Remotion project that renders DealDock videos (npm ci installs it)
+video-code/           DealDock's video code, one folder per video
+video-assets/         runtime assets for those videos (voice, music, sfx, images)
+VIDEO/DealDock/       your side: _STATUS.md, _Content/, one folder per video, _Archive/
 ```
 
 ## Image design (REG)
-`skills/reg` and `skills/reg-carousel` hold DealDock's saved design styles, their reference images and the carousel planner. `dealdock-image-post` uses them for every carousel and image post. Tests: `python -m pytest skills/reg/scripts/test_prepare_plan.py`. A finished example is in `examples/usage-rights/`.
+`skills/reg` and `skills/reg-carousel` hold DealDock's saved design styles, their reference images and the carousel planner. `dealdock-image-post` uses them for every carousel and image post. A finished example is in `examples/usage-rights/`.
 
-## How to use it
-Talk normally in any chat: "what's pending", "give me Instagram content", "voice for G5 is done", "posted <link>", "check my Insights". Claude uses `dealdock-content-head`, which always means DealDock and asks only which platforms.
+## Video
+`dealdock-make-video` runs the whole Reel routine: script with 3 hooks, the team's voice-over, style picks, build in `video-studio/`, render, sound check, delivery. Rules: `content-head/playbooks/video-rules.md`. Allowed styles: `content-head/playbooks/video-styles.md`. Render: `python content-head/tools/render_video.py <CompositionId> --name "<Name>" --version v1`.
 
 ## The flow
-radar → pick (scored /35) → script with 3 hooks → fact-checker + audience-panel → your voice-over → build (VIDEO EDITOR tools) → **sound check** → publish pack → you post → analytics → back into the radar.
+radar → pick (scored /35) → script with 3 hooks → fact-checker + audience-panel → your voice-over → style picks → build → **sound check** → publish pack → you post → analytics → back into the radar.
+
+## Tests
+```
+python -m unittest discover -s skills/reg/scripts
+python -m unittest discover -s content-head/tools/tests -p "test_folders.py"
+cd video-studio && npm run typecheck
+```
 
 ## Memory (plain files)
 - `brands/dealdock/plan/content-dna.csv`: every piece tagged, to catch near-repeats.
 - `brands/dealdock/strategy/rejected-and-preferences.md`: every "no" and "always do it this way".
 - `brands/dealdock/analytics/experiments.md`: A/B tests before posting, results after.
 
-## Other clients
-They stay in `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR`. Nothing here is shared with them.
+## Scope
+This repo is DealDock-only. Nothing from any other brand or client belongs here.

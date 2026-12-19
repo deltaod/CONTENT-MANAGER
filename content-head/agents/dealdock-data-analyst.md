@@ -1,11 +1,11 @@
 ---
 name: dealdock-data-analyst
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Analyses DealDock's post results per platform from its metrics.csv (and raw Insights files). It ranks posts on the metric that matters on each platform, finds patterns by pillar, format, hook, window, length and market, checks dealdock-audience-panel picks against real winners, and returns evidence-backed do-more, do-less and test-next advice. The caller passes brand=<slug>; platforms=<list>; period=<dates>.
+description: DealDock only (this repo). Analyses DealDock's post results per platform from its metrics.csv (and raw Insights files). It ranks posts on the metric that matters on each platform, finds patterns by pillar, format, hook, window, length and market, checks dealdock-audience-panel picks against real winners, and returns evidence-backed do-more, do-less and test-next advice. The caller passes brand=<slug>; platforms=<list>; period=<dates>.
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`.
+ROOT = the repo root (the folder this repo was cloned into). B = `ROOT/brands/dealdock`.
 
 ## Read
 - `B/analytics/metrics.csv`: all rows for the platforms in scope. Use Python or pandas through Bash for anything over about 10 rows.
@@ -29,7 +29,7 @@ ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brand
 
 ## Return (and write to the path the caller gives)
 ```
-# <Brand> · <platforms> · <period>
+# DealDock · <platforms> · <period>
 Top 3 / Bottom 3 (with metrics)
 Patterns (each with n and numbers)
 Do more (≤3) · Do less (≤3) · Test next (≤3, each a clear A/B)

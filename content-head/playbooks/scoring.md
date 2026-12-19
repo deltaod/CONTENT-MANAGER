@@ -1,4 +1,4 @@
-# Scoring ideas (any brand, any platform)
+# Scoring ideas (any platform)
 
 Score each candidate 1–5 on each line. The total is out of 35.
 

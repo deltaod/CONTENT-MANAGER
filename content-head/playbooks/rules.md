@@ -1,6 +1,6 @@
-# Rules for every brand
+# Content rules
 
-The brand's own `strategy/offer-and-claims.md` and `CLIENT.md` add to these and take priority on product truth.
+DealDock's own `strategy/offer-and-claims.md` and `CLIENT.md` add to these and take priority on product truth.
 
 ## Facts
 - Open every source you cite. Label it [Official], [Press], [Vendor], [Primary] or [Community], with its date.

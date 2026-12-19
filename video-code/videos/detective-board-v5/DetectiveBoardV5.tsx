@@ -257,7 +257,7 @@ export const DetectiveBoardV5: React.FC = () => {
         <Head t={t} x={P4} top={300} l1="Payment late?" l2="Follow up that day." w1={evenWords("Payment late?", 27.4)} w2={evenWords("Follow up that day.", 28.15)} />
         <MsgCard t={t} at={29.2} x={P4 + 70} y={600} />
         <div style={{ position: "absolute", left: P4, width: PANEL - 150, top: 1130, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: easeOut((t - 32.0) / 0.4), zIndex: 6 }}>
-          <Img src={staticFile("clients/dealdock/character/dealdock-logo.svg")} style={{ width: 74, height: 74, background: "#fff", borderRadius: 16, padding: 9 }} />
+          <Img src={staticFile("character/dealdock-logo.svg")} style={{ width: 74, height: 74, background: "#fff", borderRadius: 16, padding: 9 }} />
           <div style={{ fontFamily: inter, fontWeight: 800, fontSize: 48, color: "#fff", textShadow: "0 4px 14px rgba(0,0,0,0.4)" }}>DealDock</div>
         </div>
       </div>

@@ -1,11 +1,11 @@
 ---
 name: dealdock-competitor-watch
-description: 'DealDock only (the DEALDOCK CONTENT MANAGER workspace). Studies DealDock''s competitors and peer accounts on the platforms in scope, covering what they posted recently, which posts beat their own normal, which formats and hooks they use, and the gaps the brand can own. It updates the brand''s competitors.md. The caller passes brand, platforms.'
+description: 'DealDock only (this repo). Studies DealDock''s competitors and peer accounts on the platforms in scope, covering what they posted recently, which posts beat their own normal, which formats and hooks they use, and the gaps the brand can own. It updates the brand''s competitors.md. The caller passes brand, platforms.'
 tools: WebSearch, WebFetch, Read, Grep, Glob, Write
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`.
+ROOT = the repo root (the folder this repo was cloned into). B = `ROOT/brands/dealdock`.
 
 ## Read
 - `B/strategy/competitors.md`: the accounts to watch.
@@ -24,7 +24,7 @@ If `competitors.md` is empty, find 5–8 candidates for each platform in scope: 
 - Update the table in `B/strategy/competitors.md` (Account | Platform | Why we watch | What works for them | Last checked).
 - Return:
   ```
-  # Competitor watch: <Brand> · <platforms> · YYYY-MM-DD
+  # Competitor watch: DealDock · <platforms> · YYYY-MM-DD
   Per platform: 3 things working for others (with examples and dates)
   Gaps nobody covers well (our openings): 3–5
   Formats to try (structure only): 2–3

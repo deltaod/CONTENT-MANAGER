@@ -1,11 +1,11 @@
 ---
 name: dealdock-publish-pack
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Turn a finished piece for DealDock into a ready-to-post pack for the platform in scope, so the user only copies and posts. A pack has the slot and time, the caption or post text, first comment, alt text, tags, labels, the platform's settings checklist and after-posting steps. It also updates the calendar and the ideas log. Use for "/dealdock-publish-pack <piece>", "get this ready to post on Instagram", "post pack", "what do I post today".
+description: DealDock only (this repo). Turn a finished piece for DealDock into a ready-to-post pack for the platform in scope, so the user only copies and posts. A pack has the slot and time, the caption or post text, first comment, alt text, tags, labels, the platform's settings checklist and after-posting steps. It also updates the calendar and the ideas log. Use for "/dealdock-publish-pack <piece>", "get this ready to post on Instagram", "post pack", "what do I post today".
 ---
 
 # /dealdock-publish-pack
 
-Start with the scope from the dealdock-content-head router. Use one brand and the platform(s) named. If none is named, use the platform the piece was made for. B = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\brands\dealdock`; CH = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\content-head`.
+Start with the scope from the dealdock-content-head router. Use  the platform(s) named. If none is named, use the platform the piece was made for. B = `ROOT/brands/dealdock`; CH = `ROOT/content-head`.
 
 **Input:** a folder in `B/pieces/`, or "next" (the oldest piece that's built or checked but not posted).
 
@@ -32,7 +32,7 @@ If anything fails, stop and list the fixes.
 
 ## 2. Write `post-pack-<platform>.md` in the piece folder
 ```
-# Post pack: <title> · <Brand> · <Platform>
+# Post pack: <title> · DealDock · <Platform>
 Status: ready to post · Market: … · Slot: <Day DD Mon>, <window> = <time tz1> (<time tz2>) · Urgency: … · Funnel: …
 File: <path> · Length/size: … · Cover/thumbnail: …
 
@@ -46,7 +46,7 @@ File: <path> · Length/size: … · Cover/thumbnail: …
 ## After posting (first hour): reply to every comment; paste them into chat for drafts
 ## Done when: tell Claude "posted <date> <link>"
 ```
-Copy the pack (and the media file, if small) to `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\VIDEO\DealDock\_Content\2 Ready to Post\<Platform>\<YYYY-MM-DD>_<slug>\`.
+Copy the pack (and the media file, if small) to `ROOT/VIDEO/DealDock/_Content/2 Ready to Post/<Platform>/<YYYY-MM-DD>_<slug>/`.
 
 For video: export a cover frame at the most readable moment with ffmpeg (`ffmpeg -ss <t> -i video.mp4 -frames:v 1 -q:v 2 cover.jpg`), then send it to the user with SendUserFile.
 
@@ -58,7 +58,7 @@ For video: export a cover frame at the most readable moment with ffmpeg (`ffmpeg
   - a new row in `B/analytics/metrics.csv` (numbers blank until the analytics review)
   - DNA rows for the piece: status `posted`; an experiment row for it: Confidence `running`, with the posted date
   - move the pack folder from `2 Ready to Post/<Platform>/` to `_Content/_Archive/posted/`
-  - run `python CH/tools/status.py <slug>`
+  - run `python CH/tools/status.py`
 
 ## 4. Report (short)
 The slot, the post-text block, the first comment and the settings to tick. Claude never posts.

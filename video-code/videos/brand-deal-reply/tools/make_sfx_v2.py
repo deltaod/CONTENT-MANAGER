@@ -1,6 +1,6 @@
 """Extra original synthesized effects for the motion graphics only version (v2).
 whip, glitch, sparkle, bell, swoosh-up, swoosh-down, plane, tap, rumble.
-Run with the media-reader venv python. Writes to public/... and archives to assets/audio/sfx.
+Run with python (needs numpy and ffmpeg). Output goes to video-assets/brand-deal-reply/.
 """
 import shutil
 import wave
@@ -9,9 +9,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent.parent
-ROOT = HERE.parents[5]
-PUB = ROOT / "motion-studio" / "public" / "clients" / "dealdock" / "brand-deal-reply" / "sfx"
-ARCH = HERE / "assets" / "audio" / "sfx"
+ROOT = HERE.parents[2]  # repo root
+PUB = ROOT / "video-assets" / "brand-deal-reply" / "sfx"
 SR = 48000
 rng = np.random.default_rng(11)
 
@@ -82,9 +81,8 @@ fx["tap"] = (np.sin(2 * np.pi * 1800 * tp) * np.exp(-tp * 90) * 0.5 + onepole(rn
 rb = t(1.2)
 fx["rumble"] = onepole(rng.standard_normal(len(rb)), 140) * np.minimum(1, rb / 0.3) * np.exp(-np.maximum(rb - 0.4, 0) * 4) * 3.0
 
-ARCH.mkdir(parents=True, exist_ok=True)
+PUB.mkdir(parents=True, exist_ok=True)
 for k, x in fx.items():
     x = x / max(1e-6, np.max(np.abs(x))) * 0.8
     save(PUB / f"{k}.wav", x)
-    shutil.copy(PUB / f"{k}.wav", ARCH / f"{k}.wav")
 print("wrote", ", ".join(fx))

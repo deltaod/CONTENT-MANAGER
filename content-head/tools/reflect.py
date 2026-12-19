@@ -26,7 +26,8 @@ PITFALLS = os.path.join(ROOT, "content-head", "playbooks", "pitfalls.md")
 CLAUDE_MD = os.path.join(ROOT, "CLAUDE.md")
 PROPOSALS = os.path.join(B, "notes", "lessons", "proposals")
 PREFS_FILE = os.path.join(B, "strategy", "rejected-and-preferences.md")
-MEMORY_DIR = r"C:/Users/Nahush Patel/.claude/projects/C--Users-Nahush-Patel-Desktop-DEALDOCK-CONTENT-MANAGER/memory"
+# Where Claude Code keeps this project's memory notes. Set DEALDOCK_MEMORY_DIR to the real folder on the PC that runs the reflect job.
+MEMORY_DIR = os.environ.get("DEALDOCK_MEMORY_DIR") or os.path.join(ROOT, ".claude", "memory")
 TAGS = ("pitfall", "edge_case", "tool_fix", "preference", "brand_rule")
 PITFALL_CAP = 150
 

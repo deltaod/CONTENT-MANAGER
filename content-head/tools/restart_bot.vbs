@@ -10,4 +10,5 @@ For Each p In wmi.ExecQuery("SELECT * FROM Win32_Process WHERE Name LIKE 'python
 Next
 WScript.Sleep 5000
 Set sh = CreateObject("WScript.Shell")
-sh.Run "wscript.exe ""C:\Users\Nahush Patel\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\DealDock Telegram Bot.vbs""", 0, False
+startup = sh.ExpandEnvironmentStrings("%APPDATA%") & "\Microsoft\Windows\Start Menu\Programs\Startup\DealDock Telegram Bot.vbs"
+sh.Run "wscript.exe """ & startup & """", 0, False

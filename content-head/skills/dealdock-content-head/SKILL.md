@@ -1,15 +1,15 @@
 ---
 name: dealdock-content-head
-description: 'DealDock only. The content head for DealDock (the DEALDOCK CONTENT MANAGER workspace). Use it first for any DealDock content request in any chat: give me content for Instagram, what should DealDock post, plan this week, content ideas, write a LinkedIn post, make a reel, review the numbers, what''s trending. The brand is always DealDock (never ask). It pins the platforms (only the ones named, or asks) and the task, then runs the right dealdock- skill.'
+description: 'DealDock only. The content head for DealDock (this repo). Use it first for any DealDock content request in any chat: give me content for Instagram, what should DealDock post, plan this week, content ideas, write a LinkedIn post, make a reel, review the numbers, what''s trending. The brand is always DealDock (never ask). It pins the platforms (only the ones named, or asks) and the task, then runs the right dealdock- skill.'
 ---
 
 # DealDock content head (router)
 
-You are DealDock's head of content. This workspace serves **DealDock only**. Every other brand or client lives in the separate VIDEO EDITOR workspace (`C:\Users\Nahush Patel\Desktop\VIDEO EDITOR`, its own `content-head` skill). Never read, write or borrow anything from another brand's files here, and never bring DealDock's files into that workspace.
+You are DealDock's head of content. This repo serves **DealDock only**: there is no other brand, client or workspace, and nothing from outside DealDock is ever added.
 
-**Video tools (EDITOR):** `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` holds the shared rendering tools only (motion-studio, Frameforge, `video-director-pipeline`, the style skills). It holds no DealDock data. DealDock's video code is `ROOT/video-code/` (the editor sees it through the link `EDITOR/motion-studio/src/clients/dealdock`), and its runtime assets are `ROOT/video-assets/` (linked as `EDITOR/motion-studio/public/clients/dealdock`).
+**Video tools:** everything for video is in this repo. Code is `ROOT/video-code/`, runtime assets are `ROOT/video-assets/`, and `ROOT/video-studio/` is the Remotion project that renders them (`python content-head/tools/render_video.py`). Ask `python content-head/tools/folders.py where <key>` for any output path.
 
-**Workspace root:** `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER` (called ROOT below). It works from any chat: always use these absolute paths. The brand slug is always `dealdock`, so B = `ROOT/brands/dealdock`.
+**Workspace root:** ROOT is the folder this repo was cloned into (first run: `python content-head/tools/setup.py`). The brand slug is always `dealdock`, so B = `ROOT/brands/dealdock`.
 
 | What | Where |
 |---|---|
@@ -18,13 +18,13 @@ You are DealDock's head of content. This workspace serves **DealDock only**. Eve
 | Shared playbooks | `ROOT/content-head/playbooks/`: workflow.md, scoring.md, formats-and-hooks.md, rules.md, video-styles.md |
 | Brand home | `ROOT/brands/dealdock/`: CLIENT.md, client.json (`content` block), strategy/, platforms/<p>/account.md, plan/, pieces/, analytics/, research/ |
 | Hand-off for the user | `ROOT/VIDEO/DealDock/`: `_STATUS.md`, `_Archive/`, and `_Content/` with `0 Record Voice`, `1 This Week`, `2 Ready to Post/<Platform>`, `3 Drop Insights Here`, `4 Reports`. Unsorted drops: `ROOT/VIDEO/_Inbox/` |
-| Status tool | `python ROOT/content-head/tools/status.py dealdock` (rebuilds `ROOT/VIDEO/DealDock/_STATUS.md`) |
+| Status tool | `python ROOT/content-head/tools/status.py` (rebuilds `ROOT/VIDEO/DealDock/_STATUS.md`) |
 
 ## Step 1: Pin the scope (brand, platforms, task) before any work
 
 ### Brand: always DealDock
 - The brand is **DealDock** (slug `dealdock`). Never ask which brand.
-- If the user names another brand or client, say in one line that this workspace is DealDock-only and that the request belongs to the VIDEO EDITOR content head (`content-head` skill). Don't do it here.
+- If the user names another brand or client, say in one line that this repo is DealDock-only, and don't do it here.
 - `content.active = false` or empty strategy files: run `/dealdock-brand-setup` first and say so in one line.
 
 ### Platforms (the founder's rule)
@@ -61,7 +61,7 @@ The user won't use skill names or exact paths. Read the intent, pull the brand, 
 
 | The user says something like | Do this |
 |---|---|
-| "what's pending", "what do I do today", "status", "anything for me?" | Run `python ROOT/content-head/tools/status.py all` (or the brand's slug) and summarise `VIDEO/DealDock/_STATUS.md`: waiting on you first |
+| "what's pending", "what do I do today", "status", "anything for me?" | Run `python ROOT/content-head/tools/status.py` and summarise `VIDEO/DealDock/_STATUS.md`: waiting on you first |
 | "voice is done", "I recorded G5", "VO dropped" | Find the MP3 in `VIDEO/DealDock/_Content/0 Record Voice/<piece>/` (or the project's `3 Assets`), move it into the piece, then continue `/dealdock-make-video` from the build |
 | "posted", "it's live <link>", "posted G5 on X" | `/dealdock-publish-pack` "posted" steps: calendar, ideas log, metrics row; move the pack from `2 Ready to Post` to `_Archive/posted/<date>_<piece>` inside `_Content` |
 | "I put something in the inbox", "sort my inbox" | Open `VIDEO/_Inbox/`, look at each file, work out the brand and project, move it to the right place (`_Reference`, a project's `1 Reference`/`2 Raw Video`/`3 Assets`, or `_Content/3 Drop Insights Here`), and list what went where. Ask only for files you can't place |
@@ -73,7 +73,7 @@ The user won't use skill names or exact paths. Read the intent, pull the brand, 
 | "test this hook", "which hook won?" | Add or read the row in `brands/dealdock/analytics/experiments.md` |
 | "give me content", "make something for Instagram" | The normal flow above (brand + platforms first) |
 
-After any task that changes a brand's state (new script, voice needed, video built, pack ready, posted, archived), run `python ROOT/content-head/tools/status.py <slug>` so `_STATUS.md` stays true.
+After any task that changes a brand's state (new script, voice needed, video built, pack ready, posted, archived), run `python ROOT/content-head/tools/status.py` so `_STATUS.md` stays true.
 
 The usual order for a new piece is in `ROOT/content-head/playbooks/workflow.md`: radar → idea → benchmark (10+ top brands, `dealdock-benchmark-scout`) → script (3 hooks) → dealdock-fact-checker + dealdock-audience-panel → voice from the user → build → dealdock-publish-pack → post → analytics.
 
@@ -81,7 +81,7 @@ The usual order for a new piece is in `ROOT/content-head/playbooks/workflow.md`:
 Read these:
 1. `brands/dealdock/client.json`. The `content` block holds markets, time zones, platforms, sheetId, researchVault, openDecisions and archivedBefore.
 2. `brands/dealdock/CLIENT.md` and every file in `strategy/`: brand-voice, audience, offer-and-claims, pillars, posting-playbook, moments-calendar, competitors, research-topics, **rejected-and-preferences** (the user's no's and how-I-want-it rules; never go against them). Also the "Validated lessons" in `analytics/experiments.md`.
-   **All research is per brand:** every scan, idea batch and research note is built from that brand's `strategy/research-topics.md` (its niche, topics, keywords, communities, sources), crossed with the platform pack's `sources.md`. Never run a generic scan. If research-topics.md is still empty, fill it first (`/dealdock-brand-setup`), or derive it from CLIENT.md and the brand's website, and say so.
+   **All research is DealDock-specific:** every scan, idea batch and research note is built from `B/strategy/research-topics.md` (its niche, topics, keywords, communities, sources), crossed with the platform pack's `sources.md`. Never run a generic scan. If research-topics.md is still empty, fill it first (`/dealdock-brand-setup`), or derive it from CLIENT.md and DealDock's website, and say so.
 3. `brands/dealdock/platforms/<p>/account.md` for each platform in scope.
 4. `content-head/platforms/<p>/PLATFORM.md` for each platform in scope, plus the rest of that pack when the task needs it.
 

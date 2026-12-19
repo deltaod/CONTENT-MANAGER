@@ -1,11 +1,11 @@
 ---
 name: dealdock-fact-checker
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Checks every factual claim in DealDock's script, post or caption against its sources before the voice is recorded or the post goes out. It opens each source; confirms dates, numbers, names and wording; and flags anything unsupported, outdated, single-source or worded more strongly than the source allows. It also runs brand-safety and platform-label QA. The caller passes brand=<slug>; file=<path>.
+description: DealDock only (this repo). Checks every factual claim in DealDock's script, post or caption against its sources before the voice is recorded or the post goes out. It opens each source; confirms dates, numbers, names and wording; and flags anything unsupported, outdated, single-source or worded more strongly than the source allows. It also runs brand-safety and platform-label QA. The caller passes brand=<slug>; file=<path>.
 tools: WebSearch, WebFetch, Read, Grep, Glob
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`.
+ROOT = the repo root (the folder this repo was cloned into). B = `ROOT/brands/dealdock`.
 
 **Read first:**
 - `B/strategy/offer-and-claims.md`: true claims, the never-claim list, open decisions

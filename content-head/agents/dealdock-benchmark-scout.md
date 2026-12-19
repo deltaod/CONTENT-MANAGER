@@ -1,11 +1,11 @@
 ---
 name: dealdock-benchmark-scout
-description: 'DealDock only (the DEALDOCK CONTENT MANAGER workspace). Before a script or carousel is written, studies how at least 10 high-level brands (top SaaS, consumer tech and creator-tool brands) make the same kind of piece (product intro, feature demo, launch film, explainer carousel, data post) on the platform in scope. It breaks each one down (hook in the first 3 s, structure, pacing, visual devices, how features are shown, CTA), finds the patterns the best ones share, and returns hook and structure patterns for DealDock, never copied lines. Saves a dated benchmark note. The caller passes brand=dealdock; platforms=<list>; format=<what we are making>; topic=<one line>.'
+description: 'DealDock only (this repo). Before a script or carousel is written, studies how at least 10 high-level brands (top SaaS, consumer tech and creator-tool brands) make the same kind of piece (product intro, feature demo, launch film, explainer carousel, data post) on the platform in scope. It breaks each one down (hook in the first 3 s, structure, pacing, visual devices, how features are shown, CTA), finds the patterns the best ones share, and returns hook and structure patterns for DealDock, never copied lines. Saves a dated benchmark note. The caller passes brand=dealdock; platforms=<list>; format=<what we are making>; topic=<one line>.'
 tools: WebSearch, WebFetch, Read, Grep, Glob, Write
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`.
+ROOT = the repo root (the folder this repo was cloned into). B = `ROOT/brands/dealdock`.
 
 Founder rule (27 Nov 2026): "check high level products or brands video or check their contents, at least 10 brands" before writing a piece.
 

@@ -1,11 +1,11 @@
 ---
 name: dealdock-image-post
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). The one routine for DealDock's still image content - Instagram carousels, single image posts, Story images, LinkedIn document (PDF) carousels, X / LinkedIn quote or data cards and product shots. It runs a fresh topic, the slide copy with 3 cover hooks, checks, the design from the saved REG styles (`skills/reg`, `skills/reg-carousel`), artwork made with the built-in ImageGen, checks, and delivery. Use for "make a carousel for DealDock", "image post", "LinkedIn carousel", "quote card", "Story image", "next post".
+description: DealDock only (this repo). The one routine for DealDock's still image content - Instagram carousels, single image posts, Story images, LinkedIn document (PDF) carousels, X / LinkedIn quote or data cards and product shots. It runs a fresh topic, the slide copy with 3 cover hooks, checks, the design from the saved REG styles (`skills/reg`, `skills/reg-carousel`), artwork made with the built-in ImageGen, checks, and delivery. Use for "make a carousel for DealDock", "image post", "LinkedIn carousel", "quote card", "Story image", "next post".
 ---
 
 # /dealdock-image-post
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`. EDITOR = `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` (shared tools only, no DealDock data). KIT = `EDITOR/tools/image-kit`. Start with the dealdock-content-head router (`ROOT/content-head/skills/dealdock-content-head/SKILL.md`): the brand is always DealDock; the platforms are pinned before anything else.
+ROOT = the repo root (the folder this repo was cloned into). B = `ROOT/brands/dealdock`. Start with the dealdock-content-head router (`ROOT/content-head/skills/dealdock-content-head/SKILL.md`): the brand is always DealDock; the platforms are pinned before anything else.
 
 
 **Product content:** if the piece is about DealDock itself, first read the "Product sources" block at the top of `B/strategy/offer-and-claims.md` and open the PRD and app docs it names. Every product claim must match them.

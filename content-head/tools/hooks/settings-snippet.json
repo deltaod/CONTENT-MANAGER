@@ -1,13 +1,13 @@
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "python \"C:/Users/Nahush Patel/Desktop/DEALDOCK CONTENT MANAGER/content-head/tools/hooks/session_brief.py\"", "timeout": 10 } ] }
+      { "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/content-head/tools/hooks/session_brief.py\"", "timeout": 10 } ] }
     ],
     "PreCompact": [
-      { "hooks": [ { "type": "command", "command": "python \"C:/Users/Nahush Patel/Desktop/DEALDOCK CONTENT MANAGER/content-head/tools/hooks/enqueue_reflect.py\"", "timeout": 10 } ] }
+      { "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/content-head/tools/hooks/enqueue_reflect.py\"", "timeout": 10 } ] }
     ],
     "SessionEnd": [
-      { "hooks": [ { "type": "command", "command": "python \"C:/Users/Nahush Patel/Desktop/DEALDOCK CONTENT MANAGER/content-head/tools/hooks/enqueue_reflect.py\"", "timeout": 10 } ] }
+      { "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/content-head/tools/hooks/enqueue_reflect.py\"", "timeout": 10 } ] }
     ]
   }
 }

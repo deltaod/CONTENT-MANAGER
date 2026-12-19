@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "brand": "DealDock",
+  "rules": [
+    "This repo serves DealDock only.",
+    "kind tracked = committed folder, runtime = created by `folders.py init`, never committed.",
+    "children listed = every direct child folder must be in this file. open = any child is fine.",
+    "Add a folder here and in FOLDERS.md in the same change. `python content-head/tools/folders.py docs` rewrites FOLDERS.md."
+  ],
+  "ignore": [
+    ".git",
+    ".claude",
+    ".github",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    "dist",
+    ".venv",
+    "out"
+  ],
+  "files_at_root": [
+    "CLAUDE.md",
+    "README.md",
+    "SKILL.md",
+    "FOLDERS.md",
+    "pyproject.toml",
+    "requirements.txt",
+    "setup.py",
+    "setup.sh",
+    "setup.ps1",
+    ".gitignore"
+  ],
+  "where": {
+    "code": "video-code/videos/{slug}",
+    "assets": "video-assets/{slug}",
+    "plan": "brands/dealdock/notes/plans/{slug}",
+    "piece": "brands/dealdock/pieces/{slug}",
+    "voice": "VIDEO/DealDock/_Content/0 Record Voice/{slug}",
+    "style_picks": "VIDEO/DealDock/_Content/1b Style Picks/{slug}",
+    "cover_picks": "VIDEO/DealDock/_Content/1b Cover Picks/{slug}",
+    "ready": "VIDEO/DealDock/_Content/2 Ready to Post/{platform}/{slug}",
+    "handoff": "VIDEO/DealDock/{name}",
+    "handoff_reference": "VIDEO/DealDock/{name}/1 Reference",
+    "handoff_raw": "VIDEO/DealDock/{name}/2 Raw Video",
+    "handoff_assets": "VIDEO/DealDock/{name}/3 Assets",
+    "edited": "VIDEO/DealDock/{name}/4 Edited Video",
+    "render": "video-studio/out/{slug}"
+  },
+  "folders": [
+    {
+      "path": "brands",
+      "kind": "tracked",
+      "children": "listed",
+      "purpose": "Brand files. DealDock only."
+    },
+    {
+      "path": "brands/dealdock",
+      "kind": "tracked",
+      "children": "listed",
+      "purpose": "DealDock's brand rules, strategy, plans, research and analytics."
+    },
+    {
+      "path": "brands/dealdock/analytics",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Insights exports, metrics, reports and experiments"
+    },
+    {
+      "path": "brands/dealdock/brand",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Logo, fonts and character art"
+    },
+    {
+      "path": "brands/dealdock/founder",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Founder interview questions"
+    },
+    {
+      "path": "brands/dealdock/notes",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Working notes, lessons and video plans"
+    },
+    {
+      "path": "brands/dealdock/plan",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Ideas log, weekly plans, radar, content DNA, build tracker"
+    },
+    {
+      "path": "brands/dealdock/platforms",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Per-platform playbooks, ideas pools and questions"
+    },
+    {
+      "path": "brands/dealdock/reference",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Reference reels and earlier DealDock work"
+    },
+    {
+      "path": "brands/dealdock/research",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Research reports, benchmarks and watchlists"
+    },
+    {
+      "path": "brands/dealdock/strategy",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Voice, claims, audience, pillars, preferences"
+    },
+    {
+      "path": "brands/dealdock/pieces",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "One folder per finished image post or script: YYYY-MM-DD_slug"
+    },
+    {
+      "path": "brands/dealdock/notes/plans",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Storyboard and plan files per video slug"
+    },
+    {
+      "path": "brands/dealdock/brand/characters",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Docky character art"
+    },
+    {
+      "path": "brands/dealdock/brand/font-library",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Fonts DealDock uses"
+    },
+    {
+      "path": "brands/dealdock/brand/logo",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "DealDock logo files"
+    },
+    {
+      "path": "content-head",
+      "kind": "tracked",
+      "children": "listed",
+      "purpose": "The content engine: skills, agents, playbooks, tools."
+    },
+    {
+      "path": "content-head/agents",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Subagent definitions"
+    },
+    {
+      "path": "content-head/platforms",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Platform specs: instagram, linkedin, threads, x"
+    },
+    {
+      "path": "content-head/playbooks",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Workflow, scoring, styles, sound check, rules"
+    },
+    {
+      "path": "content-head/skills",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "The dealdock- skills"
+    },
+    {
+      "path": "content-head/templates",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Blank DealDock strategy file templates, used by dealdock-brand-setup to fill gaps"
+    },
+    {
+      "path": "content-head/tools",
+      "kind": "tracked",
+      "children": "listed",
+      "purpose": "Scripts: status, checks, bot, folders"
+    },
+    {
+      "path": "content-head/tools/hooks",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Session hooks"
+    },
+    {
+      "path": "content-head/tools/tests",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Unit tests for the tools"
+    },
+    {
+      "path": "skills",
+      "kind": "tracked",
+      "children": "listed",
+      "purpose": "Image design skills: reg (single images) and reg-carousel."
+    },
+    {
+      "path": "skills/reg",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "REG: saved styles, reference images, planner, DealDock checks"
+    },
+    {
+      "path": "skills/reg-carousel",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "REG carousel entry point"
+    },
+    {
+      "path": "examples",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Finished example posts"
+    },
+    {
+      "path": "video-studio",
+      "kind": "tracked",
+      "children": "listed",
+      "purpose": "The Remotion project that builds and renders DealDock videos"
+    },
+    {
+      "path": "video-studio/src",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Studio entry: Root.tsx and shared helpers"
+    },
+    {
+      "path": "video-studio/tools",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Synthesized sound-effect library and a stand-in voice for test renders"
+    },
+    {
+      "path": "video-studio/node_modules",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Installed by setup (npm ci). Never committed."
+    },
+    {
+      "path": "video-studio/out",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Render output. Never committed."
+    },
+    {
+      "path": "video-code",
+      "kind": "tracked",
+      "children": "listed",
+      "purpose": "DealDock video source code"
+    },
+    {
+      "path": "video-code/videos",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "One folder per video: video-code/videos/<slug>/"
+    },
+    {
+      "path": "video-code/anidoodle",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Drawn-in-code art engine"
+    },
+    {
+      "path": "video-code/docky-3d",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Docky 3D renderer sources"
+    },
+    {
+      "path": "video-assets",
+      "kind": "tracked",
+      "children": "open",
+      "purpose": "Runtime assets served by video-studio: video-assets/<slug>/"
+    },
+    {
+      "path": "VIDEO",
+      "kind": "runtime",
+      "children": "listed",
+      "purpose": "The team's side. Created by setup. Not committed."
+    },
+    {
+      "path": "VIDEO/DealDock",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "DealDock hand-off: _STATUS.md, _Content/, one folder per video (where handoff), _Archive/"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content",
+      "kind": "runtime",
+      "children": "listed",
+      "purpose": "Team-facing stages"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content/0 Record Voice",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Voice-over MP3s dropped here, one folder per piece"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content/1 This Week",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "This week's pieces"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content/1b Cover Picks",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Cover options for the team to pick"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content/1b Style Picks",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Style, motion and mix picks for Reels"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content/2 Ready to Post",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Finished pieces by platform"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content/3 Drop Insights Here",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Instagram Insights exports"
+    },
+    {
+      "path": "VIDEO/DealDock/_Content/4 Reports",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Analytics reports"
+    },
+    {
+      "path": "VIDEO/DealDock/_Archive",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Old pieces"
+    },
+    {
+      "path": "VIDEO/_Inbox",
+      "kind": "runtime",
+      "children": "open",
+      "purpose": "Unsorted drops"
+    }
+  ]
+}

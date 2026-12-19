@@ -1,0 +1,4 @@
+# Python packages for the DealDock content manager (python -m pip install -r requirements.txt).
+# Needed for carousels (REG checks), video audio tools and the sound check.
+pillow>=10.0.0
+numpy>=1.26

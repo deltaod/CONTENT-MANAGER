@@ -225,7 +225,7 @@ export const DetectiveBoardSafe: React.FC = () => {
         <Stamp t={t} at={22.95} x={P3 + 100} y={900} />
         <Head t={t} x={P3} top={300} l1="Save this." l2="Get paid on time." w1={[[24.3, 24.4], [24.4, 24.58]]} w2={[[25.0, 25.18], [25.18, 25.44], [25.44, 25.64], [25.64, 25.96]]} />
         <div style={{ position: "absolute", left: P3, width: PANEL, top: 1130, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: easeOut((t - 25.6) / 0.4), zIndex: 6 }}>
-          <Img src={staticFile("clients/dealdock/character/dealdock-logo.svg")} style={{ width: 74, height: 74, background: "#fff", borderRadius: 16, padding: 9 }} />
+          <Img src={staticFile("character/dealdock-logo.svg")} style={{ width: 74, height: 74, background: "#fff", borderRadius: 16, padding: 9 }} />
           <div style={{ fontFamily: inter, fontWeight: 800, fontSize: 48, color: "#fff", textShadow: "0 4px 14px rgba(0,0,0,0.4)" }}>DealDock</div>
         </div>
       </div>

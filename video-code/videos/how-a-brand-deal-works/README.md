@@ -22,9 +22,9 @@ Client: DealDock (`../../CLIENT.md`)
 | `exports/` | Every delivered render. Never overwrite an approved version. |
 | `versions/` | Source and Frameforge timeline snapshots before each revision |
 
-Remotion code for this video goes in this folder. Runtime media goes in `motion-studio/public/clients/dealdock/how-a-brand-deal-works/` and is loaded with `staticFile('clients/dealdock/how-a-brand-deal-works/<file>')`. Keep a copy of every runtime file in `assets/`.
+Remotion code for this video goes in this folder. Runtime media goes in `video-assets/how-a-brand-deal-works/` and is loaded with `staticFile('how-a-brand-deal-works/<file>')`. Keep a copy of every runtime file in `assets/`.
 
-Name exports `<Client>-<Video>-vN.mp4`. Copy each delivery to both `exports/` here and the root `data/exports/`.
+Name exports `<Client>-<Video>-vN.mp4`. Each delivery also lands in `VIDEO/DealDock/<Name>/4 Edited Video/` (render_video.py does this).
 
 ## Status
 
@@ -34,6 +34,6 @@ Name exports `<Client>-<Video>-vN.mp4`. Copy each delivery to both `exports/` he
 
 - Timings: `timing.ts`, in seconds, from the voice.
 - Words, cards and layout: `HowABrandDealWorks.tsx`. There's one component per step: `Hook`, `S1` to `S7`, `Recap`, `DealDock`, `Sting`. Sound effects are in the `SFX` list.
-- Stills: `node tools/stills.mjs <outDir> <sec> ...`
-- Render a new version: `tools/render.ps1 -Version v2`. It snapshots the source, renders, masters to -14 LUFS, copies to `data/exports` and runs QA.
+- Stills: `cd video-studio && npx remotion still src/index.ts <CompositionId> out/f.png --frame=<n>`
+- Render a new version: `python content-head/tools/render_video.py DealDockHowABrandDealWorks --name "How A Brand Deal Works" --version v7`. It renders, masters to -14 LUFS and runs the sound check. Make the music and effects first with `python video-code/videos/how-a-brand-deal-works/tools/make_audio.py`; the voice-over MP3 goes in `video-assets/how-a-brand-deal-works/voice.mp3`.
 

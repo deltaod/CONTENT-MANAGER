@@ -2,8 +2,8 @@
 - voice-env.json: mouth opening per video frame (30 fps) from the Priya voiceover, for lip sync
 - sfx/*.wav: original synthesized cartoon effects (pop, boing, ding, scratch, buzzer, wah, thud, cricket, tick)
 - music.wav: original synthesized upbeat bed, 112 BPM, about 66 s
-Recorded effects (whoosh, click, chime, riser, shutter, impact) are copied from the shared library.
-Run with the media-reader venv python.
+The shared effects (whoosh, click, chime, riser, shutter, impact) come from video-studio/tools/sfx_lib.py, also synthesized.
+Run with python (needs numpy and ffmpeg). Output goes to video-assets/brand-deal-reply/.
 """
 import json
 import shutil
@@ -14,11 +14,13 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent.parent
-ROOT = HERE.parents[5]
-PUB = ROOT / "motion-studio" / "public" / "clients" / "dealdock" / "brand-deal-reply"
-ARCH = HERE / "assets" / "audio"
-for d in (PUB / "sfx", ARCH / "sfx"):
-    d.mkdir(parents=True, exist_ok=True)
+ROOT = HERE.parents[2]  # repo root
+PUB = ROOT / "video-assets" / "brand-deal-reply"
+import sys
+sys.path.insert(0, str(ROOT / "video-studio" / "tools"))
+import sfx_lib  # noqa: E402
+
+(PUB / "sfx").mkdir(parents=True, exist_ok=True)
 SR = 48000
 rng = np.random.default_rng(7)
 
@@ -59,17 +61,24 @@ def sweep(f0, f1, sec):
 
 
 # ---- voice envelope for lip sync -------------------------------------------
-voice = HERE / "assets" / "voiceover" / "priya-brand-deal-v1.mp3"
-pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(voice), "-f", "s16le", "-ac", "1", "-ar", "48000", "-"], capture_output=True, check=True).stdout
-v = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-hop = SR // 30
-rms = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)])
-db = 20 * np.log10(np.maximum(rms, 1e-5))
-open_ = np.clip((db + 42) / 26, 0, 1)
-smooth = np.convolve(open_, [0.25, 0.5, 0.25], mode="same")
-(PUB / "voice-env.json").write_text(json.dumps([round(float(x), 3) for x in smooth]))
-shutil.copy(PUB / "voice-env.json", HERE / "notes" / "voice-env.json")
-shutil.copy(voice, PUB / "voice.mp3")
+# The voice-over MP3 is supplied by the team (never generated here). Put it at
+# video-assets/brand-deal-reply/voice.mp3 (or pass --voice). Skipped when absent.
+voice = Path(sys.argv[sys.argv.index("--voice") + 1]) if "--voice" in sys.argv else PUB / "voice.mp3"
+if voice.exists():
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(voice), "-f", "s16le", "-ac", "1", "-ar", "48000", "-"], capture_output=True, check=True).stdout
+    v = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    hop = SR // 30
+    rms = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)])
+    db = 20 * np.log10(np.maximum(rms, 1e-5))
+    open_ = np.clip((db + 42) / 26, 0, 1)
+    smooth = np.convolve(open_, [0.25, 0.5, 0.25], mode="same")
+    (PUB / "voice-env.json").write_text(json.dumps([round(float(x), 3) for x in smooth]))
+    shutil.copy(PUB / "voice-env.json", HERE / "notes" / "voice-env.json")
+    if voice.resolve() != (PUB / "voice.mp3").resolve():
+        shutil.copy(voice, PUB / "voice.mp3")
+else:
+    smooth = []
+    print("no voice file at", voice, "- skipped voice-env.json")
 
 # ---- synthesized effects ----------------------------------------------------
 fx = {}
@@ -97,12 +106,7 @@ fx["stamp"] = fx["thud"] * 0.9 + np.concatenate([lowpass(rng.standard_normal(int
 for k, x in fx.items():
     save(PUB / "sfx" / f"{k}.wav", x)
 
-lib = ROOT / "assets" / "sfx"
-for name in ("whoosh.wav", "click.wav", "chime.wav", "riser.wav", "shutter.wav"):
-    shutil.copy(lib / name, PUB / "sfx" / name)
-shutil.copy(ROOT / "motion-studio" / "public" / "getweb" / "v3" / "sfx" / "fs-812750.mp3", PUB / "sfx" / "impact.mp3")
-for f in (PUB / "sfx").iterdir():
-    shutil.copy(f, ARCH / "sfx" / f.name)
+sfx_lib.build(PUB / "sfx")
 
 # ---- original music bed, 112 BPM --------------------------------------------
 BPM = 112
@@ -145,5 +149,4 @@ fade = np.ones(N)
 fade[: SR // 2] = np.linspace(0, 1, SR // 2)
 fade[-SR * 2:] = np.linspace(1, 0, SR * 2)
 save(PUB / "music.wav", mix * fade)
-shutil.copy(PUB / "music.wav", ARCH / "music.wav")
 print("voice frames", len(smooth), "| sfx", len(list((PUB / 'sfx').iterdir())), "| music", dur, "s")

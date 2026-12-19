@@ -1,6 +1,6 @@
 """Soft original music bed for v3 (no kick, no claps): warm pad chords, round bass on each bar, a quiet pluck.
 Written after the user's feedback that the beats of the v2 bed were distracting.
-Writes public/.../music-soft.wav and archives to assets/audio/music-soft.wav. Run with the media-reader venv python.
+Writes video-assets/brand-deal-reply/music-soft.wav. Run with python (needs numpy and ffmpeg). Output goes to video-assets/brand-deal-reply/.
 """
 import shutil
 import wave
@@ -9,9 +9,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent.parent
-ROOT = HERE.parents[5]
-PUB = ROOT / "motion-studio" / "public" / "clients" / "dealdock" / "brand-deal-reply"
-ARCH = HERE / "assets" / "audio"
+ROOT = HERE.parents[2]  # repo root
+PUB = ROOT / "video-assets" / "brand-deal-reply"
 SR = 48000
 BPM = 96
 beat = 60 / BPM
@@ -74,5 +73,4 @@ with wave.open(str(PUB / "music-soft.wav"), "wb") as w:
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes(data.tobytes())
-shutil.copy(PUB / "music-soft.wav", ARCH / "music-soft.wav")
 print("music-soft.wav", dur, "s")

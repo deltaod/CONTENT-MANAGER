@@ -202,4 +202,4 @@ Filters remove the East Asian styles, #20, #31, and anything playful-only. Top s
 - Distinctive brand assets: https://www.oup.com.au/books/higher-education/business-marketing/9780190311506
 - Format benchmarks: https://www.socialinsider.io/blog/instagram-carousels/ · https://buffer.com/resources/instagram-reach-engagement-analysis/ · https://www.socialinsider.io/blog/linkedin-carousel/ · https://www.socialmediatoday.com/news/report-shows-document-posts-on-linkedin-see-more-engagement/816551/
 - Instagram grid: https://buffer.com/resources/instagram-grid/ · https://www.kapwing.com/resources/instagrams-new-grid-layout-size-and-dimensions-2025/
-- Style descriptions: `C:\Users\Nahush Patel\.claude\skills\huashu-design\references\design-styles.md` and the specimen HTML in `assets/style-specimens/`
+- Style descriptions: the REG style library in `skills/reg/` (saved styles and their reference images).

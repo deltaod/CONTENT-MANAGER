@@ -2,7 +2,7 @@
 
 Your own product. DealDock finds promising customer conversations in the DMs, keeps them in view, drafts a reply you can edit, and you approve every send. When a sale is confirmed it keeps a clear record.
 
-DealDock is a separate brand from Get Web Digital and Get5Star. Do not mix them unless asked. Machine readable details are in `client.json`.
+DealDock is the only brand in this repo. Machine readable details are in `client.json`.
 
 ## Brand
 

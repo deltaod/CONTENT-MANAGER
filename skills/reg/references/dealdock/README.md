@@ -1,6 +1,6 @@
 # DealDock Knowledge & Research Pack (`REG`)
 
-Copied verbatim from **DEALDOCK CONTENT MANAGER**, **DealDock APP**, and the **DeltaResearch Obsidian vault** so `$reg` operates as a self-contained **DealDock-only** content and 4:5 visual design skill.
+Copied verbatim from the DealDock content manager, **DealDock APP**, and the **DeltaResearch Obsidian vault** so `$reg` operates as a self-contained **DealDock-only** content and 4:5 visual design skill.
 
 ## What DealDock Is (Product Truth)
 

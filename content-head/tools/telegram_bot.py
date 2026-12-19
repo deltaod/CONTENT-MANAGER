@@ -56,7 +56,7 @@ PLATFORM_TOPIC = {"instagram": "ig_review", "threads": "threads_review", "x": "x
 DEFAULT_CONFIG = {"group": None, "topics": {}, "owners": [6846577659], "summary_hour": 9,
                   "auto_claude": True, "claude_cmd": "", "weekly_competitors": "Mon 10"}
 HEARTBEAT = HERE / "heartbeat.json"
-BACKUP_ROOT = Path(r"C:/Users/Nahush Patel/Desktop/DealDock-backups")
+BACKUP_ROOT = Path(os.environ.get("DEALDOCK_BACKUP_DIR") or (Path.home() / "DealDock-backups"))  # set DEALDOCK_BACKUP_DIR to change
 PROPOSALS = B / "notes" / "lessons" / "proposals"
 TRACKER = B / "plan" / "BUILD-TRACKER.md"
 WELCOME = ("Hi, this is DealDock.\n\n"
