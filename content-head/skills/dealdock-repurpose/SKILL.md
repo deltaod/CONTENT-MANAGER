@@ -1,6 +1,6 @@
 ---
 name: dealdock-repurpose
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Turn one finished or posted piece for DealDock into native versions for other platforms (Instagram, LinkedIn, X, Threads, YouTube Shorts, Facebook, newsletter, blog brief), rewritten for each platform's culture, never copy-pasted. It only targets the platforms the user names or the brand's active ones the user approves. Use for "/dealdock-repurpose <piece>", "make the LinkedIn version", "put this on X too".
+description: DealDock only (this repo). Turn one finished or posted piece for DealDock into native versions for other platforms (Instagram, LinkedIn, X, Threads, YouTube Shorts, Facebook, newsletter, blog brief), rewritten for each platform's culture, never copy-pasted. It only targets the platforms the user names or the brand's active ones the user approves. Use for "/dealdock-repurpose <piece>", "make the LinkedIn version", "put this on X too".
 ---
 
 # /dealdock-repurpose
@@ -9,7 +9,7 @@ This is the only skill that crosses platforms, and it still respects the scope:
 - **The user named targets** ("make the X version"): make those only.
 - **No targets named:** ask with AskUserQuestion (multiSelect), offering the brand's active platforms except the source one, plus "Threads / YouTube Shorts / Facebook" if the brand uses them (`content.otherPlatforms`). Recommend in the question which ones are worth it, using the table below.
 
-B = `brands/dealdock`; CH = `content-head`.
+B = `ROOT/brands/dealdock`; CH = `ROOT/content-head`.
 
 Read: the piece files (script/post, post-pack), `B/strategy/brand-voice.md`, `B/platforms/<target>/account.md`, and `CH/platforms/<target>/formats.md` and `checklist.md`.
 

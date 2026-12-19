@@ -1,121 +1,96 @@
-# Folder map and folder hygiene
+# DealDock folder layout
 
-This is the one official layout of the DealDock content manager. Every install uses the same folders, and every task works inside them. The machine-readable copy is [`content-head/folders.json`](content-head/folders.json). Change the two together.
+This repo serves DealDock only. The layout below is fixed. It is defined in `content-head/folders.json` and enforced by `python content-head/tools/folders.py check`.
 
-## Set up (once, after cloning or installing)
+- **tracked**: committed to git.
+- **runtime**: created on each PC by `python content-head/tools/folders.py init` (setup runs it). Never committed.
+- **listed**: every direct sub-folder must appear in this file. **open**: any sub-folder is allowed.
 
-```
-python content-head/tools/folders.py init
-python content-head/tools/folders.py check
-```
+To add a folder: add it to `content-head/folders.json`, run `python content-head/tools/folders.py docs`, and commit both files together.
 
-`init` creates every missing folder, including the team's local work area `VIDEO/`, and adds `VIDEO/` to `.gitignore`. It never moves or deletes anything. Run it again at any time; it only adds what is missing.
+| Folder | Kind | Sub-folders | What it holds |
+|---|---|---|---|
+| `brands/` | tracked | listed | Brand files. DealDock only. |
+| `brands/dealdock/` | tracked | listed | DealDock's brand rules, strategy, plans, research and analytics. |
+| `brands/dealdock/analytics/` | tracked | open | Insights exports, metrics, reports and experiments |
+| `brands/dealdock/brand/` | tracked | open | Logo, fonts and character art |
+| `brands/dealdock/founder/` | tracked | open | Founder interview questions |
+| `brands/dealdock/notes/` | tracked | open | Working notes, lessons and video plans |
+| `brands/dealdock/plan/` | tracked | open | Ideas log, weekly plans, radar, content DNA, build tracker |
+| `brands/dealdock/platforms/` | tracked | open | Per-platform playbooks, ideas pools and questions |
+| `brands/dealdock/reference/` | tracked | open | Reference reels and earlier DealDock work |
+| `brands/dealdock/research/` | tracked | open | Research reports, benchmarks and watchlists |
+| `brands/dealdock/strategy/` | tracked | open | Voice, claims, audience, pillars, preferences |
+| `brands/dealdock/winners/` | tracked | open | Winners library: posts that beat the normal, per platform |
+| `brands/dealdock/pieces/` | runtime | open | One folder per finished image post or script: YYYY-MM-DD_slug |
+| `brands/dealdock/notes/plans/` | runtime | open | Storyboard and plan files per video slug |
+| `brands/dealdock/brand/characters/` | tracked | open | Docky character art |
+| `brands/dealdock/brand/logo/` | tracked | open | DealDock logo files |
+| `content-head/` | tracked | listed | The content engine: skills, agents, playbooks, tools. |
+| `content-head/agents/` | tracked | open | Subagent definitions |
+| `content-head/platforms/` | tracked | open | Platform specs: instagram, linkedin, threads, x |
+| `content-head/playbooks/` | tracked | open | Workflow, scoring, styles, sound check, rules |
+| `content-head/skills/` | tracked | open | The dealdock- skills |
+| `content-head/templates/` | tracked | open | Blank DealDock strategy file templates, used by dealdock-brand-setup to fill gaps |
+| `content-head/tools/` | tracked | listed | Scripts: status, checks, bot, folders |
+| `content-head/tools/hooks/` | tracked | open | Session hooks |
+| `content-head/tools/tests/` | tracked | open | Unit tests for the tools |
+| `skills/` | tracked | listed | The design skill: reg (single images and carousels). |
+| `skills/reg/` | tracked | open | REG, DealDock's one design skill: saved styles, reference and font images, planner, DealDock checks |
+| `examples/` | tracked | open | Finished example posts |
+| `video-studio/` | tracked | listed | The Remotion project that builds and renders DealDock videos |
+| `video-studio/src/` | tracked | open | Studio entry: Root.tsx and shared helpers |
+| `video-studio/tools/` | tracked | open | Synthesized sound-effect library and a stand-in voice for test renders |
+| `video-studio/node_modules/` | runtime | open | Installed by setup (npm ci). Never committed. |
+| `video-studio/out/` | runtime | open | Render output. Never committed. |
+| `video-code/` | tracked | listed | DealDock video source code |
+| `video-code/videos/` | tracked | open | One folder per video: video-code/videos/<slug>/ |
+| `video-code/anidoodle/` | tracked | open | Drawn-in-code art engine |
+| `video-code/docky-3d/` | tracked | open | Docky 3D renderer sources |
+| `video-assets/` | tracked | open | Runtime assets served by video-studio: video-assets/<slug>/ |
+| `VIDEO/` | runtime | listed | The team's side. Created by setup. Not committed. |
+| `VIDEO/DealDock/` | runtime | open | DealDock hand-off: _STATUS.md, _Content/, one folder per video (where handoff), _Archive/ |
+| `VIDEO/DealDock/_Content/` | runtime | listed | Team-facing stages |
+| `VIDEO/DealDock/_Content/0 Record Voice/` | runtime | open | Voice-over MP3s dropped here, one folder per piece |
+| `VIDEO/DealDock/_Content/1 This Week/` | runtime | open | This week's pieces |
+| `VIDEO/DealDock/_Content/1b Cover Picks/` | runtime | open | Cover options for the team to pick |
+| `VIDEO/DealDock/_Content/1b Style Picks/` | runtime | open | Style, motion and mix picks for Reels |
+| `VIDEO/DealDock/_Content/2 Ready to Post/` | runtime | open | Finished pieces by platform |
+| `VIDEO/DealDock/_Content/3 Drop Insights Here/` | runtime | open | Instagram Insights exports |
+| `VIDEO/DealDock/_Content/4 Reports/` | runtime | open | Analytics reports |
+| `VIDEO/DealDock/_Archive/` | runtime | open | Old pieces |
+| `VIDEO/_Inbox/` | runtime | open | Unsorted drops |
 
-## Rules (folder hygiene)
+## Where each output goes
 
-1. **Use the folders below, never new ones.** Put every file in the folder this map gives for it. Ask `python content-head/tools/folders.py where <kind>` when unsure (for example `where piece`, `where ready`, `where research`). A genuinely new kind of folder is added to `folders.json` and to this map first, in the same change.
-2. **Nothing loose at the repo root.** Only `README.md`, `CLAUDE.md`, `SKILL.md`, `FOLDERS.md`, `pyproject.toml` and `.gitignore` live there.
-3. **Dated names for dated work.** Pieces, research notes, radar reports, batches and raw results are named `YYYY-MM-DD_<slug>` (lowercase, hyphens). Week plans are `YYYY-W##`. Video folders are `<video-slug>` in kebab-case, and the same slug is used in `video-code/videos/` and `video-assets/`.
-4. **One master copy.** Brand rules live only in `brands/dealdock/strategy/` (and `CLIENT.md`, `client.json`). Other files link to them instead of copying them. No `- Copy`, `(1)` or `final-final` files.
-5. **Versions, not copies.** A new version of a piece is `-v2`, `-v3` in its own folder; older versions go to the piece's `versions/` folder or to `VIDEO/DealDock/_Archive/`.
-6. **Scratch stays outside.** Temporary files, test renders and downloads go to the system temp folder, never into the repo. Delete scratch when the task ends.
-7. **Finished pieces move forward.** A piece moves through the `_Content` stages in order. After it is posted or dropped, move it to `_Archive`. Sort `VIDEO/_Inbox` into its folders; don't leave it full.
-8. **Check before you finish.** End every task that adds, moves or deletes files with `python content-head/tools/folders.py check`. Fix every PROBLEM before reporting the task done. Mention any notes you leave.
+Use `python content-head/tools/folders.py where <key> --slug <slug> --name "<Video Name>" --platform <p>`.
 
-## The map
-
-### Repo root
-
-| Folder | What goes in it |
+| Key | Path |
 |---|---|
-| `brands/` | Brand data. DealDock only. |
-| `content-head/` | The engine: skills, agents, playbooks, platform packs, templates, tools. Holds `README.md` and `folders.json`. |
-| `skills/` | The design skill. |
-| `video-code/` | DealDock video code. |
-| `video-assets/` | Runtime assets per video: `<video-slug>/` matching `video-code/videos/`, plus `character/` (the logo). |
-| `examples/` | Finished examples to compare against. |
-| `VIDEO/` | **Local work area for the team (not in git).** Created by `init`. |
+| `code` | `video-code/videos/{slug}` |
+| `assets` | `video-assets/{slug}` |
+| `plan` | `brands/dealdock/notes/plans/{slug}` |
+| `piece` | `brands/dealdock/pieces/{slug}` |
+| `voice` | `VIDEO/DealDock/_Content/0 Record Voice/{slug}` |
+| `style_picks` | `VIDEO/DealDock/_Content/1b Style Picks/{slug}` |
+| `cover_picks` | `VIDEO/DealDock/_Content/1b Cover Picks/{slug}` |
+| `ready` | `VIDEO/DealDock/_Content/2 Ready to Post/{platform}/{slug}` |
+| `handoff` | `VIDEO/DealDock/{name}` |
+| `handoff_reference` | `VIDEO/DealDock/{name}/1 Reference` |
+| `handoff_raw` | `VIDEO/DealDock/{name}/2 Raw Video` |
+| `handoff_assets` | `VIDEO/DealDock/{name}/3 Assets` |
+| `edited` | `VIDEO/DealDock/{name}/4 Edited Video` |
+| `render` | `video-studio/out/{slug}` |
 
-### DealDock (`brands/dealdock/`)
+## Files at the repo root
 
-| Folder | What goes in it |
-|---|---|
-| `brands/dealdock/` | `CLIENT.md`, `client.json` and the folders below. |
-| `brands/dealdock/strategy/` | Brand rules, the master copy: voice, audience, claims, pillars, idea rubric, rejected and preferences. |
-| `brands/dealdock/platforms/` | One folder per platform: |
-| `brands/dealdock/platforms/instagram/` | Instagram playbook, sources, questions, outliers, ideas pool. |
-| `brands/dealdock/platforms/threads/` | Threads, the same set. |
-| `brands/dealdock/platforms/x/` | X, the same set plus the X voice and reply targets. |
-| `brands/dealdock/platforms/linkedin/` | LinkedIn, the same set. |
-| `brands/dealdock/plan/` | Ideas log, content DNA, build tracker, team to-do, dated plan documents. |
-| `brands/dealdock/plan/radar/` | Radar reports `YYYY-MM-DD_<platforms>.md`, or inside `instagram/`, `threads/`, `x/`, `linkedin/`. |
-| `brands/dealdock/plan/weeks/` | Week plans `YYYY-W##.json`. |
-| `brands/dealdock/plan/batches/` | Batch plans `YYYY-MM-DD_<slug>.md`. |
-| `brands/dealdock/plan/codex-imagegen-queue/` | Job files for the Telegram to Codex ImageGen bridge (tool state). |
-| `brands/dealdock/pieces/` | One folder per piece being made, `YYYY-MM-DD_<slug>/`: brief, copy, script, checks, prompts. |
-| `brands/dealdock/research/` | Dated research notes and reviews `YYYY-MM-DD_<slug>.md`, plus `benchmarks/`, `reports/`, `research_notes/`, `seo/`, `style-previews/`, `watchlists/`, `instagram-2026-11/`. |
-| `brands/dealdock/analytics/` | `metrics.csv`, `experiments.md` and the folders below. |
-| `brands/dealdock/analytics/raw/` | Raw results exactly as received, `YYYY-MM-DD_<platform>_<what>`. |
-| `brands/dealdock/analytics/reports/` | Weekly reports `YYYY-W##_<platforms>.md`. |
-| `brands/dealdock/analytics/instagram/` | Instagram account snapshots and learnings. |
-| `brands/dealdock/winners/` | Winners library: posts that beat the normal, per platform. |
-| `brands/dealdock/brand/` | Brand files: |
-| `brands/dealdock/brand/logo/` | DealDock logo files. |
-| `brands/dealdock/brand/characters/` | Brand characters. Only Docky is in use. |
-| `brands/dealdock/brand/style-library/` | Archive of past post designs and their prompts. Not a source of new design (that is `skills/reg/`). |
-| `brands/dealdock/founder/` | Founder interview questions and answers. |
-| `brands/dealdock/notes/` | Lessons, plans and one-off analysis notes. |
-| `brands/dealdock/reference/` | Studied outside material: reference reels, earlier DealDock productions. Read only. |
-
-### Engine (`content-head/`)
-
-| Folder | What goes in it |
-|---|---|
-| `content-head/skills/` | The `dealdock-*` skills, one folder each with a `SKILL.md`. |
-| `content-head/agents/` | Sub-agent definitions. |
-| `content-head/playbooks/` | Shared how-to rules: workflow, scoring, formats, sound check. |
-| `content-head/platforms/` | Platform packs (`instagram/`, `threads/`, `x/`, `linkedin/`): specs, sources, updates log. |
-| `content-head/templates/` | Blank strategy files for brand setup. |
-| `content-head/tools/` | Python and PowerShell tools, including `folders.py`. |
-
-### Design and video
-
-| Folder | What goes in it |
-|---|---|
-| `skills/reg/` | REG, DealDock's one design skill: saved styles, reference images, font references (`assets/font-references/`), planner and checks. New design references go in `skills/reg/assets/design-references/` and are registered. |
-| `video-code/videos/` | One folder per video, `<video-slug>/`. |
-| `video-code/anidoodle/` | Anidoodle canvas animation engine. |
-| `video-code/docky-3d/` | Docky 3D character code. |
-
-### The team's local work area (`VIDEO/`, not in git)
-
-| Folder | What goes in it |
-|---|---|
-| `VIDEO/_Inbox/` | Unsorted drops. Sort them out, then empty. |
-| `VIDEO/DealDock/` | The team's side, with `_STATUS.md` (what's waiting on the team). |
-| `VIDEO/DealDock/_Content/` | The content stages, in order: |
-| `VIDEO/DealDock/_Content/0 Record Voice/` | Scripts waiting for a voice-over, `<piece>/`. |
-| `VIDEO/DealDock/_Content/1 This Week/` | This week's plan for the team. |
-| `VIDEO/DealDock/_Content/1b Cover Picks/` | Cover options, `<piece>/cover-NN.png`, `sheet.png`, `options.json`. Never postable. |
-| `VIDEO/DealDock/_Content/1b Style Picks/` | Video style options, `<piece>/`. Never postable. |
-| `VIDEO/DealDock/_Content/2 Ready to Post/` | Finished pieces, `<Platform>/<piece>/`: |
-| `VIDEO/DealDock/_Content/2 Ready to Post/Instagram/` | Finished Instagram pieces. |
-| `VIDEO/DealDock/_Content/2 Ready to Post/Threads/` | Finished Threads posts. |
-| `VIDEO/DealDock/_Content/2 Ready to Post/X/` | Finished X posts. |
-| `VIDEO/DealDock/_Content/2 Ready to Post/LinkedIn/` | Finished LinkedIn posts. |
-| `VIDEO/DealDock/_Content/3 Drop Insights Here/` | The team drops Insights screenshots and exports here. |
-| `VIDEO/DealDock/_Content/4 Reports/` | Reports for the team. |
-| `VIDEO/DealDock/<Video Name>/` | One hand-off folder per video, with `1 Reference`, `2 Raw Video`, `3 Assets`, `4 Edited Video` (the final mp4). Made by `dealdock-make-video`. |
-| `VIDEO/DealDock/_Archive/` | Posted or dropped pieces, moved out of the stages. |
-| `VIDEO/DealDock/_Reference/Reels Inbox/` | Reels the team sends in for study. |
-
-## Where things go (quick answers)
-
-Run `python content-head/tools/folders.py where` for the full list. The most used:
-
-- A new piece's working files: `brands/dealdock/pieces/YYYY-MM-DD_<slug>/`
-- Cover options for the team to pick: `VIDEO/DealDock/_Content/1b Cover Picks/<piece>/`
-- A finished carousel: `VIDEO/DealDock/_Content/2 Ready to Post/Instagram/<piece>/`
-- A finished video: `VIDEO/DealDock/<Video Name>/4 Edited Video/`
-- Research: `brands/dealdock/research/YYYY-MM-DD_<slug>.md`
-- Raw results: `brands/dealdock/analytics/raw/YYYY-MM-DD_<platform>_<what>`
+- `CLAUDE.md`
+- `README.md`
+- `SKILL.md`
+- `FOLDERS.md`
+- `pyproject.toml`
+- `requirements.txt`
+- `setup.py`
+- `setup.sh`
+- `setup.ps1`
+- `.gitignore`

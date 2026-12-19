@@ -21,9 +21,9 @@ Client: DealDock (`../../CLIENT.md`)
 | `exports/` | Every delivered render. Never overwrite an approved version. |
 | `versions/` | Source and Frameforge timeline snapshots before each revision |
 
-Remotion code for this video goes in this folder. Runtime media goes in `motion-studio/public/clients/dealdock/views-dont-pay-bills/` and is loaded with `staticFile('clients/dealdock/views-dont-pay-bills/<file>')`. Keep a copy of every runtime file in `assets/`.
+Remotion code for this video goes in this folder. Runtime media goes in `video-assets/views-dont-pay-bills/` and is loaded with `staticFile('views-dont-pay-bills/<file>')`. Keep a copy of every runtime file in `assets/`.
 
-Name exports `<Client>-<Video>-vN.mp4`. Copy each delivery to both `exports/` here and the root `data/exports/`.
+Name exports `<Client>-<Video>-vN.mp4`. Each delivery also lands in `VIDEO/DealDock/<Name>/4 Edited Video/` (render_video.py does this).
 
 ## Status
 

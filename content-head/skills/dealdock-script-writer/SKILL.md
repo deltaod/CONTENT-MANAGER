@@ -1,11 +1,11 @@
 ---
 name: dealdock-script-writer
-description: 'DealDock only (the DEALDOCK CONTENT MANAGER workspace). Write the script or post for one chosen idea, for DealDock, in the native format of the platform in scope, such as a Reel or short-video script with a paste-ready voice-over block, an Instagram carousel, an X post or thread, a Threads post, or a LinkedIn post. It always writes 3 hooks, then runs dealdock-fact-checker and dealdock-audience-panel in parallel before handing over. Use for write the script for an idea, write a LinkedIn post about a topic, make a carousel, or an X thread.'
+description: 'DealDock only (this repo). Write the script or post for one chosen idea, for DealDock, in the native format of the platform in scope, such as a Reel or short-video script with a paste-ready voice-over block, an Instagram carousel, an X post or thread, a Threads post, or a LinkedIn post. It always writes 3 hooks, then runs dealdock-fact-checker and dealdock-audience-panel in parallel before handing over. Use for write the script for an idea, write a LinkedIn post about a topic, make a carousel, or an X thread.'
 ---
 
 # /dealdock-script-writer
 
-Start with the scope from the dealdock-content-head router. Use one brand. Write for the platform the idea belongs to, or the one named. If neither is clear, ask. B = `brands/dealdock`; CH = `content-head`.
+Start with the scope from the dealdock-content-head router. Write for the platform the idea belongs to, or the one named. If neither is clear, ask. B = `ROOT/brands/dealdock`; CH = `ROOT/content-head`.
 
 **Read first:**
 - `B/strategy/brand-voice.md`, `audience.md`, `offer-and-claims.md`
@@ -31,7 +31,7 @@ Before writing, open the playbook for the platform in scope and write to it: `B/
 - Follow the script spine in formats-and-hooks.md. Length per `CH/platforms/<p>/formats.md`, usually 35–55 s spoken.
 - Write **3 hooks** (H1, H2, H3) from different formulas.
 - Deliver a paste-ready voice-over block, for ElevenLabs v3 with audio tags (`[serious]`, `[curious]`, `[short pause]`…), with the voice settings from the brand's `CLIENT.md`. Respect the brand's voice rules (some forbid founder voices or clones; a free-tier AI voice may not be cleared for posting).
-- Also write a plain read-aloud copy (no tags) to `VIDEO/DealDock/_Content/0 Record Voice/<piece>/script-to-record.md`, telling the user to drop `vo.mp3` there and say "voice for <ID> is done". Then run `python CH/tools/status.py <slug>`.
+- Also write a plain read-aloud copy (no tags) to `VIDEO/DealDock/_Content/0 Record Voice/<piece>/script-to-record.md`, telling the user to drop `vo.mp3` there and say "voice for <ID> is done". Then run `python CH/tools/status.py`.
 - Add a picture plan per line, in the next rotation style (`CH/playbooks/video-styles.md`).
 - Text stays out of the platform's unsafe zones (`specs.md`).
 

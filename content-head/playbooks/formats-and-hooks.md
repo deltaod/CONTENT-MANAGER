@@ -1,4 +1,4 @@
-# Formats and hooks (shared craft, any brand)
+# Formats and hooks (shared craft)
 
 Platform-specific formats, lengths and specs live in `content-head/platforms/<p>/formats.md` and `specs.md`. This file is the craft that works everywhere.
 

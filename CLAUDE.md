@@ -3,14 +3,14 @@
 This folder is DealDock's own content system. It serves **DealDock only**: planning, research, scripts, checks, videos, posting packs and analytics for DealDock's Instagram, LinkedIn and X.
 
 - **For any content request, use the `dealdock-content-head` skill first.** The brand is always DealDock, so never ask which brand. Still pin the platforms: if the user named Instagram, LinkedIn or X, work only on those; otherwise ask (multi-select).
-- **Other brands and clients don't belong here.** Bespoke Luxe, Get Web Digital, Get5Star, GYM VIDEO and every future client live in `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` (its `content-head` skill). Never copy their files, voice, research or ideas into this folder, and never put DealDock files there.
-- **Video tools are borrowed, not copied.** Videos render with the VIDEO EDITOR's motion-studio, Frameforge and `video-director-pipeline`. DealDock's video code is in `video-code/` and its runtime assets in `video-assets/`. The editor sees them through links (`motion-studio/src/clients/dealdock`, `motion-studio/public/clients/dealdock`), so edit them here. Every video passes the sound check (`content-head/tools/sound_check.py`) before delivery.
-- **Your side is `VIDEO/DealDock/`:** `_STATUS.md` (what's waiting on you), `_Content/0 Record Voice`, `1 This Week`, `2 Ready to Post`, `3 Drop Insights Here`, `4 Reports`, `_Archive`. Unsorted drops go in `VIDEO/_Inbox/`. After any change, run `python content-head/tools/status.py dealdock`.
+- **This repo is DealDock-only.** Never add, copy or reference another brand's or client's files, voice, research, styles, examples or assets, and never ask which brand: it is always DealDock.
+- **Video is built and rendered inside this repo.** Code in `video-code/`, runtime assets in `video-assets/`, the Remotion project in `video-studio/` (`npm ci` via `python content-head/tools/setup.py`). Outputs go where `python content-head/tools/folders.py where <key>` says; the layout is in `FOLDERS.md`. Every video passes the sound check (`content-head/tools/sound_check.py`) before delivery. Rules: `content-head/playbooks/video-rules.md`; allowed styles: `content-head/playbooks/video-styles.md`.
+- **Your side is `VIDEO/DealDock/`:** `_STATUS.md` (what's waiting on you), `_Content/0 Record Voice`, `1 This Week`, `2 Ready to Post`, `3 Drop Insights Here`, `4 Reports`, `_Archive`. Unsorted drops go in `VIDEO/_Inbox/`. After any change, run `python content-head/tools/status.py`.
 - **Brand rules** are in `brands/dealdock/`: client.json (`content` block), CLIENT.md, strategy/* (including rejected-and-preferences.md), analytics/experiments.md and plan/content-dna.csv.
 - **Claude prepares files; the user posts.** Claude never posts, sends or schedules on its own. No paid APIs for now.
   - **One exception (founder, 28 Nov 2026):** the Telegram bot (@dealdockio_bot) may publish to **Threads** and to **Instagram carousels / single images** through Meta's official API, **only** when the founder or Anshu P taps **Post now** on that exact piece in the DealDock Content Desk group. Reels with trending audio, Stories, LinkedIn and X stay manual. No unofficial bots, auto-likes, auto-follows or auto-DMs, ever.
+- **First run on a new PC:** `python content-head/tools/setup.py` (checks Node, Python and ffmpeg, installs everything, creates the folders).
 - **Folders are fixed and kept tidy.** The layout is in `FOLDERS.md` (machine copy `content-head/folders.json`). On a new install run `python content-head/tools/folders.py init`. Save every file where FOLDERS.md says (`folders.py where <kind>` when unsure); no new top-level folders, no loose root files, no copied brand rules, no scratch in the repo. End every task that touched files with `python content-head/tools/folders.py check` and fix its problems.
-- **Reinstall the links** (after moving the folder or on a new PC): `powershell -ExecutionPolicy Bypass -File "content-head/tools/install-dealdock.ps1"`.
 
 ## Workflows (what the team expects, in order)
 
@@ -24,8 +24,8 @@ This folder is DealDock's own content system. It serves **DealDock only**: plann
 **Reel / video** (`dealdock-make-video`)
 1. Topic as above. 2. Script with 3 hooks + voice-over block + picture plan; fact-checker + panel.
 3. Voice: stop until the MP3 is in `_Content/0 Record Voice/<piece>/` (cleared voice only).
-4. Style picks: `_Content/1b Style Picks/<piece>/` (style.png, motion.png, mix.png, options.json): numbered Style options, Motion 1-3 (light/medium/heavy), Mix 1-4 (graphics / + stock / + AI images / all) → `post_review.py styles <piece>`. Stop until picked.
-5. Storyboard → build in VIDEO EDITOR motion-studio via `video-director-pipeline` → sound check (any FAIL = fix) → Review. Reels with trending audio are posted by hand.
+4. Style picks (chosen by content, not rotation; the old "next unused style" rule is superseded 19 Dec 2026): shortlist 3-4 styles from `content-head/playbooks/video-styles.md`, prefer unused, then numbered Style options, Motion 1-3 (light/medium/heavy), Mix 1-4 (graphics / + stock / + AI images / all) in `_Content/1b Style Picks/<piece>/` (style.png, motion.png, mix.png, options.json) → `post_review.py styles <piece>`. Stop until the team picks.
+5. Storyboard (approval) → build in `video-studio/` via `video-director-pipeline` → `render_video.py` → sound check (any FAIL = fix) → Review. Reels with trending audio are posted by hand.
 
 **Per-platform engine** (team rule 9 Dec 2026, `brands/dealdock/plan/2026-12-09_per-platform-content-engine.md`)
 - Each platform has its own research, ideas and plan: `brands/dealdock/platforms/<p>/` holds `playbook.md`, `sources.md` (research recipe + series), `questions.md`, `outliers.md`, `ideas-pool.md`; radar in `plan/radar/<p>/`. Never make one idea group for all platforms; cross-post only via `dealdock-repurpose` as a new native row.

@@ -1,11 +1,11 @@
 ---
 name: dealdock-analytics-review
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Review DealDock's results per platform. It reads the Insights screenshots and CSV exports the user drops in, records the numbers, compares posts, checks the dealdock-audience-panel's picks against real winners, and says what to do more and less of next week. Use for "how did last week go", "review Instagram numbers", "analyse these Insights", "monthly report", "what worked on LinkedIn".
+description: DealDock only (this repo). Review DealDock's results per platform. It reads the Insights screenshots and CSV exports the user drops in, records the numbers, compares posts, checks the dealdock-audience-panel's picks against real winners, and says what to do more and less of next week. Use for "how did last week go", "review Instagram numbers", "analyse these Insights", "monthly report", "what worked on LinkedIn".
 ---
 
 # /dealdock-analytics-review
 
-Start with the scope from the dealdock-content-head router: one brand and the platforms named. If none is named, ask, offering the active platforms with new data waiting. B = `brands/dealdock`; CH = `content-head`; DROP = `VIDEO/DealDock/_Content/3 Drop Insights Here`.
+Start with the scope from the dealdock-content-head router: the platforms named. If none is named, ask, offering the active platforms with new data waiting. B = `ROOT/brands/dealdock`; CH = `ROOT/content-head`; DROP = `ROOT/VIDEO/DealDock/_Content/3 Drop Insights Here`.
 
 ## 1. Collect
 1. List the files in DROP: screenshots, CSV or XLSX exports. Also take numbers the user pasted into chat.
@@ -19,7 +19,7 @@ Start with the scope from the dealdock-content-head router: one brand and the pl
 
 ## 2. Analyse (run the `dealdock-data-analyst` agent, or do it inline for a handful of posts)
 - Rank this period's posts per platform on the metric that matters most there (metrics.md).
-- Compare against the brand's median, not other brands.
+- Compare against DealDock's own median, not other accounts.
 - Look for patterns by pillar, format, hook formula, window, length and market.
 - Panel check: fill "Real winner", "Real metric" and "Match?" in `B/plan/panel-log.md` for Trial Reel or A/B tests.
 - Experiments: for each `planned` or `running` row in `B/analytics/experiments.md` whose window has passed, fill Result A, Result B, Winner and Lesson, and set Confidence by the rules at the top of that file. When 3+ tests agree, add the lesson to its "Validated lessons" list.

@@ -1,11 +1,11 @@
 ---
 name: dealdock-content-radar
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). DealDock's content radar, scoped by platform. Before planning or scripting, it scans the internet for the platforms in scope (Instagram, LinkedIn, X, or all DealDock's active ones), audits what the brand already made, then decides what to post today and this week, in which format and when. It pushes back when the idea isn't the best option. Use for "what should DealDock post", "content for Instagram", "what's trending on LinkedIn", "plan this week", "is this a good idea".
+description: DealDock only (this repo). DealDock's content radar, scoped by platform. Before planning or scripting, it scans the internet for the platforms in scope (Instagram, LinkedIn, X, or all DealDock's active ones), audits what the brand already made, then decides what to post today and this week, in which format and when. It pushes back when the idea isn't the best option. Use for "what should DealDock post", "content for Instagram", "what's trending on LinkedIn", "plan this week", "is this a good idea".
 ---
 
 # /dealdock-content-radar
 
-Read `content-head/skills/dealdock-content-head/SKILL.md` first. It pins the **brand** and the **platforms**. If no platform was named, ask before scanning. Below, ROOT = the repo root (the folder holding the top-level `SKILL.md`) and B = `ROOT/brands/<slug>`.
+Read `ROOT/content-head/skills/dealdock-content-head/SKILL.md` first. It pins the **brand** and the **platforms**. If no platform was named, ask before scanning. Below, ROOT = the repo root (the folder this repo was cloned into) and B = `ROOT/brands/<slug>`.
 
 ## 0. Know the day
 - Run `Get-Date -Format "yyyy-MM-dd dddd HH:mm zzz"`. Show the time in every time zone in `content.timezones`.
@@ -13,7 +13,7 @@ Read `content-head/skills/dealdock-content-head/SKILL.md` first. It pins the **b
 - Moments in the next 14 days: from `B/strategy/moments-calendar.md`. A moment 7 days or less away gets scripted now.
 - Posting windows: per platform, from `B/platforms/<p>/account.md`, then the playbook, then `ROOT/content-head/platforms/<p>/PLATFORM.md`. If today's windows have passed, plan for tomorrow.
 
-Open with one line: `<Day DD Mon, HH:MM tz1 / HH:MM tz2> · <Brand> · <platforms> · slot: … · planned: … · coming up: …`
+Open with one line: `<Day DD Mon, HH:MM tz1 / HH:MM tz2> · DealDock · <platforms> · slot: … · planned: … · coming up: …`
 
 ## 1. Gather (in parallel, one message)
 - `dealdock-trend-scout` with `brand=<slug>; platforms=<list>; date=<today>`. It reads only those platform packs (`sources.md`, `updates-log.md`) and writes `B/plan/radar/YYYY-MM-DD_<platforms>.md`.
@@ -55,7 +55,7 @@ Then ask one question: go with the pick, or an alternative.
 - Continue with `/dealdock-script-writer` (text and carousels) or `/dealdock-make-video` (video).
 
 ## Questions about the internet
-"What's going on with X": answer from today's radar if it covers it. Otherwise run `dealdock-trend-scout` for that platform, or a narrow WebSearch. Open the sources and give a sourced answer plus "what <brand> should do about it".
+"What's going on with X": answer from today's radar if it covers it. Otherwise run `dealdock-trend-scout` for that platform, or a narrow WebSearch. Open the sources and give a sourced answer plus "what DealDock should do about it".
 
 ## Budget
 WebSearch is the default scanner. Apify costs credits: use it only when the user asks for hard numbers.

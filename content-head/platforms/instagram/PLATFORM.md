@@ -1,6 +1,6 @@
 # Instagram: how the platform works (Nov 2026)
 
-Brand-neutral. Applies to any brand posting in English for India and US audiences.
+Applies to DealDock posting in English for India and US audiences.
 
 **Labels:** [Official] = Instagram/Meta/Mosseri. [Press] = news outlet. [Vendor] = tool company blog. [Regulator] = government or legal body. [Self-reg] = industry body (ASCI).
 **Status words:** live / rolling out / in testing / planned / reported.

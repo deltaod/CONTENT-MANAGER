@@ -1,10 +1,10 @@
-# Sound check (every video, any brand, automatic)
+# Sound check (every video, automatic)
 
 `/dealdock-make-video` runs this **before every preview it shows and before delivery**. A video that fails a hard check is not delivered: fix it and run the check again. Report the result table to the user with the delivery.
 
 ## How to run it
 ```
-python "content-head/tools/sound_check.py" <final.mp4> [--vo vo.wav] [--music music.wav] [--sfx sfx.wav] [--platform instagram]
+python content-head/tools/sound_check.py <final.mp4> [--vo vo.wav] [--music music.wav] [--sfx sfx.wav] [--platform instagram]
 ```
 - Pass the stems the build used (the voice-over, the music bed, the SFX bus) when they exist. Then it also checks the balance between them.
 - Without stems, run Demucs (`python -m demucs -n htdemucs --two-stems=vocals -o <cache> <audio.wav>`) on the final mix to get voice vs the rest, and pass those as `--vo` / `--music`.

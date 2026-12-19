@@ -67,7 +67,7 @@ Use this section for every carousel, together with [carousel-design.md](referenc
 
 ## Where files go
 
-Follow the repo's [folder map](../../FOLDERS.md); ask `python content-head/tools/folders.py where <kind>` when unsure.
+Follow the repo's [folder map](../../FOLDERS.md); ask `python content-head/tools/folders.py where <key> --slug <slug>` when unsure (keys: piece, cover_picks, ready, edited, code, assets).
 
 - Working files for a creative (brief.json, prompts, `quality-review.md`, versions): `brands/dealdock/pieces/YYYY-MM-DD_<slug>/`.
 - Cover options and preview board for the team to pick: `VIDEO/DealDock/_Content/1b Cover Picks/<piece>/`.

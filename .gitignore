@@ -13,5 +13,16 @@ telegram_state.json
 telegram_allowed.json
 .claude/
 
-# Team's local work area (created by folders.py init)
+# Setup, runtime and generated output (see FOLDERS.md)
 VIDEO/
+video-studio/node_modules/
+video-studio/out/
+
+.venv/
+.pytest_cache/
+*.mp4
+# Generated audio (rebuild with the video's tools/make_audio.py) and team-supplied voice-overs
+video-assets/*/sfx/
+video-assets/*/music*
+video-assets/*/voice*.mp3
+!video-assets/*/voice-env*.json

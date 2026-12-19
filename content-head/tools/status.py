@@ -1,6 +1,6 @@
-"""Builds VIDEO/<Brand>/_STATUS.md for each brand and VIDEO/_STATUS.md (all brands).
+"""Builds VIDEO/DealDock/_STATUS.md (this repo serves DealDock only).
 
-Usage: python status.py [all | <brand slug>]
+Usage: python status.py
 
 It answers, in plain words: what is waiting on the user, what is ready to post,
 what is in progress. Run by the
@@ -141,26 +141,13 @@ def brand_status(slug):
 
 
 def main():
-    target = sys.argv[1] if len(sys.argv) > 1 else "all"
-    slugs = sorted(d for d in os.listdir(BRANDS) if not d.startswith("_") and os.path.exists(os.path.join(BRANDS, d, "client.json")))
-    if target != "all":
-        slugs = [s for s in slugs if s == target]
-        if not slugs:
-            print(f"Unknown brand slug '{target}'"); sys.exit(1)
-    summary = []
-    for s in slugs:
-        name, w, r, p = brand_status(s)
-        summary.append((name, w, r, p))
-        print(f"{name}: {len(w)} waiting on you, {len(r)} ready to post, {len(p)} in progress")
-    if target == "all":
-        inbox = files_in(os.path.join(VIDEO, "_Inbox"))
-        now = dt.datetime.now().strftime("%a %d %b %Y, %H:%M")
-        out = ["# All brands: status", "", f"Updated {now}. Each brand's folder has its own `_STATUS.md` with the details.", "",
-               "| Brand | Waiting on you | Ready to post | In progress |", "|---|---|---|---|"]
-        for name, w, r, p in summary:
-            out.append(f"| [{name}]({folder_name(name).replace(' ', '%20')}/_STATUS.md) | {len(w)} | {len(r)} | {len(p)} |")
-        out += ["", f"**Inbox:** {len(inbox)} unsorted file(s) in `_Inbox/`." + (" Tell Claude \"sort my inbox\"." if inbox else "")]
-        io.open(os.path.join(VIDEO, "_STATUS.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+    """DealDock is the only brand: rebuild VIDEO/DealDock/_STATUS.md."""
+    slug = "dealdock"
+    name, w, r, p = brand_status(slug)
+    print(f"{name}: {len(w)} waiting on you, {len(r)} ready to post, {len(p)} in progress")
+    inbox = files_in(os.path.join(VIDEO, "_Inbox"))
+    if inbox:
+        print(f"Inbox: {len(inbox)} unsorted file(s) in VIDEO/_Inbox/. Tell Claude \"sort my inbox\".")
 
 
 if __name__ == "__main__":

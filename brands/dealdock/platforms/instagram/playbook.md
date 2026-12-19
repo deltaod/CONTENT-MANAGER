@@ -34,7 +34,7 @@ Carousel / image:
 6. Deliver to `2 Ready to Post/Instagram/<piece>/`, `post_review.py piece <piece>`, publish pack (caption, alt text per slide, first comment, AI info label if photoreal AI). Team taps Post now.
 
 Reel:
-1. Topic. 2. Script with 3 hooks + voice-over block + picture plan; fact-checker + panel. 3. Voice MP3 in `0 Record Voice`. 4. Style / Motion 1-3 / Mix 1-4 picks, stop until picked. 5. Storyboard, build in motion-studio, `sound_check.py` (any FAIL = fix), Review. Posted by hand.
+1. Topic. 2. Script with 3 hooks + voice-over block + picture plan; fact-checker + panel. 3. Voice MP3 in `0 Record Voice`. 4. Style / Motion 1-3 / Mix 1-4 picks, stop until picked. 5. Storyboard, build in video-studio, `sound_check.py` (any FAIL = fix), Review. Posted by hand.
 
 ## After posting
 Reply to every comment in the first hour. `insights_pull.py` fills `metrics.csv` (views, reach, saves, shares, likes, comments). Weekly `dna_weights.py` updates tag weights.

@@ -15,7 +15,7 @@ const { fontFamily } = loadFont("normal", { weights: ["600", "800", "900"], subs
 const FPS = 30;
 const W = 1080;
 const H = 1920;
-const A = (p: string) => staticFile(`clients/dealdock/brand-deal-reply/${p}`);
+const A = (p: string) => staticFile(`brand-deal-reply/${p}`);
 const C = { ink: "#191D1B", yellow: "#F9D84A", white: "#FFFFFF", purple: "#6B3FD1", red: "#FF4D5A", green: "#2BD47D", grey: "#8A9196" };
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -859,7 +859,7 @@ function Scenes({ t }: { t: number }) {
       <AbsoluteFill key="end">
         <div style={{ position: "absolute", top: 360, width: "100%", display: "grid", placeItems: "center", transform: `scale(${pop(t, M.endCard + 0.1, 0.5)}) rotate(${(1 - pop(t, M.endCard + 0.1, 0.5)) * -30}deg)` }}>
           <div style={{ width: 380, height: 380, borderRadius: 100, background: C.white, display: "grid", placeItems: "center", boxShadow: "0 30px 0 rgba(0,0,0,0.2)" }}>
-            <Img src={staticFile("clients/dealdock/character/dealdock-logo.svg")} style={{ width: 330, height: 330 }} />
+            <Img src={staticFile("character/dealdock-logo.svg")} style={{ width: 330, height: 330 }} />
           </div>
         </div>
         <div style={{ position: "absolute", top: 800, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 150, color: C.ink, letterSpacing: -4, transform: `translateY(${(1 - pop(t, M.endCard + 0.35, 0.45)) * 200}px)`, opacity: clamp((lt - 0.3) * 5) }}>{TX.brandSign}</div>

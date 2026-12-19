@@ -1,7 +1,8 @@
-"""Tests for folders.py (folder layout: init, check, where).
-
-Run:  python -m unittest discover -s content-head/tools/tests -p "test_folders.py"
+"""Tests for content-head/tools/folders.py. Run:
+python -m unittest discover -s content-head/tools/tests -p "test_folders.py"
 """
+import contextlib
+import io
 import json
 import shutil
 import sys
@@ -10,98 +11,131 @@ import unittest
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[1]
-REPO = TOOLS.parents[1]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(TOOLS))
-
 import folders  # noqa: E402
 
 
-class FolderLayoutTests(unittest.TestCase):
+def run(root, *args):
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = folders.main(["--root", str(root), *args])
+    return code, out.getvalue(), err.getvalue()
+
+
+class TempLayout(unittest.TestCase):
+    """A scratch repo with the real manifest and every tracked folder, so tests never touch the checkout."""
+
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp())
-        (self.root / "content-head").mkdir()
-        shutil.copy(REPO / folders.SPEC_PATH, self.root / folders.SPEC_PATH)
-        shutil.copy(REPO / "FOLDERS.md", self.root / "FOLDERS.md")
-        for name in ("README.md", "CLAUDE.md", "SKILL.md", "pyproject.toml"):
-            (self.root / name).write_text("x", encoding="utf-8")
-        (self.root / ".gitignore").write_text("node_modules/\n", encoding="utf-8")
-        (self.root / "content-head" / "README.md").write_text("x", encoding="utf-8")
-        self.spec = folders.load_spec(self.root)
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        (self.tmp / "content-head").mkdir()
+        shutil.copy(REPO / "content-head/folders.json", self.tmp / "content-head/folders.json")
+        manifest = folders.load_manifest(self.tmp)
+        for e in manifest["folders"]:
+            if e["kind"] == "tracked":
+                (self.tmp / e["path"]).mkdir(parents=True, exist_ok=True)
+        (self.tmp / "FOLDERS.md").write_text(folders.render_docs(manifest), encoding="utf-8")
 
-    def tearDown(self):
-        shutil.rmtree(self.root, ignore_errors=True)
 
-    def fresh(self):
-        folders.init(self.root)
-        for f in ("brands/dealdock/CLIENT.md", "brands/dealdock/client.json",
-                  "brands/dealdock/analytics/experiments.md", "brands/dealdock/analytics/metrics.csv"):
-            (self.root / f).write_text("x", encoding="utf-8")
+class ManifestTests(unittest.TestCase):
+    def test_real_manifest_is_well_formed(self):
+        manifest = folders.load_manifest(REPO)
+        self.assertEqual(manifest["brand"], "DealDock")
+        paths = [e["path"] for e in manifest["folders"]]
+        self.assertEqual(len(paths), len(set(paths)))
+        for p in paths:
+            parent = str(Path(p).parent).replace("\\", "/")
+            self.assertTrue(parent == "." or parent in paths, p)
 
-    def test_init_creates_every_folder_and_ignores_local_area(self):
-        folders.init(self.root)
-        for e in self.spec["folders"]:
-            self.assertTrue((self.root / e["path"]).is_dir(), e["path"])
-        self.assertIn("VIDEO/", (self.root / ".gitignore").read_text(encoding="utf-8"))
-        self.assertTrue((self.root / "brands/dealdock/pieces/.gitkeep").exists())
-        self.assertFalse((self.root / "VIDEO/_Inbox/.gitkeep").exists())
-        self.assertEqual(folders.init(self.root), [], "a second init changes nothing")
+    def test_where_keys_use_known_placeholders(self):
+        manifest = folders.load_manifest(REPO)
+        for key, template in manifest["where"].items():
+            for name in __import__("re").findall(r"{(\w+)}", template):
+                self.assertIn(name, {"slug", "name", "platform"}, key)
 
-    def test_fresh_install_passes_check(self):
-        self.fresh()
-        r = folders.check(self.root)
-        self.assertEqual(r["problems"], [])
 
-    def test_missing_folder_is_a_problem(self):
-        r = folders.check(self.root)
-        self.assertTrue(any("missing folder" in p and "brands/dealdock/pieces" in p for p in r["problems"]))
+class CheckTests(TempLayout):
+    def test_runtime_folders_missing_before_init(self):
+        code, out, _ = run(self.tmp, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("VIDEO/DealDock/_Content/1b Style Picks/ is missing", out)
 
-    def test_loose_root_file_and_unknown_top_folder(self):
-        self.fresh()
-        (self.root / "notes.txt").write_text("x", encoding="utf-8")
-        (self.root / "stuff").mkdir()
-        (self.root / "stuff" / "a.md").write_text("x", encoding="utf-8")
-        p = "\n".join(folders.check(self.root)["problems"])
-        self.assertIn("loose file at the repo root: notes.txt", p)
-        self.assertIn("unknown top-level folder: stuff/", p)
+    def test_clean_after_init(self):
+        self.assertEqual(run(self.tmp, "init")[0], 0)
+        code, out, _ = run(self.tmp, "check")
+        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "0 problems"))
 
-    def test_dated_folders_need_dated_names(self):
-        self.fresh()
-        (self.root / "brands/dealdock/pieces/2026-12-19_running-late").mkdir()
-        (self.root / "brands/dealdock/pieces/2026-12-19_running-late/copy.md").write_text("x", encoding="utf-8")
-        (self.root / "brands/dealdock/pieces/running-late").mkdir()
-        (self.root / "brands/dealdock/pieces/running-late/copy.md").write_text("x", encoding="utf-8")
-        p = "\n".join(folders.check(self.root)["problems"])
-        self.assertIn("unexpected folder in brands/dealdock/pieces/: running-late/", p)
-        self.assertNotIn("2026-12-19_running-late", p)
+    def test_init_is_idempotent(self):
+        run(self.tmp, "init")
+        code, out, _ = run(self.tmp, "init")
+        self.assertEqual(code, 0)
+        self.assertIn("0 folder(s) created", out)
 
-    def test_junk_files_and_skill_without_skill_md(self):
-        self.fresh()
-        (self.root / "brands/dealdock/strategy/Thumbs.db").write_text("x", encoding="utf-8")
-        (self.root / "brands/dealdock/strategy/pillars - Copy.md").write_text("x", encoding="utf-8")
-        (self.root / "content-head/skills/dealdock-empty").mkdir()
-        (self.root / "content-head/skills/dealdock-empty/notes.md").write_text("x", encoding="utf-8")
-        p = "\n".join(folders.check(self.root)["problems"])
-        self.assertIn("junk or copy file: brands/dealdock/strategy/Thumbs.db", p)
-        self.assertIn("pillars - Copy.md", p)
-        self.assertIn("skill folder without SKILL.md: content-head/skills/dealdock-empty/", p)
+    def test_unlisted_top_level_folder_is_flagged(self):
+        run(self.tmp, "init")
+        (self.tmp / "other-client").mkdir()
+        code, out, _ = run(self.tmp, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("other-client/ is not in folders.json", out)
 
-    def test_duplicates_are_noted(self):
-        self.fresh()
-        blob = b"z" * (300 * 1024)
-        (self.root / "examples/a.png").write_bytes(blob)
-        (self.root / "examples/b.png").write_bytes(blob)
-        notes = "\n".join(folders.check(self.root)["notes"])
-        self.assertIn("duplicate copies", notes)
+    def test_unlisted_child_of_listed_folder_is_flagged(self):
+        run(self.tmp, "init")
+        (self.tmp / "brands/dealdock/surprise").mkdir()
+        code, out, _ = run(self.tmp, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("brands/dealdock/surprise/", out)
 
-    def test_where_knows_the_ready_folder(self):
-        self.assertIn("2 Ready to Post", self.spec["places"]["ready"])
-        self.assertEqual(folders.main(["where", "piece", "--root", str(self.root)]), 0)
-        self.assertEqual(folders.main(["where", "nope", "--root", str(self.root)]), 1)
+    def test_open_folder_accepts_new_children(self):
+        run(self.tmp, "init")
+        (self.tmp / "video-code/videos/new-reel").mkdir()
+        self.assertEqual(run(self.tmp, "check")[0], 0)
 
-    def test_folders_md_lists_every_folder(self):
-        text = (REPO / "FOLDERS.md").read_text(encoding="utf-8")
-        missing = [e["path"] for e in self.spec["folders"] if f"`{e['path']}/`" not in text]
-        self.assertEqual(missing, [])
+    def test_ignored_folders_are_not_flagged(self):
+        run(self.tmp, "init")
+        (self.tmp / "node_modules").mkdir()
+        (self.tmp / "content-head/tools/__pycache__").mkdir()
+        self.assertEqual(run(self.tmp, "check")[0], 0)
+
+    def test_doc_out_of_sync_is_flagged(self):
+        run(self.tmp, "init")
+        doc = self.tmp / "FOLDERS.md"
+        doc.write_text(doc.read_text(encoding="utf-8").replace("`video-studio/`", "`removed/`"), encoding="utf-8")
+        code, out, _ = run(self.tmp, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("FOLDERS.md does not mention video-studio/", out)
+
+    def test_docs_command_repairs_the_doc(self):
+        run(self.tmp, "init")
+        (self.tmp / "FOLDERS.md").write_text("stale", encoding="utf-8")
+        self.assertEqual(run(self.tmp, "check")[0], 1)
+        run(self.tmp, "docs")
+        self.assertEqual(run(self.tmp, "check")[0], 0)
+
+
+class WhereTests(TempLayout):
+    def test_code_and_assets(self):
+        _, out, _ = run(self.tmp, "where", "code", "--slug", "brand-deal-reply")
+        self.assertEqual(Path(out.strip()), self.tmp / "video-code/videos/brand-deal-reply")
+        _, out, _ = run(self.tmp, "where", "assets", "--slug", "brand-deal-reply")
+        self.assertEqual(Path(out.strip()), self.tmp / "video-assets/brand-deal-reply")
+
+    def test_handoff_uses_video_name(self):
+        _, out, _ = run(self.tmp, "where", "edited", "--name", "Brand Deal Reply")
+        self.assertEqual(Path(out.strip()), self.tmp / "VIDEO/DealDock/Brand Deal Reply/4 Edited Video")
+
+    def test_missing_argument_is_an_error(self):
+        code, _, err = run(self.tmp, "where", "edited")
+        self.assertEqual(code, 2)
+        self.assertIn("--name", err)
+
+    def test_unknown_key_and_path_escape_are_errors(self):
+        self.assertEqual(run(self.tmp, "where", "nope")[0], 2)
+        self.assertEqual(run(self.tmp, "where", "code", "--slug", "../../x")[0], 2)
+
+    def test_create_makes_the_folder(self):
+        run(self.tmp, "where", "plan", "--slug", "demo", "--create")
+        self.assertTrue((self.tmp / "brands/dealdock/notes/plans/demo").is_dir())
 
 
 if __name__ == "__main__":

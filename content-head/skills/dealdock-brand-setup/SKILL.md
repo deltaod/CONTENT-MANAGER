@@ -1,11 +1,11 @@
 ---
 name: dealdock-brand-setup
-description: 'DealDock only (the DEALDOCK CONTENT MANAGER workspace). Fill and fix DealDock''s content profile, including markets, audience and personas, offer and true claims, pillars, voice, research topics, platforms and handles, posting windows, competitors and moments. Use for fill in or fix the DealDock profile.'
+description: 'DealDock only (this repo). Fill and fix DealDock''s content profile, including markets, audience and personas, offer and true claims, pillars, voice, research topics, platforms and handles, posting windows, competitors and moments. Use for fill in or fix the DealDock profile.'
 ---
 
 # /dealdock-brand-setup
 
-ROOT = the repo root (the folder holding the top-level `SKILL.md`). This workspace has one brand: DealDock (`ROOT/brands/dealdock/`). New brands or clients are never added here. They go to the VIDEO EDITOR workspace (its `brand-setup` skill).
+ROOT = the repo root (the folder this repo was cloned into). This workspace has one brand: DealDock (`ROOT/brands/dealdock/`). No other brand or client is ever added here.
 
 Missing template files: copy them from `ROOT/content-head/templates/brand/` into `ROOT/brands/dealdock/`, never overwriting an existing file.
 
@@ -37,5 +37,5 @@ Missing template files: copy them from `ROOT/content-head/templates/brand/` into
    - `sheetId` and `sheetTabs` (optional; without them a local `plan/calendar.csv` is used)
    - `researchVault` (optional)
    - `openDecisions`, `archivedBefore`
-6. **Conflicts:** if the brand's rules conflict anywhere (for example, the editor profile says faceless and the content notes say founder-led), don't choose. Record it under `openDecisions` with a safe default, and tell the user.
+6. **Conflicts:** if the brand's rules conflict anywhere (for example, CLIENT.md says faceless and the content notes say founder-led), don't choose. Record it under `openDecisions` with a safe default, and tell the user.
 7. Finish with `content-status`, and a 5-line summary of what was filled and what's still empty.

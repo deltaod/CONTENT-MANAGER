@@ -19,7 +19,7 @@ const { fontFamily: DISPLAY } = loadDisplay("normal", { weights: ["800", "900"],
 const FPS = 30;
 const W = 1080;
 const H = 1920;
-const A = (p: string) => staticFile(`clients/dealdock/how-a-brand-deal-works/${p}`);
+const A = (p: string) => staticFile(`how-a-brand-deal-works/${p}`);
 const C = {
   ink: "#191D1B", ink2: "#2B3130", yellow: "#F9D84A", yellow2: "#E3BE2C", cream: "#F3EFE6", white: "#FFFFFF",
   // v5 palette (user: change the blue): the "purple" slots now hold coral, the "lav" slots soft peach. Names kept so the scene code is unchanged.

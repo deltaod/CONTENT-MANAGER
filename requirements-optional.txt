@@ -1,0 +1,5 @@
+# Heavy extras. Install only on the PC that needs them: python content-head/tools/setup.py --heavy
+# They are large downloads and every tool degrades gracefully without them.
+rapidocr-onnxruntime>=1.3   # on-screen text check inside sound_check.py / ocr_check.py (OCR of rendered frames)
+openai-whisper>=20231117    # word timings from a voice-over
+demucs>=4.0.0               # split voice from music when no stems are available (sound_check.py)

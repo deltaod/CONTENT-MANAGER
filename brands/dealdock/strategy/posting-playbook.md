@@ -90,7 +90,7 @@ Every post-pack and calendar row records the **window letter (A/B/L)**, so the S
 - Research: WebSearch and opened sources. Apify only within its free monthly credit, and only when hard numbers are needed.
 - Voice-over: commercially cleared only. A founder records it (unnamed, off camera), until a paid voice plan exists. No ElevenLabs Free-tier voices in posted content.
 - Music: Instagram's in-app music library added at posting, or free tracks whose licence allows commercial use (licence noted in the piece folder). SFX: Freesound CC0 first.
-- Design and video: code-drawn motion graphics (Remotion in the VIDEO EDITOR), free tiers only.
+- Design and video: code-drawn motion graphics (Remotion in `video-studio/`), free tiers only.
 - Scheduling: Meta Business Suite or Edits (free). X without Premium. LinkedIn company page (free).
 - Analytics: screenshots and exports dropped in `VIDEO/DealDock/_Content/3 Drop Insights Here`, read by `/dealdock-analytics-review`.
 
