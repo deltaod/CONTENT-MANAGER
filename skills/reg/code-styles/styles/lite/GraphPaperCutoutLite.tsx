@@ -1,33 +1,47 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { loadFont as loadArchivo } from "@remotion/google-fonts/Archivo";
+import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadSerif } from "@remotion/google-fonts/SourceSerif4";
 import { FitText } from "../../FitText";
 import { RegSlideProps, inkFor, splitPlaceholders } from "../../types";
-import { Icon, pickIcon } from "../../icons";
+import { pickIcon } from "../../icons";
+import { GrainOverlay, KitDefs, KitObject } from "./kit";
 
 /*
  * Lite code version of Codex style #41 "Graph paper cutout"
  * (reference: assets/design-references/09_graph-paper-cutout.jpg). Not the ImageGen original.
- * Full-page graph lines, bold sans headline, a contrasting serif line, hand-drawn white arrow and
- * burst marks, and a large white-rimmed "cutout" object drawn as a line icon split into two parts.
- * The reference's yellow field is replaced (DealDock never uses yellow).
+ * Flat field with graph lines; bold all-caps sans headline; a contrasting serif line; white
+ * hand-drawn loop arrow, black burst marks and a white crosshatch in the corner; a large
+ * black-and-white "photo" object with a white sticker edge, split in two with the top piece
+ * lifted (the reference's open-head cutout, as an object). Yellow field replaced (DealDock never
+ * uses yellow): pass any light background.
  */
-const sans = loadArchivo("normal", { weights: ["800"], subsets: ["latin"] });
+const sans = loadPoppins("normal", { weights: ["800"], subsets: ["latin"] });
 const serif = loadSerif("normal", { weights: ["400", "600"], subsets: ["latin"] });
 const ready = Promise.all([sans.waitUntilDone(), serif.waitUntilDone()]);
 
-const Burst: React.FC<{ x: number; y: number; color: string; flip?: boolean }> = ({ x, y, color, flip }) => (
-  <svg width="140" height="120" viewBox="0 0 140 120" style={{ position: "absolute", left: x, top: y, transform: flip ? "scaleX(-1)" : undefined }}>
-    <path d="M20 90L46 60M64 86L72 40M104 92L130 20" stroke={color} strokeWidth="7" strokeLinecap="round" />
+const Burst: React.FC<{ x: number; y: number; color: string; s?: number; rot?: number }> = ({ x, y, color, s = 1, rot = 0 }) => (
+  <svg width={150 * s} height={130 * s} viewBox="0 0 150 130" style={{ position: "absolute", left: x, top: y, transform: `rotate(${rot}deg)` }}>
+    <path d="M18 100L52 70M78 96L84 30M118 100L140 12" stroke={color} strokeWidth="6" strokeLinecap="round" />
   </svg>
 );
 
-const CurlyArrow: React.FC<{ color: string }> = ({ color }) => (
-  <svg width="200" height="320" viewBox="0 0 200 320" style={{ position: "absolute", left: 70, top: "62%" }}>
-    <circle cx="70" cy="20" r="9" fill={color} />
-    <path d="M70 20 C 0 80, 10 200, 80 220 C 130 235, 120 180, 95 190 C 70 200, 90 260, 160 270" fill="none" stroke={color} strokeWidth="7" strokeLinecap="round" />
-    <path d="M140 250 L162 271 L136 286" fill="none" stroke={color} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+const LoopArrow: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <svg width="190" height="330" viewBox="0 0 190 330" style={{ position: "absolute", left: x, top: y }}>
+    <circle cx="66" cy="14" r="10" fill="#fff" />
+    <path d="M66 14 C 0 70, -6 200, 70 230 C 120 250, 116 190, 92 196 C 62 204, 84 280, 160 288" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+    <path d="M138 266 L162 289 L136 306" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Hatch: React.FC = () => (
+  <svg width="230" height="150" viewBox="0 0 230 150" style={{ position: "absolute", right: -10, top: -10 }}>
+    {[0, 1, 2, 3].map((i) => (
+      <path key={`a${i}`} d={`M${40 + i * 50} 0L${i * 50} 140`} stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+    ))}
+    {[0, 1, 2].map((i) => (
+      <path key={`b${i}`} d={`M20 ${10 + i * 40}L230 ${70 + i * 40}`} stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+    ))}
   </svg>
 );
 
@@ -36,38 +50,39 @@ export const GraphPaperCutoutLite: React.FC<RegSlideProps> = ({ width, height, s
   const pad = Math.round(width * 0.08);
   const inner = width - pad * 2;
   const icon = pickIcon(`${slide.headline} ${slide.body}`, index);
-  const lineColor = ink === "#111111" ? "rgba(0,0,0,.10)" : "rgba(255,255,255,.12)";
+  const lineColor = ink === "#111111" ? "rgba(0,0,0,.09)" : "rgba(255,255,255,.12)";
   const grid = `linear-gradient(${lineColor} 2px, transparent 2px), linear-gradient(90deg, ${lineColor} 2px, transparent 2px)`;
-  const iconSize = width * 0.34;
+  const bodyWords = slide.body ? slide.body.split(" ").length : 0;
+  const long = bodyWords > 18;
+  const obj = width * (long ? 0.56 : 0.72);
+  const uid = `gp${index}`;
 
   return (
-    <AbsoluteFill style={{ background: slide.background, backgroundImage: grid, backgroundSize: "60px 60px", padding: pad, overflow: "hidden" }}>
-      <Burst x={width * 0.72} y={height * 0.1} color={ink} />
-      <div style={{ marginTop: height * 0.12, display: "flex", flexDirection: "column", gap: 40 }}>
-        <FitText max={108} min={50} width={inner} height={height * 0.24} ready={ready} style={{ fontFamily: sans.fontFamily, fontWeight: 800, lineHeight: 1.04, letterSpacing: "-0.02em", color: ink }}>
+    <AbsoluteFill style={{ background: slide.background, backgroundImage: grid, backgroundSize: "56px 56px", overflow: "hidden" }}>
+      <KitDefs uid={uid} />
+      <Hatch />
+      <div style={{ position: "absolute", left: pad, top: height * 0.17, width: inner }}>
+        <FitText max={92} min={46} width={inner} height={height * 0.2} ready={ready} style={{ fontFamily: sans.fontFamily, fontWeight: 800, lineHeight: 1.08, letterSpacing: "-0.01em", textTransform: "uppercase", color: ink }}>
           {slide.headline}
         </FitText>
-        {slide.body ? (
-          <div style={{ width: inner * 0.92, fontFamily: serif.fontFamily, fontWeight: 400, fontSize: 40, lineHeight: 1.38, color: ink }}>
-            {splitPlaceholders(slide.body).map((p, i) => (
-              <span key={i} style={p.slot ? { fontWeight: 600, background: "rgba(255,255,255,.75)", padding: "0 6px" } : undefined}>{p.text}</span>
-            ))}
-          </div>
-        ) : null}
       </div>
-      <CurlyArrow color="#FFFFFF" />
-      <div style={{ position: "absolute", right: pad * 0.6, bottom: pad * 0.4, display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <div style={{ clipPath: "inset(0 0 52% 0)", transform: "translate(-12px, -26px) rotate(-6deg)", filter: "drop-shadow(0 0 0 #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25))" }}>
-          <div style={{ background: "#FFFFFF", borderRadius: 28, padding: 18 }}>
-            <Icon name={icon} size={iconSize} stroke="#111111" fill="#F2F2F2" weight={4} />
-          </div>
+      <Burst x={width * 0.76} y={height * 0.05} color={ink} />
+      {slide.body ? (
+        <div style={{ position: "absolute", left: long ? pad : width * 0.3, right: pad, top: height * 0.42, fontFamily: serif.fontFamily, fontWeight: 400, fontSize: long ? 38 : 50, lineHeight: 1.3, letterSpacing: "-0.01em", color: ink, zIndex: 2 }}>
+          {splitPlaceholders(slide.body).map((p, i) => (
+            <span key={i} style={p.slot ? { fontWeight: 600, background: "rgba(255,255,255,.7)", padding: "0 6px" } : undefined}>{p.text}</span>
+          ))}
         </div>
-        <div style={{ clipPath: "inset(48% 0 0 0)", marginTop: -iconSize - 36, filter: "drop-shadow(0 6px 10px rgba(0,0,0,.25))" }}>
-          <div style={{ background: "#FFFFFF", borderRadius: 28, padding: 18 }}>
-            <Icon name={icon} size={iconSize} stroke="#111111" fill="#F2F2F2" weight={4} />
-          </div>
-        </div>
+      ) : null}
+      {slide.body && !long ? <Burst x={width * 0.18} y={height * 0.36} color={ink} s={0.8} rot={-20} /> : null}
+      <LoopArrow x={pad * 0.7} y={height * (long ? 0.64 : 0.36)} />
+      <div style={{ position: "absolute", right: -obj * 0.08, bottom: -obj * 0.12 }}>
+        <KitObject name={icon} finish="photo" size={obj} uid={uid} rim clip="bottom" />
       </div>
+      <div style={{ position: "absolute", right: -obj * 0.02, bottom: -obj * 0.12 + obj * 0.16 }}>
+        <KitObject name={icon} finish="photo" size={obj} uid={uid} rim clip="top" style={{ transform: "rotate(-5deg)" }} />
+      </div>
+      <GrainOverlay opacity={0.1} />
     </AbsoluteFill>
   );
 };

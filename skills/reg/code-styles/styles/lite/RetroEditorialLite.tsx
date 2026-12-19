@@ -1,49 +1,69 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { loadFont as loadBodoni } from "@remotion/google-fonts/BodoniModa";
+import { loadFont as loadInstrument } from "@remotion/google-fonts/InstrumentSerif";
 import { FitText } from "../../FitText";
 import { RegSlideProps, inkFor, splitPlaceholders } from "../../types";
+import { pickIcon } from "../../icons";
+import { GrainOverlay, KitDefs, KitObject } from "./kit";
 
 /*
  * Lite code version of Codex style #36 "Retro editorial"
  * (reference: assets/design-references/04_retro-editorial.png). Not the ImageGen original.
- * Off-white print field, oversized very heavy grotesk for the first part of the headline paired
- * tightly with a thin narrow italic serif for the rest, small secondary datum, and a pale grey
- * geometric field in the lower half where the original has archival photo cutouts.
+ * Off-white print field; an oversized, very heavy, tightly tracked grotesk for the first part of
+ * the headline locked up with a thin, narrow italic serif for the rest (slightly overlapping);
+ * a giant pale-grey gradient letterform in the lower half and, in front of it, a large
+ * black-and-white "photo" object cropped by the bottom edge where the original has archival
+ * cutouts of people (faceless rule).
  */
 const inter = loadInter("normal", { weights: ["500", "900"], subsets: ["latin"] });
-const bodoni = loadBodoni("italic", { weights: ["400"], subsets: ["latin"] });
-const ready = Promise.all([inter.waitUntilDone(), bodoni.waitUntilDone()]);
+const inst = loadInstrument("italic", { weights: ["400"], subsets: ["latin"] });
+const ready = Promise.all([inter.waitUntilDone(), inst.waitUntilDone()]);
 
-export const RetroEditorialLite: React.FC<RegSlideProps> = ({ width, height, slide }) => {
+export const RetroEditorialLite: React.FC<RegSlideProps> = ({ width, height, slide, index }) => {
   const ink = inkFor(slide.background);
-  const pad = Math.round(width * 0.08);
+  const pad = Math.round(width * 0.075);
   const inner = width - pad * 2;
   const words = slide.headline.split(" ");
-  const cut = Math.max(1, Math.ceil(words.length * 0.45));
+  const cut = words.length <= 3 ? 1 : 2;
   const heavy = words.slice(0, cut).join(" ");
   const italic = words.slice(cut).join(" ");
+  const bodyWords = slide.body ? slide.body.split(" ").length : 0;
+  const obj = width * (bodyWords > 18 ? 0.58 : bodyWords ? 0.7 : 0.84);
+  const icon = pickIcon(`${slide.headline} ${slide.body}`, index);
+  const letter = (words[0] ?? "A").replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase() || "A";
+  const uid = `re${index}`;
+  const dark = ink !== "#111111";
 
   return (
-    <AbsoluteFill style={{ background: slide.background, padding: pad, overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: height * 0.24, background: "linear-gradient(180deg, #C9CED4 0%, #E4E6E8 100%)", clipPath: "polygon(0 22%, 38% 22%, 38% 0, 70% 0, 70% 30%, 100% 30%, 100% 100%, 0 100%)", opacity: ink === "#111111" ? 0.9 : 0.25 }} />
-      <FitText max={190} min={60} width={inner} height={height * 0.44} ready={ready} style={{ lineHeight: 0.96, color: ink }}>
-        <span style={{ fontFamily: inter.fontFamily, fontWeight: 900, letterSpacing: "-0.055em" }}>{heavy}</span>
+    <AbsoluteFill style={{ background: slide.background, overflow: "hidden" }}>
+      <KitDefs uid={uid} />
+      <div style={{ position: "absolute", left: width * 0.04, bottom: -height * 0.12, fontFamily: inter.fontFamily, fontWeight: 900, fontSize: height * 0.62, lineHeight: 1, letterSpacing: "-0.06em", background: dark ? "linear-gradient(180deg, #3A3D42, #1C1D20)" : "linear-gradient(180deg, #B9C0C8 0%, #DADDE0 70%, #ECECEA 100%)", WebkitBackgroundClip: "text", color: "transparent" }}>
+        {letter}
+      </div>
+      <div style={{ position: "relative", padding: `${pad * 1.1}px ${pad}px 0` }}>
+        <FitText max={210} min={64} width={inner} height={height * 0.24} ready={ready} style={{ fontFamily: inter.fontFamily, fontWeight: 900, lineHeight: 0.9, letterSpacing: "-0.065em", color: ink }}>
+          {heavy}
+        </FitText>
         {italic ? (
-          <>
-            {" "}
-            <span style={{ fontFamily: bodoni.fontFamily, fontStyle: "italic", fontWeight: 400, letterSpacing: "-0.02em" }}>{italic}</span>
-          </>
+          <div style={{ marginTop: -height * 0.012 }}>
+            <FitText max={190} min={60} width={inner} height={height * 0.24} ready={ready} style={{ fontFamily: inst.fontFamily, fontStyle: "italic", fontWeight: 400, lineHeight: 0.92, letterSpacing: "-0.035em", color: ink }}>
+              {italic}
+            </FitText>
+          </div>
         ) : null}
-      </FitText>
-      {slide.body ? (
-        <div style={{ position: "relative", marginTop: 48, width: inner * 0.82, fontFamily: inter.fontFamily, fontWeight: 500, fontSize: 38, lineHeight: 1.45, color: ink }}>
-          {splitPlaceholders(slide.body).map((p, i) => (
-            <span key={i} style={p.slot ? { fontFamily: bodoni.fontFamily, fontStyle: "italic", fontSize: 44 } : undefined}>{p.text}</span>
-          ))}
-        </div>
-      ) : null}
+        {slide.body ? (
+          <div style={{ marginTop: 26, width: inner * 0.84, fontFamily: inter.fontFamily, fontWeight: 500, fontSize: bodyWords > 18 ? 32 : 36, lineHeight: 1.42, color: ink }}>
+            {splitPlaceholders(slide.body).map((p, i) => (
+              <span key={i} style={p.slot ? { fontFamily: inst.fontFamily, fontStyle: "italic", fontSize: "1.25em" } : undefined}>{p.text}</span>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      <div style={{ position: "absolute", right: width * 0.02, bottom: -obj * 0.2 }}>
+        <KitObject name={icon} finish="photo" size={obj} uid={uid} />
+      </div>
+      <GrainOverlay opacity={0.12} />
     </AbsoluteFill>
   );
 };
