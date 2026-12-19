@@ -5,7 +5,7 @@ tools: WebSearch, WebFetch, Read, Grep, Glob, Write
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`.
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). B = `ROOT/brands/dealdock`.
 
 Founder rule (27 Nov 2026): "check high level products or brands video or check their contents, at least 10 brands" before writing a piece.
 

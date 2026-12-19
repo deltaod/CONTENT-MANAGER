@@ -12,3 +12,6 @@ telegram_config.json*
 telegram_state.json
 telegram_allowed.json
 .claude/
+
+# Team's local work area (created by folders.py init)
+VIDEO/

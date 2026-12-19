@@ -5,7 +5,7 @@ description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Plan new co
 
 # /dealdock-idea-bank
 
-Start with the scope from the dealdock-content-head router (`C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\content-head\skills\dealdock-content-head\SKILL.md`): one brand, the platforms named, or ask. B = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\brands\dealdock`.
+Start with the scope from the dealdock-content-head router (`content-head/skills/dealdock-content-head/SKILL.md`): one brand, the platforms named, or ask. B = `brands/dealdock`.
 
 The memory is `B/plan/ideas-log.md`, one row per idea ever planned. Its columns are: ID | Title | Platform | Pillar | Format | Hook formula | Angle key | Main source | Status | Added. Read all of it every time. Never delete rows. Also read `B/strategy/rejected-and-preferences.md` (never re-suggest a rejected angle; follow every preference) and `B/plan/content-dna.csv` (the near-repeat rule in `ROOT/content-head/playbooks/content-dna.md`).
 

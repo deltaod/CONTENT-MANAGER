@@ -2,7 +2,7 @@
 
 The owner is collecting design taste, not asking to copy screenshot subjects or write content now. Read the chosen source image and its `styles.json` record. Recipe percentages are starting estimates. Keep the approved content and selected visual grammar separate.
 
-This file documents the original seven recipes. See [added owner recipes](owner-design-recipes.md) and linked full specs for seven more individual references and eight layout boards. For carousel reference intake and generation use [carousel design](carousel-design.md).
+This file documents the original seven recipes. See [added owner recipes](owner-design-recipes.md) and linked full specs for seven more individual references and nine layout boards (board 09 is in `carousel-design.md`). For carousel reference intake and generation use [carousel design](carousel-design.md).
 
 ## Decide imagery from the future content
 

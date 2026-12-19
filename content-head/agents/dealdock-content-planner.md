@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Write, Bash
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`. CH = `ROOT/content-head`. Brand is always DealDock. Claude prepares; the team approves and posts. You only plan.
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). B = `ROOT/brands/dealdock`. CH = `ROOT/content-head`. Brand is always DealDock. Claude prepares; the team approves and posts. You only plan.
 
 ## Read first (all of it, in this order)
 1. `B/strategy/rejected-and-preferences.md`: every "no" and preference. The newest dated line wins. Never plan a rejected idea, style or angle.

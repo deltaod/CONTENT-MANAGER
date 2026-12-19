@@ -5,13 +5,13 @@ description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Research a 
 
 # /dealdock-content-research
 
-Start with the scope from the dealdock-content-head router: one brand, plus the platforms if the topic is platform-specific. B = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\brands\dealdock`.
+Start with the scope from the dealdock-content-head router: one brand, plus the platforms if the topic is platform-specific. B = `brands/dealdock`.
 
 **Where notes go:**
 - If `content.researchVault` is set in client.json, that vault is the home. Read its `CLAUDE.md` (or the `CLAUDE.md` at the vault root) and follow its rules, templates and sync commands. For example, DealDock's vault is a git repo shared by both founders.
 - Otherwise, write to `B/research/YYYY-MM-DD_<topic>.md`.
 - Platform-wide findings useful for every brand (an algorithm change, a new format, new specs) also go to the platform pack:
-  - one dated line in `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\content-head\platforms\<p>\updates-log.md`
+  - one dated line in `content-head/platforms/<p>/updates-log.md`
   - a fix in that pack's files if a rule changed
 
 **Jobs:**

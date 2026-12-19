@@ -2,7 +2,7 @@
 
 Visually inspected 14 December 2026. Read the chosen image and full style spec before use. These references do not supply topics, hooks, claims, scripts or CTAs. For the saved REG route, attach the actual bundled image. The latest [design-choice rule](design-choice.md) also permits an original design only when explicitly chosen for the creative; these recipes do not authorize an automatic original-design fallback.
 
-The eight files under `skills/reg/assets/design-references/carousel/` are multi-panel boards. They provide layout families, not verified original slide order. Never render a whole board as one final slide.
+The nine files under `skills/reg/assets/design-references/carousel/` are multi-panel boards (board 09, `minimal-creator-editorial`, is described in `carousel-design.md`). They provide layout families, not verified original slide order. Never render a whole board as one final slide.
 
 ## Red cartoon display (`red-cartoon-display`)
 

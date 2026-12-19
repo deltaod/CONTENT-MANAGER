@@ -9,7 +9,7 @@ This is the only skill that crosses platforms, and it still respects the scope:
 - **The user named targets** ("make the X version"): make those only.
 - **No targets named:** ask with AskUserQuestion (multiSelect), offering the brand's active platforms except the source one, plus "Threads / YouTube Shorts / Facebook" if the brand uses them (`content.otherPlatforms`). Recommend in the question which ones are worth it, using the table below.
 
-B = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\brands\dealdock`; CH = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\content-head`.
+B = `brands/dealdock`; CH = `content-head`.
 
 Read: the piece files (script/post, post-pack), `B/strategy/brand-voice.md`, `B/platforms/<target>/account.md`, and `CH/platforms/<target>/formats.md` and `checklist.md`.
 

@@ -9,6 +9,7 @@ This folder is DealDock's own content system. It serves **DealDock only**: plann
 - **Brand rules** are in `brands/dealdock/`: client.json (`content` block), CLIENT.md, strategy/* (including rejected-and-preferences.md), analytics/experiments.md and plan/content-dna.csv.
 - **Claude prepares files; the user posts.** Claude never posts, sends or schedules on its own. No paid APIs for now.
   - **One exception (founder, 28 Nov 2026):** the Telegram bot (@dealdockio_bot) may publish to **Threads** and to **Instagram carousels / single images** through Meta's official API, **only** when the founder or Anshu P taps **Post now** on that exact piece in the DealDock Content Desk group. Reels with trending audio, Stories, LinkedIn and X stay manual. No unofficial bots, auto-likes, auto-follows or auto-DMs, ever.
+- **Folders are fixed and kept tidy.** The layout is in `FOLDERS.md` (machine copy `content-head/folders.json`). On a new install run `python content-head/tools/folders.py init`. Save every file where FOLDERS.md says (`folders.py where <kind>` when unsure); no new top-level folders, no loose root files, no copied brand rules, no scratch in the repo. End every task that touched files with `python content-head/tools/folders.py check` and fix its problems.
 - **Reinstall the links** (after moving the folder or on a new PC): `powershell -ExecutionPolicy Bypass -File "content-head/tools/install-dealdock.ps1"`.
 
 ## Workflows (what the team expects, in order)
@@ -36,11 +37,11 @@ This folder is DealDock's own content system. It serves **DealDock only**: plann
 **X / Threads / LinkedIn text** (`dealdock-script-writer`, `dealdock-repurpose`): native rewrite per platform, never copy-paste; fact-checker + panel; Threads gets Post now, X and LinkedIn get a copy pack.
 
 ## Image design: REG (19 Dec 2026)
-`skills/reg` and `skills/reg-carousel` are the only source of DealDock image design: 23 saved styles with their real reference images in `skills/reg/assets/design-references/`, a prompt planner, DealDock copy and claims lint, and the carousel workflow. Their DealDock knowledge pack (`skills/reg/references/dealdock/`) is a portable copy. If it disagrees with `brands/dealdock/strategy/`, the newest dated rule wins; fix the older one. Sheet tabs and columns: `skills/reg/references/dealdock/content-sheet.md`.
+`skills/reg` is the one source of DealDock image design (single images and carousels; `reg-carousel` was merged into it on 19 Dec 2026): 23 saved styles with their real reference images in `skills/reg/assets/design-references/`, a prompt planner, DealDock copy and claims lint, and the carousel workflow. Their DealDock knowledge pack (`skills/reg/references/dealdock/`) is a portable copy. If it disagrees with `brands/dealdock/strategy/`, the newest dated rule wins; fix the older one. Sheet tabs and columns: `skills/reg/references/dealdock/content-sheet.md`.
 
 ## Skills by platform
 - **All:** `dealdock-content-head` (router), `dealdock-content-radar`, `dealdock-idea-bank`, `dealdock-content-research`, `dealdock-script-writer`, `dealdock-repurpose`, `dealdock-publish-pack`, `dealdock-analytics-review`; agents: trend-scout, competitor-watch, benchmark-scout, fact-checker, audience-panel, content-auditor, data-analyst (all Sonnet).
-- **Instagram:** `dealdock-image-post` (design from the REG skills `skills/reg` and `skills/reg-carousel`, built-in ImageGen), `dealdock-make-video` (video-director-pipeline, Remotion, GSAP, Three.js, Manim, ffmpeg, faster-whisper), social-media-skills: instagram-growth, carousel-writer, reels-script, hook-writer.
+- **Instagram:** `dealdock-image-post` (design from the REG skill `skills/reg`, built-in ImageGen), `dealdock-make-video` (video-director-pipeline, Remotion, GSAP, Three.js, Manim, ffmpeg, faster-whisper), social-media-skills: instagram-growth, carousel-writer, reels-script, hook-writer.
 - **Threads:** script-writer + social-media-skills: threads-post, threads-growth.
 - **X:** script-writer + social-media-skills: thread-writer, x-growth, text-post-and-microblog; `card-twitter` for quote/data cards.
 - **LinkedIn:** script-writer + social-media-skills: linkedin-post-writer, linkedin-company-pages; `dealdock-image-post` for PDF carousels.

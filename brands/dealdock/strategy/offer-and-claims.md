@@ -2,8 +2,8 @@
 
 ## Product sources: read these first for ANY product content (founder rule, 27 Nov 2026)
 Before writing or checking anything about DealDock itself (features, product intro, demo, screens, "how it works"), open:
-1. **The PRD:** `D:\Documents\ChatGPT\DealDock APP\dealdock-app\DealDock_Product_PRD.md`. Its scope note (4 Nov 2026) says parts are out of date; the never-auto-send rule always applies.
-2. **Current direction and what is built:** `D:\Documents\ChatGPT\DealDock APP\dealdock-app\docs\workflow-and-functionality-review-2026-11-04.md`, plus the matching doc in `docs\` for the feature shown (for example `email-channel.md`, `voice-and-audio-audit.md`, `go-live-2026-11-07.md`) and `pending.md` for live status.
+1. Read the [product requirements](../../../skills/reg/references/dealdock/product/DealDock_Product_PRD.md) for scope. Its scope note (4 Nov 2026) says parts are out of date; the never-auto-send rule always applies.
+2. Check the [workflow review](../../../skills/reg/references/dealdock/product/workflow-and-functionality-review.md) and the [dated pilot claims](../../../skills/reg/references/dealdock/current-card.md) before describing a feature as live.
 3. This file. If the app docs and this file disagree, ask the founder; don't pick one.
 Built is not the same as live: only claim what pilot creators can use today, as the founder confirms it.
 
@@ -33,10 +33,10 @@ A sales inbox for creator enquiries: Instagram DMs and email today, more channel
 Solo Rs 4,000 a month (or $49), early pilot. **Never shown in content** (decided 26 Nov 2026). If someone asks in comments or DMs, the founders answer by hand. Content CTA: "Comment PILOT" (someone replies by hand within 7 days) or a free template.
 
 ## Decided (26 Nov 2026)
-- **Faceless and brand led.** The Manta Scout character (never named on screen) and motion graphics carry the content. No founder name, face or voice clone.
+- **Faceless and brand led.** Logo, type, motion graphics and drawn UI carry the content (the Manta Scout character was dropped on 27 Nov 2026 and removed on 19 Dec 2026). No founder name, face or voice clone.
 - **No prices in content.** See above.
 - **LinkedIn is a company page,** not a founder profile.
 - **Free only.** No paid tools, APIs, plans or ads for now. Voice-over must be commercially cleared: a founder records it (unnamed, off camera), or a paid voice plan is bought later. ElevenLabs on the Free tier is not cleared for commercial posting (see CLIENT.md).
 
 ## Disclosures
-AI info label on for an AI voice or AI visuals. Paid partnership label only when a post is sponsored. "Not legal or tax advice" on contract and tax topics.
+AI info label on for an AI voice or AI visuals. Paid partnership label only when a post is sponsored. Put "Not legal or tax advice" in the caption on contract and tax topics, never on an image or carousel slide.

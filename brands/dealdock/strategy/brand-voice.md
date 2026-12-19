@@ -12,6 +12,8 @@ Content grows the first group. The second group is who DealDock sells to. Both c
 
 ## How we sound
 
+Owner clarification, 14 Dec 2026: playful brand references mean a little dry wit, kept appropriate to DealDock. Avoid exaggerated flirting, pet names such as "babe", dating-heavy jokes and romance decorations as the default. Keep the creator-business point useful and clear.
+
 | We are | We are not |
 |---|---|
 | A sharp creator friend who reads the fine print | A guru, a hype page, a brand ad |

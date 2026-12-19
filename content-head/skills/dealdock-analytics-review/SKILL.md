@@ -5,7 +5,7 @@ description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Review Deal
 
 # /dealdock-analytics-review
 
-Start with the scope from the dealdock-content-head router: one brand and the platforms named. If none is named, ask, offering the active platforms with new data waiting. B = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\brands\dealdock`; CH = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\content-head`; DROP = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\VIDEO\DealDock\_Content\3 Drop Insights Here`.
+Start with the scope from the dealdock-content-head router: one brand and the platforms named. If none is named, ask, offering the active platforms with new data waiting. B = `brands/dealdock`; CH = `content-head`; DROP = `VIDEO/DealDock/_Content/3 Drop Insights Here`.
 
 ## 1. Collect
 1. List the files in DROP: screenshots, CSV or XLSX exports. Also take numbers the user pasted into chat.

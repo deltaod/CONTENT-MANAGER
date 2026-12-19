@@ -2,7 +2,7 @@
 
 These are the original owner-supplied reference images, with descriptive filenames. No generated cover options are included.
 
-14 main references and 8 carousel/layout boards. Use only these actual files for DealDock design matching; keep screenshot wording out of new content.
+14 main references and 9 carousel/layout boards (23 registered styles). Use only these actual files for DealDock design matching; keep screenshot wording out of new content.
 
 ## Main design references
 
@@ -95,6 +95,12 @@ These are the original owner-supplied reference images, with descriptive filenam
 ### 08 multicolor object explainer board
 
 ![08_multicolor-object-explainer-board](carousel/08_multicolor-object-explainer-board.jpg)
+
+### 09 minimal creator series board
+
+![09_minimal-creator-series-board](carousel/09_minimal-creator-series-board.jpg)
+
+Style `minimal-creator-editorial`. The approved five-slide set it came from is in `carousel/minimal-creator-series/`.
 
 ## Additional owner carousel frames (pending registration)
 

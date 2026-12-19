@@ -4,8 +4,6 @@
   "aliases": [
     "dealdock",
     "deal dock",
-    "manta scout",
-    "manta",
     "dock"
   ],
   "industry": "App that keeps promising DM enquiries in view, drafts replies the owner approves, and records confirmed sales",
@@ -22,18 +20,9 @@
     "palette": {
       "ink": "#191D1B",
       "orange": "#FF7A1A",
-      "white": "#FFFFFF",
-      "mascotPurple": "approx #5B2DA8",
-      "mascotCream": "approx #F1E6D8"
+      "white": "#FFFFFF"
     },
-    "tone": "Friendly, clever, a little funny. Faceless and brand led.",
-    "character": {
-      "name": "Manta Scout (internal name Dock)",
-      "art": "brand/characters/manta-scout/manta_scout_dealdock.png",
-      "svg": "brand/characters/manta-scout/manta_scout_dealdock.svg",
-      "description": "Plush purple manta ray with ear fins, cream face and belly, wide wings, two stubby legs, cream aviator goggles with lavender lenses, cheeky wink. PNG has a transparent background.",
-      "puppetCode": "reference/videoengine/dock-character-code/ (DockPuppet.tsx animates the real artwork: blink, talk, wink, expressions, body gestures)"
-    }
+    "tone": "Friendly, clever, a little funny. Faceless and brand led."
   },
   "voice": {
     "launch": "ElevenLabs Eric v2, approved 10 Nov 2026. Keep it as one continuous recording.",
@@ -42,7 +31,7 @@
   "productTruth": "DealDock finds promising customer conversations in the DMs, keeps them in view, drafts a reply the owner can edit, and the owner approves every send. When a sale is confirmed it keeps a clear record.",
   "rules": [
     "The character is never named on screen or in the voiceover.",
-    "Use the actual DealDock logo and the supplied Manta Scout artwork. Do not redraw the character differently.",
+    "Use the actual DealDock logo. The Manta Scout character was dropped on 27 Nov 2026 and its files were removed on 19 Dec 2026; do not recreate it.",
     "Faceless and brand led. No founder identity or voice clone.",
     "Product UI is shown as sample data or product preview and labelled that way.",
     "No money amounts or prices unless the user asks.",

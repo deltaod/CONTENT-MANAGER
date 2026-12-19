@@ -5,7 +5,7 @@ description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). The one rou
 
 # /dealdock-make-video
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`. EDITOR = `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` (shared video tools only, no DealDock data). Start with the dealdock-content-head router (`ROOT/content-head/skills/dealdock-content-head/SKILL.md`). A video means the platform is Instagram (Reels) unless the user names another one.
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). B = `ROOT/brands/dealdock`. EDITOR = `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` (shared video tools only, no DealDock data). Start with the dealdock-content-head router (`ROOT/content-head/skills/dealdock-content-head/SKILL.md`). A video means the platform is Instagram (Reels) unless the user names another one.
 
 
 **Product content:** if the piece is about DealDock itself, first read the "Product sources" block at the top of `B/strategy/offer-and-claims.md` and open the PRD and app docs it names. Every product claim must match them.

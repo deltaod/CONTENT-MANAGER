@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash, Write
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`.
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). B = `ROOT/brands/dealdock`.
 
 ## Read
 - `B/analytics/metrics.csv`: all rows for the platforms in scope. Use Python or pandas through Bash for anything over about 10 rows.

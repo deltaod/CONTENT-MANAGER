@@ -4,7 +4,7 @@ description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). Audits what
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`. Audit **only the brand and the platforms in scope**. Ignore anything dated before `content.archivedBefore` in `B/client.json`. Don't review, fix, post or schedule it, and don't let it block new ideas.
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). B = `ROOT/brands/dealdock`. Audit **only the brand and the platforms in scope**. Ignore anything dated before `content.archivedBefore` in `B/client.json`. Don't review, fix, post or schedule it, and don't let it block new ideas.
 
 ## Read
 1. `B/plan/ideas-log.md`: every row's platform, pillar, format, hook formula, angle key and status.

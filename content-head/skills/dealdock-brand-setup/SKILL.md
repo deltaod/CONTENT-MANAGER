@@ -5,7 +5,7 @@ description: 'DealDock only (the DEALDOCK CONTENT MANAGER workspace). Fill and f
 
 # /dealdock-brand-setup
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. This workspace has one brand: DealDock (`ROOT/brands/dealdock/`). New brands or clients are never added here. They go to the VIDEO EDITOR workspace (its `brand-setup` skill).
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). This workspace has one brand: DealDock (`ROOT/brands/dealdock/`). New brands or clients are never added here. They go to the VIDEO EDITOR workspace (its `brand-setup` skill).
 
 Missing template files: copy them from `ROOT/content-head/templates/brand/` into `ROOT/brands/dealdock/`, never overwriting an existing file.
 

@@ -1,6 +1,6 @@
 # Workflow: how one piece moves through the content head
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. Every step is scoped to **one brand and the platforms in scope** (see the dealdock-content-head router).
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). Every step is scoped to **one brand and the platforms in scope** (see the dealdock-content-head router).
 
 | # | Step | Skill or agent | Writes | Gate |
 |---|---|---|---|---|

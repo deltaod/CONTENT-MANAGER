@@ -5,7 +5,7 @@ description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). DealDock's 
 
 # /dealdock-content-radar
 
-Read `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\content-head\skills\dealdock-content-head\SKILL.md` first. It pins the **brand** and the **platforms**. If no platform was named, ask before scanning. Below, ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER` and B = `ROOT/brands/<slug>`.
+Read `content-head/skills/dealdock-content-head/SKILL.md` first. It pins the **brand** and the **platforms**. If no platform was named, ask before scanning. Below, ROOT = the repo root (the folder holding the top-level `SKILL.md`) and B = `ROOT/brands/<slug>`.
 
 ## 0. Know the day
 - Run `Get-Date -Format "yyyy-MM-dd dddd HH:mm zzz"`. Show the time in every time zone in `content.timezones`.

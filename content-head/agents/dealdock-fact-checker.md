@@ -5,7 +5,7 @@ tools: WebSearch, WebFetch, Read, Grep, Glob
 model: sonnet
 ---
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`.
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). B = `ROOT/brands/dealdock`.
 
 **Read first:**
 - `B/strategy/offer-and-claims.md`: true claims, the never-claim list, open decisions

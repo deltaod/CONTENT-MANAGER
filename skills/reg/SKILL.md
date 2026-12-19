@@ -1,9 +1,11 @@
 ---
 name: reg
-description: "Create original DealDock content and 4:5 posts or carousels. Ask for the design route before artwork: bundled REG style, explicitly requested original design, or owner-provided reference."
+description: "DealDock's one design skill: original copy and 4:5 artwork for single image posts and carousels (4-5 slides by default). Ask for the design route before artwork: bundled REG style, explicitly requested original design, or owner-provided reference."
 ---
 
 # REG — DealDock Content & Visual Design Skill
+
+This is the only DealDock design skill. It covers single images and carousels; the carousel rules are in [Carousels](#carousels) below. (The separate `reg-carousel` skill was merged into this one on 19 Dec 2026.)
 
 Create **DealDock-only** social content and **4:5 (`1080x1350`)** visual artwork using the owner's selected design route: a saved REG style with its bundled image, an explicitly authorized original design, or a newly supplied reference registered before use. All copy, claims, hooks, and visuals must obey DealDock's live pilot truth, voice, and anti-AI-slop standards.
 
@@ -17,7 +19,7 @@ Saved REG remains the recommended route: inspect and attach the actual registere
 
 ## DealDock-Only Context (Read Before Any Copy)
 
-Start with the [current DealDock card](references/dealdock/current-card.md). Content planning and tracking live in the owner's Google Sheet; read [content-sheet.md](references/dealdock/content-sheet.md) for its ID, tabs, columns and update rules. For feature or pilot claims, consult [offer and claims](references/dealdock/offer-and-claims.md). For factual creator advice, open the relevant research and keep its provenance with the caption. For a carousel, load [carousel guidance](references/carousel-design.md). Consult the full voice and preference files when the brief raises a tone question.
+Start with the [current DealDock card](references/dealdock/current-card.md). Content planning and tracking live in the owner's Google Sheet; read [content-sheet.md](references/dealdock/content-sheet.md) for its ID, tabs, columns and update rules. For feature or pilot claims, consult [offer and claims](../../brands/dealdock/strategy/offer-and-claims.md). For factual creator advice, open the relevant research and keep its provenance with the caption. For a carousel, load [carousel guidance](references/carousel-design.md). Consult the full voice and preference files when the brief raises a tone question.
 
 When the owner requests content first, record the approved headline, body, slide purpose and caption together in a versioned brief. Generate from that version. Return substantive copy changes for approval. Compare the exported slides in order with the brief at phone size, including every word, clipping, subject relevance and the selected panel where applicable. Use the export checker and record the visual review before marking a set ready.
 
@@ -52,6 +54,28 @@ When the owner requests content first, record the approved headline, body, slide
 6. **Verify & Visual Diff Loop:** For reference routes, run `scripts/analyze_reference.py <reference> --compare <generated>` and inspect every raster against [visual checks](references/visual-checks.md). A board-wide comparison does not verify a chosen panel or target slide ratio. Confirm that the main visual illustrates the approved point and does not repeat the reference's person, pose, furniture, or props by accident. Verify exact copy, zero clean-room leakage, native dimensions, and DealDock compliance. If the subject is irrelevant or copied from the reference, revise it via ImageGen before delivery while preserving the intended style and prior versions.
 7. **Catalogue & Archive:** To save a reverse-engineered style permanently, run `scripts/catalogue_style.py <style-spec.json>`. Archive `design-brief.json`, any `style-spec.json`, prompts, references, versions, and `quality-review.md`. Never approve or publish on the owner's behalf.
 
+## Carousels
+
+Use this section for every carousel, together with [carousel-design.md](references/carousel-design.md) (reference intake, slide roles, sequence planning, selected-panel matching, approved-cover binding and ordered output review).
+
+- **Copy from research, not from references.** Write fresh copy from verified research and keep citations and verification status in the caption or research notes. Never import screenshot copy, sample hooks, source statistics or CTAs from a reference. A multi-post board does not prove the original swipe order.
+- **Slide count.** 4–5 slides total, as in the rules above. Do not add slides to match a reference board or to fit extra research. Before handing over a content-only draft, run `prepare_plan.validate_slide_count(slides, more_slides_requested=False)`.
+- **Content before design when asked.** If the owner wants to approve the copy first, do not generate any design during content review.
+- **Planner input.** Pass `format: "carousel"`, the ordered `slides`, each slide's `role` and `reference_panel` where relevant and, once a cover is chosen, `approved_cover_path` to `scripts/prepare_plan.py`.
+- **One design system.** Keep the chosen route and style consistent across the carousel and its revisions, and do not ask the design-route question again during revisions.
+- **Reporting.** Preserve original reference bytes, filename records and earlier versions. Report the actual output dimensions and anything still unresolved. Delivering for review never means publishing.
+
+## Where files go
+
+Follow the repo's [folder map](../../FOLDERS.md); ask `python content-head/tools/folders.py where <kind>` when unsure.
+
+- Working files for a creative (brief.json, prompts, `quality-review.md`, versions): `brands/dealdock/pieces/YYYY-MM-DD_<slug>/`.
+- Cover options and preview board for the team to pick: `VIDEO/DealDock/_Content/1b Cover Picks/<piece>/`.
+- Finished slides or image: `VIDEO/DealDock/_Content/2 Ready to Post/<Platform>/<piece>/`.
+- A newly registered design reference: `skills/reg/assets/design-references/` (or `carousel/`), then `scripts/catalogue_style.py`.
+- Brand rules are read from `brands/dealdock/strategy/` (the master copy); this skill keeps no copy of them.
+- Scratch and test renders stay outside the repo. After saving files, run `python content-head/tools/folders.py check`.
+
 ## Supporting Resources
 
 - [DealDock Content sheet](references/dealdock/content-sheet.md): spreadsheet ID, tabs, Content Calendar and Research & SEO columns, status values.
@@ -62,7 +86,7 @@ When the owner requests content first, record the approved headline, body, slide
 - `scripts/analyze_reference.py`, `scripts/prepare_plan.py`, `scripts/dealdock_lint.py`, `scripts/catalogue_style.py`.
 - `references/examples/`: [Mode A brief example](references/examples/house-brief.example.json), [Mode B spec example](references/examples/reverse-engineered-spec.example.json).
 
-The bundled visual gallery is [assets/design-references/GALLERY.md](assets/design-references/GALLERY.md). All 22 registered originals ship with the skill. The design-choice rule above takes precedence over older design-selection notes. For original designs, verify the raster against the recorded direction and visual checks; do not run a fictional reference comparison.
+The bundled visual gallery is [assets/design-references/GALLERY.md](assets/design-references/GALLERY.md). All 23 registered originals (14 single references and 9 carousel boards) ship with the skill. The design-choice rule above takes precedence over older design-selection notes. For original designs, verify the raster against the recorded direction and visual checks; do not run a fictional reference comparison.
 
 ## Owner-selected carousel styles
 

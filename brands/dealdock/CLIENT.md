@@ -7,10 +7,7 @@ DealDock is a separate brand from Get Web Digital and Get5Star. Do not mix them 
 ## Brand
 
 - Logo: `brand/logo/dealdock-logo.svg` (orange `#FF7A1A` "d" on ink `#191D1B` rounded tile with a tag ring; orange since 27 Nov 2026, was yellow `#F9D84A`). Preview `dealdock-logo-preview.png` still shows the old yellow.
-- Animated face rig: `video-code/character/MantaScout.tsx` (19 expressions, lip sync, body acting) over `manta_scout_faceless.png`, made by `brand/characters/manta-scout/make_faceless.py`.
-- Character: **Manta Scout**, internal name Dock. `brand/characters/manta-scout/manta_scout_dealdock.png` (1155 x 855, transparent background) and the original SVG wrapper. A plush purple manta ray with ear fins, cream face and belly, wide wings, stubby legs, cream goggles with lavender lenses and a cheeky wink.
-- The character is never named on screen or in the voiceover.
-- Animate the real artwork. `reference/videoengine/dock-character-code/DockPuppet.tsx` already does this: it draws blinks, talking, winks and expressions over the artwork and moves the whole body, so the art is never cut apart.
+- Character: none. The Manta Scout character was dropped on 27 Nov 2026 and its artwork and animation rig were removed on 19 Dec 2026.
 - Tone: friendly, clever, a little funny. Faceless and brand led.
 
 ## Rules for every video
@@ -35,12 +32,11 @@ Decided 26 Nov 2026 for all content (videos, posts, LinkedIn): faceless and bran
 | Folder | Contents |
 | --- | --- |
 | `brand/logo/` | Logo SVG and preview |
-| `brand/characters/manta-scout/` | Character artwork |
 | `research/instagram-2026-11/` | Instagram algorithm, safe zones, music rights and the reel craft rules (`reel-craft-rules.md`). Read before editing any reel. |
-| `reference/videoengine/` | Earlier DealDock work from the VIDEOENGINE repo: launch video plan and narration, Exposure episode, Dock puppet code and art, DealDock Remotion source. Media files were not in the repo. |
+| `reference/videoengine/` | Earlier DealDock work from the VIDEOENGINE repo: launch video plan and narration, Exposure episode, DealDock Remotion source (the Dock / Manta Scout puppet code and art were removed on 19 Dec 2026). Media files were not in the repo. |
 | `reference/reels-2026-11-25/` | Six reference reels studied frame by frame, with scripts, hooks and what to borrow. Read `analysis/SUMMARY.md` when planning any DealDock reel |
 | `strategy/`, `platforms/`, `plan/`, `pieces/`, `analytics/` | The content head's files for DealDock (voice, audience, claims, pillars, playbook, research topics, ideas, scripts, results). See `content-head/README.md` |
-| `video-code/videos/<video>/` | One folder per video (code). The `character/` rig also stays there |
+| `video-code/videos/<video>/` | One folder per video (code). |
 
 ## Videos
 
@@ -52,6 +48,5 @@ Decided 26 Nov 2026 for all content (videos, posts, LinkedIn): faceless and bran
 
 ## Missing
 
-- `manta_scout_editable.svg` (the vector version mentioned inside the supplied SVG) was not supplied.
 - The finished launch video, Eric narration and Exposure media were stored on `E:/Codex/Projects/`, which is not on this PC.
 - Instagram and X handles: not recorded anywhere yet (website is https://dealdock.io).

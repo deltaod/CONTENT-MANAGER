@@ -1,16 +1,16 @@
 ---
 name: dealdock-image-post
-description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). The one routine for DealDock's still image content - Instagram carousels, single image posts, Story images, LinkedIn document (PDF) carousels, X / LinkedIn quote or data cards and product shots. It runs a fresh topic, the slide copy with 3 cover hooks, checks, the design from the saved REG styles (`skills/reg`, `skills/reg-carousel`), artwork made with the built-in ImageGen, checks, and delivery. Use for "make a carousel for DealDock", "image post", "LinkedIn carousel", "quote card", "Story image", "next post".
+description: DealDock only (the DEALDOCK CONTENT MANAGER workspace). The one routine for DealDock's still image content - Instagram carousels, single image posts, Story images, LinkedIn document (PDF) carousels, X / LinkedIn quote or data cards and product shots. It runs a fresh topic, the slide copy with 3 cover hooks, checks, the design from the saved REG styles (`skills/reg`), artwork made with the built-in ImageGen, checks, and delivery. Use for "make a carousel for DealDock", "image post", "LinkedIn carousel", "quote card", "Story image", "next post".
 ---
 
 # /dealdock-image-post
 
-ROOT = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER`. B = `ROOT/brands/dealdock`. EDITOR = `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` (shared tools only, no DealDock data). KIT = `EDITOR/tools/image-kit`. Start with the dealdock-content-head router (`ROOT/content-head/skills/dealdock-content-head/SKILL.md`): the brand is always DealDock; the platforms are pinned before anything else.
+ROOT = the repo root (the folder holding the top-level `SKILL.md`). B = `ROOT/brands/dealdock`. EDITOR = `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` (shared tools only, no DealDock data). KIT = `EDITOR/tools/image-kit`. Start with the dealdock-content-head router (`ROOT/content-head/skills/dealdock-content-head/SKILL.md`): the brand is always DealDock; the platforms are pinned before anything else.
 
 
 **Product content:** if the piece is about DealDock itself, first read the "Product sources" block at the top of `B/strategy/offer-and-claims.md` and open the PRD and app docs it names. Every product claim must match them.
 
-> **Design source (owner rule, 14 Dec 2026, adopted here 19 Dec 2026): REG.** All DealDock image design now comes from the REG skills in this repo: `skills/reg` (single images) and `skills/reg-carousel` (carousels). Follow `skills/reg/SKILL.md` and `skills/reg/references/design-choice.md` for the design route, the slide count, the unbranded and faceless artwork rules and ImageGen. The old huashu / image-kit rotation (90 styles, `style_select.py`) is **superseded**. Do not choose or build a design from it. The steps below that mention it are marked *superseded*. Planning and tracking use the sheet tab described in `skills/reg/references/dealdock/content-sheet.md`.
+> **Design source (owner rule, 14 Dec 2026, adopted here 19 Dec 2026): REG.** All DealDock image design now comes from the REG skill in this repo, `skills/reg`, which covers single images and carousels. Follow `skills/reg/SKILL.md` and `skills/reg/references/design-choice.md` for the design route, the slide count, the unbranded and faceless artwork rules and ImageGen. The old huashu / image-kit rotation (90 styles, `style_select.py`) is **superseded**. Do not choose or build a design from it. The steps below that mention it are marked *superseded*. Planning and tracking use the sheet tab described in `skills/reg/references/dealdock/content-sheet.md`.
 
 ## Formats
 | Asked for | Canvas | Output |

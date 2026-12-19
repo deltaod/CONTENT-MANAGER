@@ -94,6 +94,6 @@ Black Friday/Cyber Monday, Valentine's Day, the December recap and New Year rate
 ## How to use this
 
 1. Get today's date, weekday and time in IST (`Get-Date`).
-2. Today's weekday → the slot. Today's row in the sheet's **Content Calendar** tab → what's planned.
+2. Today's weekday → the slot. Today's row in the **Content Calendar** tab of the DealDock Content sheet ([content-sheet.md](../../../skills/reg/references/dealdock/content-sheet.md)) → what's planned.
 3. Scan this file (India **and** US sections) for anything in the next **14 days**. If a moment is ≤7 days away, the content for it should be scripted now. Moments take 2–4 days to make.
 4. Posting windows serve both markets (see the playbook). If both of today's windows have passed, plan for tomorrow.

@@ -4,7 +4,7 @@
 
 ## How to run it
 ```
-python "C:/Users/Nahush Patel/Desktop/DEALDOCK CONTENT MANAGER/content-head/tools/sound_check.py" <final.mp4> [--vo vo.wav] [--music music.wav] [--sfx sfx.wav] [--platform instagram]
+python "content-head/tools/sound_check.py" <final.mp4> [--vo vo.wav] [--music music.wav] [--sfx sfx.wav] [--platform instagram]
 ```
 - Pass the stems the build used (the voice-over, the music bed, the SFX bus) when they exist. Then it also checks the balance between them.
 - Without stems, run Demucs (`python -m demucs -n htdemucs --two-stems=vocals -o <cache> <audio.wav>`) on the final mix to get voice vs the rest, and pass those as `--vo` / `--music`.

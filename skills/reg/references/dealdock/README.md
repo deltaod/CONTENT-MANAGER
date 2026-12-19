@@ -2,6 +2,8 @@
 
 Copied verbatim from **DEALDOCK CONTENT MANAGER**, **DealDock APP**, and the **DeltaResearch Obsidian vault** so `$reg` operates as a self-contained **DealDock-only** content and 4:5 visual design skill.
 
+> **Brand rule files (19 Dec 2026):** `CLIENT.md`, audience, brand voice, competitors, idea rubric, moments calendar, offer and claims, pillars, rejected and preferences and research topics are no longer copied here. Read them from `brands/dealdock/` and `brands/dealdock/strategy/` (the master copy). The links below point there.
+
 ## What DealDock Is (Product Truth)
 
 DealDock is a **revenue recovery inbox for Instagram-first & email commerce creators** (coaches, course sellers, cohort hosts, and brand-deal creators earning roughly ₹4L–₹40L/month in India or \$5K–\$50K/month globally, plus talent managers/agencies on Studio/Roster).
@@ -11,9 +13,9 @@ DealDock is a **revenue recovery inbox for Instagram-first & email commerce crea
 
 ## Source-of-Truth Hierarchy (Read Before Any Copy)
 
-1. **[offer-and-claims.md](offer-and-claims.md)** & **[rejected-and-preferences.md](rejected-and-preferences.md)** — Live pilot truth and dated owner overrides (newest dated rule wins).
+1. **[offer-and-claims.md](../../../../brands/dealdock/strategy/offer-and-claims.md)** & **[rejected-and-preferences.md](../../../../brands/dealdock/strategy/rejected-and-preferences.md)** — Live pilot truth and dated owner overrides (newest dated rule wins).
 2. **[product/workflow-and-functionality-review.md](product/workflow-and-functionality-review.md)** — Current engineering build status (supersedes older PRD scope limits in [product/DealDock_Product_PRD.md](product/DealDock_Product_PRD.md)).
-3. **[brand-voice.md](brand-voice.md)**, **[audience.md](audience.md)**, **[pillars.md](pillars.md)**, **[idea-rubric.md](idea-rubric.md)**, **[moments-calendar.md](moments-calendar.md)** — Audience ICPs, 8 India/US panel personas, content mix, and editorial calendar.
+3. **[brand-voice.md](../../../../brands/dealdock/strategy/brand-voice.md)**, **[audience.md](../../../../brands/dealdock/strategy/audience.md)**, **[pillars.md](../../../../brands/dealdock/strategy/pillars.md)**, **[idea-rubric.md](../../../../brands/dealdock/strategy/idea-rubric.md)**, **[moments-calendar.md](../../../../brands/dealdock/strategy/moments-calendar.md)** — Audience ICPs, 8 India/US panel personas, content mix, and editorial calendar.
 4. **[anti-ai-slop.md](anti-ai-slop.md)** & **[viral-human-playbook.md](viral-human-playbook.md)** — Hard-banned AI tells, 24-point human-voice gate, and 4:5 (`1080x1350`) carousel structure.
 5. **[content-sheet.md](content-sheet.md)** — The owner's DealDock Content Google Sheet: ID, tabs, Content Calendar and Research & SEO columns, status values and update rules.
 6. **Obsidian Research (`obsidian/` — pure research & verified stats only, no pre-written content):**

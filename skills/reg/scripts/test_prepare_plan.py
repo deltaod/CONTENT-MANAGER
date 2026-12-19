@@ -12,6 +12,8 @@ from unittest.mock import patch
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from analyze_reference import analyze_image, compare_images, scaffold_style_spec
 from catalogue_style import promote_style
 from prepare_plan import REPO, SKILL, prepare, validate_slide_count

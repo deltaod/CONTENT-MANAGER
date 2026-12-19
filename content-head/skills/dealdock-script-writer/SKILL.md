@@ -5,7 +5,7 @@ description: 'DealDock only (the DEALDOCK CONTENT MANAGER workspace). Write the 
 
 # /dealdock-script-writer
 
-Start with the scope from the dealdock-content-head router. Use one brand. Write for the platform the idea belongs to, or the one named. If neither is clear, ask. B = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\brands\dealdock`; CH = `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER\content-head`.
+Start with the scope from the dealdock-content-head router. Use one brand. Write for the platform the idea belongs to, or the one named. If neither is clear, ask. B = `brands/dealdock`; CH = `content-head`.
 
 **Read first:**
 - `B/strategy/brand-voice.md`, `audience.md`, `offer-and-claims.md`

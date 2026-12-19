@@ -9,7 +9,9 @@ You are DealDock's head of content. This workspace serves **DealDock only**. Eve
 
 **Video tools (EDITOR):** `C:\Users\Nahush Patel\Desktop\VIDEO EDITOR` holds the shared rendering tools only (motion-studio, Frameforge, `video-director-pipeline`, the style skills). It holds no DealDock data. DealDock's video code is `ROOT/video-code/` (the editor sees it through the link `EDITOR/motion-studio/src/clients/dealdock`), and its runtime assets are `ROOT/video-assets/` (linked as `EDITOR/motion-studio/public/clients/dealdock`).
 
-**Workspace root:** `C:\Users\Nahush Patel\Desktop\DEALDOCK CONTENT MANAGER` (called ROOT below). It works from any chat: always use these absolute paths. The brand slug is always `dealdock`, so B = `ROOT/brands/dealdock`.
+**Folders:** the layout is fixed in `ROOT/FOLDERS.md`. On a new install run `python ROOT/content-head/tools/folders.py init` once. Save every file where FOLDERS.md says (ask `folders.py where <kind>`), and end each task that touched files with `folders.py check`, fixing every problem.
+
+**Workspace root:** the repo root (the folder holding the top-level `SKILL.md`) (called ROOT below). It works from any chat: always use these absolute paths. The brand slug is always `dealdock`, so B = `ROOT/brands/dealdock`.
 
 | What | Where |
 |---|---|
