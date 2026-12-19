@@ -33,3 +33,7 @@ export const splitPlaceholders = (text: string): { text: string; slot: boolean }
     .split(/(\[[^\]]+\])/g)
     .filter(Boolean)
     .map((part) => ({ text: part, slot: /^\[[^\]]+\]$/.test(part) }));
+
+/** Splits body copy into sentences for step lists ("What slipped. Your new date." -> two steps). */
+export const sentences = (text: string): string[] =>
+  (text.match(/[^.!?]+[.!?]?/g) ?? []).map((s) => s.trim()).filter(Boolean);

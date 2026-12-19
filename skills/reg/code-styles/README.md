@@ -6,6 +6,13 @@ These styles are rendered with code (Remotion stills), so an agent without Image
 |---|---|---|---|
 | minimal-creator-editorial | `styles/MinimalCreatorEditorial.tsx` | optional small cutout | all |
 | jumbo-type | `styles/JumboType.tsx` | none (type only) | cover, second-cover, close |
+| huashu-xhs-02-sticker-notebook (#4) | `styles/StickerNotebook.tsx` | none: sticker cards, tape, numbered steps | all |
+| huashu-xhs-05-daily-paper (#10) | `styles/DailyPaper.tsx` | none: newsprint rules, drop cap | all |
+| huashu-web-06-bold-big-type (#11) | `styles/BoldBigType.tsx` | none: one pink block | all (alternate black and white backgrounds) |
+| huashu-ppt-18-humanist-rounded-cards (#24) | `styles/HumanistRoundedCards.tsx` | none: pastel circle panels, chips | all |
+| red-white-explainer (#52) | `styles/RedWhiteExplainer.tsx` | none: teaching blocks, arrow, scribble | all (alternate white and #D7261E) |
+
+Previews of each, rendered with the K17 copy: `templates/previews/<style-id>.jpg`. Steps: in a `utility` slide, a body of short sentences is shown as numbered steps.
 
 Render: `python skills/reg/scripts/render_code_slides.py <brief.json> --out-dir <folder>` (needs `video-studio/node_modules`: run `python content-head/tools/setup.py` once).
 

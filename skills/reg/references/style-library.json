@@ -48,7 +48,7 @@
       "reference_file": "skills/reg/code-styles/references/huashu/xhs/02-sticker-notebook.jpg",
       "source_code": "skills/reg/code-styles/references/huashu/xhs/02-sticker-notebook.html",
       "library": "both",
-      "claude_status": "to-build",
+      "claude_status": "ready",
       "codex_route": "code (same template), or ImageGen with the specimen as reference"
     },
     {
@@ -120,7 +120,7 @@
       "reference_file": "skills/reg/code-styles/references/huashu/xhs/05-daily-paper.jpg",
       "source_code": "skills/reg/code-styles/references/huashu/xhs/05-daily-paper.html",
       "library": "both",
-      "claude_status": "to-build",
+      "claude_status": "ready",
       "codex_route": "code (same template), or ImageGen with the specimen as reference"
     },
     {
@@ -132,7 +132,7 @@
       "reference_file": "skills/reg/code-styles/references/huashu/web/06-bold-big-type.jpg",
       "source_code": "skills/reg/code-styles/references/huashu/web/06-bold-big-type.html",
       "library": "both",
-      "claude_status": "to-build",
+      "claude_status": "ready",
       "codex_route": "code (same template), or ImageGen with the specimen as reference"
     },
     {
@@ -288,7 +288,7 @@
       "reference_file": "skills/reg/code-styles/references/huashu/ppt/18-humanist-rounded-cards.jpg",
       "source_code": "skills/reg/code-styles/references/huashu/ppt/18-humanist-rounded-cards.html",
       "library": "both",
-      "claude_status": "to-build",
+      "claude_status": "ready",
       "codex_route": "code (same template), or ImageGen with the specimen as reference"
     },
     {
@@ -614,7 +614,7 @@
       "reference_file": "skills/reg/assets/design-references/carousel/06_red-white-explainer-board.jpg",
       "made_by": "imagegen + code",
       "library": "both",
-      "claude_status": "to-build",
+      "claude_status": "ready",
       "codex_route": "ImageGen with the reference (prepare_plan.py), or the code template"
     },
     {

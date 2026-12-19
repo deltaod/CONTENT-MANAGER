@@ -9,10 +9,26 @@
       "reference_file": "skills/reg/assets/design-references/carousel/09_minimal-creator-series-board.jpg",
       "copied_from": "Codex library style minimal-creator-editorial",
       "default_background": "#FAF6EF",
-      "suggested_backgrounds": ["#FAF6EF", "#F8F4E9", "#FFFFFF", "#EDE7F6", "#E6F0EA"],
-      "fonts": ["Manrope 800 (headline)", "Inter 400/500 (support)"],
+      "suggested_backgrounds": [
+        "#FAF6EF",
+        "#F8F4E9",
+        "#FFFFFF",
+        "#EDE7F6",
+        "#E6F0EA"
+      ],
+      "fonts": [
+        "Manrope 800 (headline)",
+        "Inter 400/500 (support)"
+      ],
       "pictures": "optional: one small transparent cutout bottom right, only when supplied; type-led otherwise",
-      "roles": ["cover", "second-cover", "content", "proof", "utility", "close"],
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready"
@@ -24,12 +40,167 @@
       "reference_file": "skills/reg/assets/design-references/05_jumbo-type.png",
       "copied_from": "Codex library style jumbo-type",
       "default_background": "#8E1330",
-      "suggested_backgrounds": ["#8E1330", "#111111", "#1F3A5F", "#0F5132", "#3E63DD"],
-      "fonts": ["Poppins 900 (display)", "Inter 500 (support)"],
+      "suggested_backgrounds": [
+        "#8E1330",
+        "#111111",
+        "#1F3A5F",
+        "#0F5132",
+        "#3E63DD"
+      ],
+      "fonts": [
+        "Poppins 900 (display)",
+        "Inter 500 (support)"
+      ],
       "pictures": "none: type only",
-      "roles": ["cover", "second-cover", "close"],
+      "roles": [
+        "cover",
+        "second-cover",
+        "close"
+      ],
       "max_headline_words": 10,
       "max_body_words": 18,
+      "status": "ready"
+    },
+    {
+      "id": "huashu-xhs-02-sticker-notebook",
+      "name": "Sticker notebook (code, sheet #4)",
+      "template": "styles/StickerNotebook.tsx",
+      "reference_file": "skills/reg/code-styles/references/huashu/xhs/02-sticker-notebook.jpg",
+      "copied_from": "huashu-design xhs/02-sticker-notebook (MIT); yellow swapped for orange tint",
+      "default_background": "#F3F1EA",
+      "suggested_backgrounds": [
+        "#F3F1EA",
+        "#FAF6EF",
+        "#EAF0E6"
+      ],
+      "fonts": [
+        "Figtree 500/700/900"
+      ],
+      "pictures": "none yet: white sticker cards, tape, numbered steps",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready"
+    },
+    {
+      "id": "huashu-xhs-05-daily-paper",
+      "name": "Daily paper (code, sheet #10)",
+      "template": "styles/DailyPaper.tsx",
+      "reference_file": "skills/reg/code-styles/references/huashu/xhs/05-daily-paper.jpg",
+      "copied_from": "huashu-design xhs/05-daily-paper (MIT); no masthead, monochrome",
+      "default_background": "#F2EDE1",
+      "suggested_backgrounds": [
+        "#F2EDE1",
+        "#FFFFFF",
+        "#1D1B18"
+      ],
+      "fonts": [
+        "Bodoni Moda 900 (cover)",
+        "Noto Serif 400/700/900"
+      ],
+      "pictures": "none: newsprint type, rules and drop cap",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 45,
+      "status": "ready"
+    },
+    {
+      "id": "huashu-web-06-bold-big-type",
+      "name": "Bold big type (code, sheet #11)",
+      "template": "styles/BoldBigType.tsx",
+      "reference_file": "skills/reg/code-styles/references/huashu/web/06-bold-big-type.jpg",
+      "copied_from": "huashu-design web/06-bold-big-type (MIT)",
+      "default_background": "#000000",
+      "suggested_backgrounds": [
+        "#000000",
+        "#FFFFFF"
+      ],
+      "fonts": [
+        "Anton (headline)",
+        "Playfair Display 700 italic (last word)",
+        "Archivo 500/800"
+      ],
+      "pictures": "none: one pink block",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 10,
+      "max_body_words": 35,
+      "status": "ready"
+    },
+    {
+      "id": "huashu-ppt-18-humanist-rounded-cards",
+      "name": "Humanist rounded cards (code, sheet #24)",
+      "template": "styles/HumanistRoundedCards.tsx",
+      "reference_file": "skills/reg/code-styles/references/huashu/ppt/18-humanist-rounded-cards.jpg",
+      "copied_from": "huashu-design ppt/18-humanist-rounded-cards (MIT); yellow swapped for orange tint",
+      "default_background": "#FBF6EC",
+      "suggested_backgrounds": [
+        "#FBF6EC",
+        "#FFFFFF",
+        "#0A3D32"
+      ],
+      "fonts": [
+        "Source Serif 4 700",
+        "Inter 400/500/700"
+      ],
+      "pictures": "none: pastel circle panels and pill chips",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready"
+    },
+    {
+      "id": "red-white-explainer",
+      "name": "Red and white explainer (code, sheet #52)",
+      "template": "styles/RedWhiteExplainer.tsx",
+      "reference_file": "skills/reg/assets/design-references/carousel/06_red-white-explainer-board.jpg",
+      "copied_from": "REG red-white-explainer, type-led (no photo windows)",
+      "default_background": "#FFFFFF",
+      "suggested_backgrounds": [
+        "#FFFFFF",
+        "#D7261E"
+      ],
+      "fonts": [
+        "Figtree 500/700/900"
+      ],
+      "pictures": "none: black teaching blocks, arrow mark, scribble",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
       "status": "ready"
     }
   ]

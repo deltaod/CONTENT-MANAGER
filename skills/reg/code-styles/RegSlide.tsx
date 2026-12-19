@@ -3,6 +3,11 @@ import { Composition } from "remotion";
 import { RegSlideProps } from "./types";
 import { MinimalCreatorEditorial } from "./styles/MinimalCreatorEditorial";
 import { JumboType } from "./styles/JumboType";
+import { StickerNotebook } from "./styles/StickerNotebook";
+import { DailyPaper } from "./styles/DailyPaper";
+import { BoldBigType } from "./styles/BoldBigType";
+import { HumanistRoundedCards } from "./styles/HumanistRoundedCards";
+import { RedWhiteExplainer } from "./styles/RedWhiteExplainer";
 
 /*
  * Claude's code library (REG code route). One still composition renders any coded style.
@@ -11,6 +16,11 @@ import { JumboType } from "./styles/JumboType";
 export const TEMPLATES: Record<string, React.FC<RegSlideProps>> = {
   "minimal-creator-editorial": MinimalCreatorEditorial,
   "jumbo-type": JumboType,
+  "huashu-xhs-02-sticker-notebook": StickerNotebook,
+  "huashu-xhs-05-daily-paper": DailyPaper,
+  "huashu-web-06-bold-big-type": BoldBigType,
+  "huashu-ppt-18-humanist-rounded-cards": HumanistRoundedCards,
+  "red-white-explainer": RedWhiteExplainer,
 };
 
 const RegSlide: React.FC<RegSlideProps> = (props) => {
