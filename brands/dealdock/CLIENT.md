@@ -7,7 +7,7 @@ DealDock is the only brand in this repo. Machine readable details are in `client
 ## Brand
 
 - Logo: `brand/logo/dealdock-logo.svg` (orange `#FF7A1A` "d" on ink `#191D1B` rounded tile with a tag ring; orange since 27 Nov 2026, was yellow `#F9D84A`). Preview `dealdock-logo-preview.png` still shows the old yellow.
-- Animated face rig: `video-code/character/MantaScout.tsx` over `video-assets/character/manta_scout_faceless.png`. The original artwork folder `brand/characters/manta-scout/` was deleted on 19 Dec 2026 (owner: no longer needed), so the rig image cannot be regenerated.
+- Manta Scout is retired: the artwork, the animated rig code and the rig image were all removed (19 Dec 2026). DealDock videos are faceless with no mascot.
 - Character: **Manta Scout**, internal name Dock. The artwork files were removed on 19 Dec 2026. (1155 x 855, transparent background) and the original SVG wrapper. A plush purple manta ray with ear fins, cream face and belly, wide wings, stubby legs, cream goggles with lavender lenses and a cheeky wink.
 - The character is never named on screen or in the voiceover.
 - Animate the real artwork. `reference/videoengine/dock-character-code/DockPuppet.tsx` already does this: it draws blinks, talking, winks and expressions over the artwork and moves the whole body, so the art is never cut apart.
