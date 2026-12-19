@@ -15,6 +15,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,23 @@ SKILL = Path(__file__).resolve().parents[1]
 REPO = SKILL.parents[1]
 STUDIO = REPO / 'video-studio'
 REGISTRY = SKILL / 'code-styles' / 'registry.json'
+
+
+def _lum(hex_colour: str) -> float:
+    n = int(hex_colour[1:], 16)
+    ch = [((n >> s) & 255) / 255 for s in (16, 8, 0)]
+    ch = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in ch]
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+
+
+def ink_for(bg: str) -> str:
+    """Same rule as inkFor() in code-styles/types.ts."""
+    return '#111111' if _lum(bg) > 0.18 else '#FFF8EC'
+
+
+def contrast(a: str, b: str) -> float:
+    hi, lo = sorted((_lum(a), _lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def load_registry() -> dict:
@@ -58,8 +76,11 @@ def check_brief(brief: dict, registry: dict) -> tuple[dict, list[dict], tuple[in
             raise ValueError(f'Slide {n}: {style_id} has no layout for role "{role}" (has {style["roles"]}).')
         headline, body = raw.get('headline', ''), raw.get('body', '') or ''
         bg = raw.get('background') or style['default_background']
-        if bg.upper() not in {c.upper() for c in style['allowed_backgrounds']}:
-            raise ValueError(f'Slide {n}: background {bg} is not one of {style_id}\'s colours {style["allowed_backgrounds"]}.')
+        if not isinstance(bg, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', bg):
+            raise ValueError(f'Slide {n}: background must be a six-digit hex like #FAF6EF.')
+        if contrast(bg, ink_for(bg)) < 4.5:
+            raise ValueError(f'Slide {n}: background {bg} is too mid-tone for readable text; use a lighter or darker colour '
+                             f'(suggested: {style["suggested_backgrounds"]}).')
         errors = lint_dealdock_slide(headline, body, bg, brief.get('is_product_post', False))
         if errors:
             raise ValueError(f'Slide {n}: ' + ' '.join(errors))

@@ -20,7 +20,7 @@ The owner's 13 Dec rule "never substitute HTML/CSS/SVG artwork" still holds for 
 
 ## Code route steps
 
-1. Write `brief.json` as usual (`brief-schema.json`) with a Claude-library `style_id`. Colours must be one of the style's `allowed_backgrounds`.
+1. Write `brief.json` as usual (`brief-schema.json`) with a Claude-library `style_id`. Any background colour works if text stays readable (the renderer picks dark or cream text and refuses mid-tones) and it is not full-canvas orange #FF7A1A or yellow #F9D84A; `suggested_backgrounds` lists good ones.
 2. Render: `python skills/reg/scripts/render_code_slides.py <brief.json> --out-dir <folder>`. It runs the same DealDock copy lint, checks word limits and roles for the style, then writes `slide-NN.png` and `sheet.png`.
 3. Look at every slide at phone size (`visual-checks.md`): text fits, nothing overlaps, no widow word alone on a line where it reads badly.
 4. Cover picks: make the cover options from the Claude-library styles that support the `cover` role (and their allowed backgrounds when there are fewer than 4 styles), then the same cover-pick flow.

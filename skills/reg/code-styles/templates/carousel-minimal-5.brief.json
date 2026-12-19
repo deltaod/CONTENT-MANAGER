@@ -1,0 +1,47 @@
+{
+  "format": "carousel",
+  "taste_mode": "reg-default",
+  "pillar": "craft-tools-psychology",
+  "is_product_post": false,
+  "style_id": "minimal-creator-editorial",
+  "series_notes": "Warm ivory background on every slide, bold stacked black sans headlines, one small content-specific cutout object per slide, one restrained orange stroke as the only accent. Generous negative space, left-aligned grid, same margins on every slide. No logos, handles, page numbers or source names on the art.",
+  "caption": "How to tell a brand your content will be late, in three lines.\n\nA late draft can be fixed. Going quiet is what costs the next booking. In a Net Influencer roundup of 34 people who work with creators (4 Sep 2026), talent managers asked for the same thing: say early that it will be late, and say by how much, so they can move the timeline. One of them notes that most teams run 4 or 5 campaigns at once, with one person managing up to 100 creators.\n\nThe message on slide 4 is a template. Swap in your own details.\n\nSend this to the creator who goes quiet when a draft runs late.\n\nSource: Net Influencer, \"The Other Side Of The Brief: 34 Industry Insiders On The Biggest Mistakes Creators Make With Brands\", Dragomir Stojkov, 4 Sep 2026: Traci Glieden (The Digital Dept.), Christopher Henley (Nomis Talent), Lynette Yang (BIGO LIVE).\nhttps://www.netinfluencer.com/the-other-side-of-the-brief-34-industry-insiders-on-the-biggest-mistakes-creators-make-with-brands/",
+  "slides": [
+    {
+      "role": "cover",
+      "headline": "Running late on a brand draft? Send this, not silence.",
+      "body": "",
+      "background": "#FAF6EF",
+      "image_description": "A small analogue desk clock beside a folded paper note that is half lifted, as if about to be sent. Shows the moment of choosing to send a message instead of waiting."
+    },
+    {
+      "role": "content",
+      "headline": "The person waiting may be handling 100 creators.",
+      "body": "Most agency teams run 4 or 5 campaigns at once. A creator who goes quiet becomes one more follow-up on a very long list.",
+      "background": "#FAF6EF",
+      "image_description": "A tall, slightly leaning stack of plain index cards with one card sticking out, carrying a blank sticky note. Shows how many people one manager is tracking."
+    },
+    {
+      "role": "utility",
+      "headline": "Send three lines before the due date.",
+      "body": "What slipped. Your new date. What you need from them, if anything.",
+      "background": "#FAF6EF",
+      "image_description": "A message-sized paper card with three short ruled lines and a pencil resting across it. Shows a short message being written, not a long apology."
+    },
+    {
+      "role": "utility",
+      "headline": "Copy this message.",
+      "body": "Hi [name], the [Reel] draft due [Friday] is running [two days] late because [reason]. New date: [Sunday, 6 pm]. Anything you need from me before then?",
+      "background": "#FAF6EF",
+      "image_description": "A torn-out paper speech bubble with no writing on it, pinned by a single paper clip. Stands for the ready-to-send message; the copy carries the words."
+    },
+    {
+      "role": "close",
+      "headline": "Late happens. Going quiet is what ends the rebooking.",
+      "body": "Early notice lets an agency move your timeline or your posting slot. Send this to the creator who goes quiet when a draft runs late.",
+      "background": "#FAF6EF",
+      "image_description": "A paper wall-calendar page where one date has been neatly crossed out and a later date circled in a thin orange stroke. Shows a timeline being moved, calmly."
+    }
+  ],
+  "_how_to_use": "Copy to brands/dealdock/pieces/<YYYY-MM-DD_slug>/brief.json, change headline, body, background (and caption), then run render_code_slides.py. Example content: K17, 19 Dec 2026."
+}

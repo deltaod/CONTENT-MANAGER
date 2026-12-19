@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender } from "remotion";
 import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { RegSlideProps } from "../types";
+import { RegSlideProps, inkFor } from "../types";
 
 /*
  * Code copy of REG style "jumbo-type" (reference: skills/reg/assets/design-references/05_jumbo-type.png).
@@ -13,7 +13,6 @@ const display = loadPoppins("normal", { weights: ["900"], subsets: ["latin"] });
 const small = loadInter("normal", { weights: ["500"], subsets: ["latin"] });
 const fontsReady = Promise.all([display.waitUntilDone(), small.waitUntilDone()]);
 
-const CREAM = "#FFF8EC";
 const TILTS = [-3, 2.5, -2, 3, -2.5, 2];
 
 /** Breaks the headline into short lines of about 2 words (never more than 11 characters plus one word). */
@@ -35,6 +34,7 @@ export const JumboType: React.FC<RegSlideProps> = ({ width, height, slide }) => 
   const pad = Math.round(width * 0.07);
   const boxW = width - pad * 2;
   const boxH = height * (slide.body ? 0.74 : 0.84);
+  const CREAM = inkFor(slide.background);
   const lines = toLines(slide.headline);
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(260);

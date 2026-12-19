@@ -25,7 +25,7 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue((SKILL / 'code-styles' / style['template']).is_file(), sid)
             ref = style['reference_file'].removeprefix('skills/reg/')
             self.assertTrue((SKILL / ref).is_file(), f'{sid} reference image missing')
-            self.assertNotIn('#F9D84A', [c.upper() for c in style['allowed_backgrounds']])
+            self.assertNotIn('#F9D84A', [c.upper() for c in style['suggested_backgrounds']])
 
     def test_codex_and_claude_libraries_stay_separate(self):
         codex = json.loads((SKILL / 'references' / 'styles.json').read_text(encoding='utf-8'))['styles']
@@ -46,9 +46,14 @@ class CheckBriefTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'not in Claude'):
             rcs.check_brief(brief(style='newsprint-collage'), self.reg)
 
-    def test_rejects_colour_outside_style(self):
-        with self.assertRaisesRegex(ValueError, 'background'):
-            rcs.check_brief(brief(bg='#FF7A1A'), self.reg)
+    def test_any_safe_background_colour_works(self):
+        for bg in ('#0F5132', '#FFFFFF', '#3E63DD', '#EDE7F6'):
+            rcs.check_brief(brief(bg=bg), self.reg)
+
+    def test_rejects_brand_banned_and_unreadable_backgrounds(self):
+        for bg in ('#FF7A1A', '#F9D84A', '#777777', 'red'):
+            with self.assertRaises(ValueError, msg=bg):
+                rcs.check_brief(brief(bg=bg), self.reg)
 
     def test_rejects_role_the_style_cannot_lay_out(self):
         with self.assertRaisesRegex(ValueError, 'no layout for role'):

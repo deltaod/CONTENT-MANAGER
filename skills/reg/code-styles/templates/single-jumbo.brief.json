@@ -1,0 +1,19 @@
+{
+  "format": "single",
+  "taste_mode": "reg-default",
+  "pillar": "craft-tools-psychology",
+  "is_product_post": false,
+  "style_id": "jumbo-type",
+  "series_notes": "Warm ivory background on every slide, bold stacked black sans headlines, one small content-specific cutout object per slide, one restrained orange stroke as the only accent. Generous negative space, left-aligned grid, same margins on every slide. No logos, handles, page numbers or source names on the art.",
+  "caption": "How to tell a brand your content will be late, in three lines.\n\nA late draft can be fixed. Going quiet is what costs the next booking. In a Net Influencer roundup of 34 people who work with creators (4 Sep 2026), talent managers asked for the same thing: say early that it will be late, and say by how much, so they can move the timeline. One of them notes that most teams run 4 or 5 campaigns at once, with one person managing up to 100 creators.\n\nThe message on slide 4 is a template. Swap in your own details.\n\nSend this to the creator who goes quiet when a draft runs late.\n\nSource: Net Influencer, \"The Other Side Of The Brief: 34 Industry Insiders On The Biggest Mistakes Creators Make With Brands\", Dragomir Stojkov, 4 Sep 2026: Traci Glieden (The Digital Dept.), Christopher Henley (Nomis Talent), Lynette Yang (BIGO LIVE).\nhttps://www.netinfluencer.com/the-other-side-of-the-brief-34-industry-insiders-on-the-biggest-mistakes-creators-make-with-brands/",
+  "slides": [
+    {
+      "role": "cover",
+      "headline": "Running late on a brand draft? Send this, not silence.",
+      "body": "",
+      "background": "#8E1330",
+      "image_description": "A small analogue desk clock beside a folded paper note that is half lifted, as if about to be sent. Shows the moment of choosing to send a message instead of waiting."
+    }
+  ],
+  "_how_to_use": "Copy to brands/dealdock/pieces/<YYYY-MM-DD_slug>/brief.json, change headline, body, background (and caption), then run render_code_slides.py. Single image or carousel cover. Example content: K17, 19 Dec 2026."
+}

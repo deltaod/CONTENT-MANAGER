@@ -3,7 +3,7 @@ import { AbsoluteFill, Img } from "remotion";
 import { loadFont as loadManrope } from "@remotion/google-fonts/Manrope";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { FitText } from "../FitText";
-import { RegSlideProps, splitPlaceholders } from "../types";
+import { RegSlideProps, inkFor, splitPlaceholders } from "../types";
 
 /*
  * Code copy of REG style "minimal-creator-editorial"
@@ -15,13 +15,11 @@ const head = loadManrope("normal", { weights: ["800"], subsets: ["latin"] });
 const body = loadInter("normal", { weights: ["400", "500"], subsets: ["latin"] });
 const fontsReady = Promise.all([head.waitUntilDone(), body.waitUntilDone()]);
 
-const INK = "#111111";
-const SUPPORT = "#222222";
 const ORANGE = "#FF7A1A";
 
 const Dash: React.FC = () => <div style={{ width: 96, height: 14, background: ORANGE, borderRadius: 2 }} />;
 
-const Body: React.FC<{ text: string; size: number; template: boolean }> = ({ text, size, template }) => {
+const Body: React.FC<{ text: string; size: number; template: boolean; INK: string }> = ({ text, size, template, INK }) => {
   if (!text) return null;
   if (template) {
     return (
@@ -38,12 +36,13 @@ const Body: React.FC<{ text: string; size: number; template: boolean }> = ({ tex
       </div>
     );
   }
-  return <div style={{ fontFamily: body.fontFamily, fontWeight: 400, fontSize: size, lineHeight: 1.38, color: SUPPORT }}>{text}</div>;
+  return <div style={{ fontFamily: body.fontFamily, fontWeight: 400, fontSize: size, lineHeight: 1.38, color: INK, opacity: 0.9 }}>{text}</div>;
 };
 
 export const MinimalCreatorEditorial: React.FC<RegSlideProps> = ({ width, height, slide, cutout }) => {
   const pad = Math.round(width * 0.09);
   const textWidth = width - pad * 2 - (cutout ? Math.round(width * 0.12) : 0);
+  const INK = inkFor(slide.background);
   const isCover = slide.role === "cover";
   const template = /\[[^\]]+\]/.test(slide.body);
   const headStyle: React.CSSProperties = {
@@ -62,7 +61,7 @@ export const MinimalCreatorEditorial: React.FC<RegSlideProps> = ({ width, height
             {slide.headline}
           </FitText>
           <Dash />
-          {slide.body ? <div style={{ width: textWidth * 0.8 }}><Body text={slide.body} size={44} template={false} /></div> : null}
+          {slide.body ? <div style={{ width: textWidth * 0.8 }}><Body text={slide.body} size={44} template={false} INK={INK} /></div> : null}
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 52, marginTop: -height * 0.04 }}>
@@ -72,7 +71,7 @@ export const MinimalCreatorEditorial: React.FC<RegSlideProps> = ({ width, height
           </FitText>
           {slide.role === "content" || slide.role === "proof" ? <div style={{ width: textWidth, height: 2, background: INK, opacity: 0.85 }} /> : null}
           <div style={{ width: template ? textWidth : textWidth * 0.86 }}>
-            <Body text={slide.body} size={template ? 46 : 44} template={template} />
+            <Body text={slide.body} size={template ? 46 : 44} template={template} INK={INK} />
           </div>
         </div>
       )}
