@@ -11,6 +11,8 @@ import { DetectiveBoardTestComposition } from "../../video-code/videos/detective
 import { DetectiveBoardTypeComposition } from "../../video-code/videos/detective-board-type/DetectiveBoardType";
 import { DetectiveBoardSafeComposition } from "../../video-code/videos/detective-board-safe/DetectiveBoardSafe";
 import { DetectiveBoardVOComposition } from "../../video-code/videos/detective-board-vo/DetectiveBoardVO";
+// REG code route: still slides for carousels and single images (Claude's design library).
+import { RegSlideComposition } from "../../skills/reg/code-styles/RegSlide";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -21,5 +23,6 @@ export const RemotionRoot: React.FC = () => (
     <DetectiveBoardTypeComposition />
     <DetectiveBoardSafeComposition />
     <DetectiveBoardVOComposition />
+    <RegSlideComposition />
   </>
 );

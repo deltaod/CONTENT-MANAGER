@@ -17,6 +17,9 @@ telegram_allowed.json
 VIDEO/
 video-studio/node_modules/
 video-studio/out/
+# One folder per post (briefs, copy, renders) stays on each PC: runtime, never committed
+brands/dealdock/pieces/*
+!brands/dealdock/pieces/.gitkeep
 
 .venv/
 .pytest_cache/

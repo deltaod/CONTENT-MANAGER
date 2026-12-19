@@ -44,7 +44,9 @@
     "src",
     "../video-code/videos/*/*.ts",
     "../video-code/videos/*/*.tsx",
-    "../video-code/character/*.tsx"
+    "../video-code/character/*.tsx",
+    "../skills/reg/code-styles/**/*.ts",
+    "../skills/reg/code-styles/**/*.tsx"
   ],
   "exclude": [
     "node_modules",

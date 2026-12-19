@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "note": "Claude's design library: styles built in code (REG code route). The Codex library (built-in ImageGen) is references/styles.json and is kept separate. A style is offered on the code route only when it is listed here with a template that exists in RegSlide.tsx.",
+  "styles": [
+    {
+      "id": "minimal-creator-editorial",
+      "name": "Minimal creator editorial (code)",
+      "template": "styles/MinimalCreatorEditorial.tsx",
+      "reference_file": "skills/reg/assets/design-references/carousel/09_minimal-creator-series-board.jpg",
+      "copied_from": "Codex library style minimal-creator-editorial",
+      "default_background": "#FAF6EF",
+      "allowed_backgrounds": ["#FAF6EF", "#F8F4E9"],
+      "fonts": ["Manrope 800 (headline)", "Inter 400/500 (support)"],
+      "pictures": "optional: one small transparent cutout bottom right, only when supplied; type-led otherwise",
+      "roles": ["cover", "second-cover", "content", "proof", "utility", "close"],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready"
+    },
+    {
+      "id": "jumbo-type",
+      "name": "Jumbo type (code)",
+      "template": "styles/JumboType.tsx",
+      "reference_file": "skills/reg/assets/design-references/05_jumbo-type.png",
+      "copied_from": "Codex library style jumbo-type",
+      "default_background": "#8E1330",
+      "allowed_backgrounds": ["#8E1330", "#111111", "#1F3A5F"],
+      "fonts": ["Poppins 900 (display)", "Inter 500 (support)"],
+      "pictures": "none: type only",
+      "roles": ["cover", "second-cover", "close"],
+      "max_headline_words": 10,
+      "max_body_words": 18,
+      "status": "ready"
+    }
+  ]
+}

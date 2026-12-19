@@ -18,7 +18,7 @@ This folder is DealDock's own content system. It serves **DealDock only**: plann
 1. Topic: `dealdock-content-radar` → idea row in `plan/ideas-log.md`. Product post? Read the PRD first.
 2. Copy: `dealdock-script-writer` (benchmark scout first) → 3 cover hooks, slide copy, caption; fact-checker + audience panel; passes `anti-ai-slop.md` and `viral-human-playbook.md`.
 3. Cover picks (REG, from 19 Dec 2026): ask the design route once (`skills/reg/references/design-choice.md`), then make 4 cover options plus a numbered preview board from saved REG styles with the built-in ImageGen → `_Content/1b Cover Picks/<piece>/` → `post_review.py covers <piece>`. Stop until the team taps a number. (`style_select.py` and the huashu rotation are superseded.)
-4. Build the full carousel in the picked REG style + hook, **4-5 slides** unless more are requested → `prepare_plan.py`, ImageGen, visual check at phone size.
+4. Build the full carousel in the picked REG style + hook, **4-5 slides** unless more are requested → `prepare_plan.py`, ImageGen, visual check at phone size. **No ImageGen (Claude):** use REG's Claude library (code styles) with `skills/reg/scripts/render_code_slides.py`; both available: the team picks the route per post (`skills/reg/references/build-routes.md`, 19 Dec 2026).
 5. Deliver to `_Content/2 Ready to Post/Instagram/<piece>/` (slide-NN.png + sheet.png) → `post_review.py piece <piece>` → publish pack (caption, alt text, first comment). Team taps Post now.
 
 **Reel / video** (`dealdock-make-video`)
