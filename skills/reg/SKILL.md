@@ -39,6 +39,8 @@ When the owner requests content first, record the approved headline, body, slide
 
 REG has a **Codex library** (`references/styles.json`, 23 styles, built-in ImageGen) and a **Claude library** (`code-styles/registry.json`, styles coded in Remotion, exact text). Only ImageGen: Codex library. No ImageGen: Claude library only, rendered with `scripts/render_code_slides.py`. Both: the owner picks per post (ImageGen, Code, or Code + ImageGen cutouts). All 55 sheet styles and which AI can make each: [style-library.json](references/style-library.json). Full rules: [build-routes.md](references/build-routes.md); adding a collected design to the Claude library: [code-styles/README.md](code-styles/README.md). Everything below about ImageGen applies to the Codex library.
 
+**Picture relevance (owner rule, 19 Dec 2026):** every carousel or post names its `purpose`, and every picture must show its slide's point; check before building and again on the render. Codex generates its own pictures; Claude uses drawn objects or sources free-licence images online, asking before each download. [image-relevance.md](references/image-relevance.md).
+
 ## Visual Routes
 
 - **Mode A — Generate with REG:** Choose an existing [catalogue](references/styles.json) entry, read its recipe/full spec, inspect its actual reference, and attach it to ImageGen. Read [original recipes](references/style-recipes.md) or [added owner recipes](references/owner-design-recipes.md). The catalogue contains single-image references and coordinated layout boards; a board is not a verified swipe sequence.

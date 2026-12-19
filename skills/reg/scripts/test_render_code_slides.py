@@ -117,5 +117,71 @@ class CheckBriefTests(unittest.TestCase):
             self.assertEqual(len(re.findall(r'cutouts/slide-\d\d\.png', out)), 3)
 
 
+
+def pic_brief(**extra):
+    b = brief(style='graph-paper-cutout-lite', bg='#BFD7EA', purpose='Creators who run late: copy the heads-up and send it.', **extra)
+    for i, sl in enumerate(b['slides']):
+        sl['picture'] = {'kind': 'icon', 'name': ['clock', 'stack', 'calendar'][i], 'why': 'Shows the point of this slide clearly.'}
+    return b
+
+
+class PictureTests(unittest.TestCase):
+    def setUp(self):
+        self.reg = rcs.load_registry()
+
+    def test_picture_style_accepts_chosen_pictures(self):
+        _, slides, _ = rcs.check_brief(pic_brief(), self.reg)
+        self.assertEqual([s['picture']['name'] for s in slides], ['clock', 'stack', 'calendar'])
+
+    def test_picture_style_needs_purpose(self):
+        b = pic_brief(); b.pop('purpose')
+        with self.assertRaisesRegex(ValueError, 'purpose'):
+            rcs.check_brief(b, self.reg)
+
+    def test_picture_style_needs_a_picture_per_slide(self):
+        b = pic_brief(); b['slides'][1].pop('picture')
+        with self.assertRaisesRegex(ValueError, 'Slide 2'):
+            rcs.check_brief(b, self.reg)
+
+    def test_rejects_vague_why_and_unknown_icon(self):
+        for bad in ({'kind': 'icon', 'name': 'clock', 'why': 'decoration'}, {'kind': 'icon', 'name': 'rocket', 'why': 'Shows the moved date clearly.'}):
+            b = pic_brief(); b['slides'][0]['picture'] = bad
+            with self.assertRaises(ValueError):
+                rcs.check_brief(b, self.reg)
+
+    def test_file_picture_needs_allowed_licence_source_and_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / 'images').mkdir()
+            (base / 'images' / 'slide-01.jpg').write_bytes(b'x')
+            ok = {'kind': 'file', 'path': 'images/slide-01.jpg', 'source_url': 'https://unsplash.com/photos/x', 'licence': 'Unsplash', 'why': 'A real desk clock shows the deadline.'}
+            b = pic_brief(); b['slides'][0]['picture'] = ok
+            _, slides, _ = rcs.check_brief(b, self.reg, base)
+            self.assertEqual(slides[0]['picture']['licence'], 'Unsplash')
+            for change in ({'licence': 'Google Images'}, {'source_url': ''}, {'path': 'images/missing.jpg'}):
+                b = pic_brief(); b['slides'][0]['picture'] = {**ok, **change}
+                with self.assertRaises(ValueError):
+                    rcs.check_brief(b, self.reg, base)
+
+    def test_none_with_reason_and_type_only_styles(self):
+        b = pic_brief(); b['slides'][2]['picture'] = {'kind': 'none', 'why': 'The template text is the point here.'}
+        _, slides, _ = rcs.check_brief(b, self.reg)
+        self.assertEqual(slides[2]['picture']['kind'], 'none')
+        b = brief(style='jumbo-type', bg='#8E1330', roles=('cover', 'close'))
+        b['slides'][0]['picture'] = {'kind': 'icon', 'name': 'clock', 'why': 'Shows the deadline on the cover.'}
+        with self.assertRaisesRegex(ValueError, 'not available'):
+            rcs.check_brief(b, self.reg)
+
+    def test_image_request_lists_jobs_and_says_ask_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'brief.json'
+            b = pic_brief()
+            path.write_text(json.dumps(b), encoding='utf-8')
+            _, slides, _ = rcs.check_brief(b, self.reg, path.parent)
+            text = rcs.write_image_request(path, b, slides).read_text(encoding='utf-8')
+            self.assertIn('Ask the team before downloading', text)
+            self.assertIn('images/slide-02.jpg', text)
+
+
 if __name__ == '__main__':
     unittest.main()

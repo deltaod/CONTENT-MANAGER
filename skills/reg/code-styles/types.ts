@@ -12,8 +12,15 @@ export type RegSlideProps = {
     body: string;
     background: string;
   };
-  /** Optional transparent PNG cutout (data URL). Only present when someone with ImageGen made one. */
+  /**
+   * Optional picture (data URL): a transparent cutout made with ImageGen, or an image sourced online
+   * under a free licence (brief slide picture.kind "file"). See references/image-relevance.md.
+   */
   cutout?: string;
+  /** Drawn object chosen in the brief (picture.kind "icon"); styles fall back to pickIcon() when absent. */
+  icon?: string;
+  /** True when the brief says this slide has no picture (picture.kind "none"). */
+  noPicture?: boolean;
 };
 
 /** Dark ink on light backgrounds, cream ink on dark ones, so any safe background colour stays readable. */

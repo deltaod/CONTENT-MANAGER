@@ -20,7 +20,7 @@ const pop = loadPoppins("normal", { weights: ["300", "400", "700"], subsets: ["l
 const fred = loadFredoka("normal", { weights: ["700"], subsets: ["latin"] });
 const ready = Promise.all([pop.waitUntilDone(), fred.waitUntilDone()]);
 
-export const MonochromeCardsLite: React.FC<RegSlideProps> = ({ width, height, slide, index, total }) => {
+export const MonochromeCardsLite: React.FC<RegSlideProps> = ({ width, height, slide, index, total, cutout, noPicture }) => {
   const ink = inkFor(slide.background);
   const pad = Math.round(width * 0.09);
   const inner = width - pad * 2;
@@ -35,7 +35,7 @@ export const MonochromeCardsLite: React.FC<RegSlideProps> = ({ width, height, sl
           {slide.headline}
         </FitText>
         <div style={{ position: "absolute", left: "50%", bottom: -personW * 0.55, transform: "translateX(-50%)" }}>
-          <Person variant={index} size={personW * 0.8} />
+          {noPicture ? null : cutout ? <img src={cutout} style={{ width: personW * 0.8, filter: "grayscale(1) contrast(1.3)" }} /> : <Person variant={index} size={personW * 0.8} />}
         </div>
       </AbsoluteFill>
     );
@@ -57,7 +57,7 @@ export const MonochromeCardsLite: React.FC<RegSlideProps> = ({ width, height, sl
         {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}
       </div>
       <div style={{ position: "absolute", left: width * 0.47 - personW / 2, bottom: -personW * 0.05 }}>
-        <Person variant={index} size={personW} />
+        {noPicture ? null : cutout ? <img src={cutout} style={{ width: personW, filter: "grayscale(1) contrast(1.3)" }} /> : <Person variant={index} size={personW} />}
       </div>
     </AbsoluteFill>
   );

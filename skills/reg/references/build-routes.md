@@ -24,6 +24,10 @@ The owner's 13 Dec rule "never substitute HTML/CSS/SVG artwork" still holds for 
 
 **Lite versions (owner decision, 19 Dec 2026, updates the 13 Dec rule):** six Codex-only styles have a separate Claude-library style ending in `-lite`: clipped-paper-editorial-lite (#44), graph-paper-cutout-lite (#41), newsprint-collage-lite (#35), monochrome-illustrated-cards-lite (#48), multicolor-object-explainer-lite (#54) and retro-editorial-lite (#36). Each keeps the layout, type, colour and paper feel and replaces the photos or illustrations with simple drawn icons, so it looks similar, not identical. When offering one, name it as the lite version. With both AIs available, the closest result is the lite layout plus real Codex cutouts (`--request-cutouts`). The other six Codex-only styles (#33, #34, #38, #47, #51, #53) have no lite version: the photo is the design.
 
+## Pictures: relevance and sourcing (owner rule, 19 Dec 2026)
+
+Every piece names its `purpose`, and every slide's picture must show that slide's point; check it before building and again on the render (`picture-check.md`). **Codex** generates its own pictures and cutouts. **Claude** picks a drawn object per slide (`picture: {"kind": "icon", ...}`) or, when a real photo is needed, sources a free-licence image online (`--request-images`, then ask the team before each download). Full rule: [image-relevance.md](image-relevance.md).
+
 ## Code route steps
 
 1. Write `brief.json` as usual (`brief-schema.json`) with a Claude-library `style_id`. Any background colour works if text stays readable (the renderer picks dark or cream text and refuses mid-tones) and it is not full-canvas orange #FF7A1A or yellow #F9D84A; `suggested_backgrounds` lists good ones.

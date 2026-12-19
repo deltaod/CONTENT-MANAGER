@@ -25,6 +25,10 @@ Previews of each, rendered with the K17 copy: `templates/previews/<style-id>.jpg
 
 Render: `python skills/reg/scripts/render_code_slides.py <brief.json> --out-dir <folder>` (needs `video-studio/node_modules`: run `python content-head/tools/setup.py` once).
 
+## Pictures
+
+Styles that draw pictures (the lite styles) need the brief's `purpose` and a `picture` on every slide: `icon` (clock, calendar, bubble, stack, checklist, envelope), `person` (monochrome cards), `file` (an image in the piece folder with `source_url` and `licence`), or `none`, each with a `why`. The renderer refuses a missing or vague choice and writes `picture-check.md` to fill in after looking at the render. `--request-images` lists what to source online. Rules: [../references/image-relevance.md](../references/image-relevance.md).
+
 ## Ready-made templates (edit and re-render)
 
 `templates/` holds briefs you can reuse. Each one has a preview in `templates/previews/`.

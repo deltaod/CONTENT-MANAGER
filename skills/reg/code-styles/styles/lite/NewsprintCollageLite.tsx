@@ -6,7 +6,7 @@ import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
 import { loadFont as loadSerif } from "@remotion/google-fonts/NotoSerif";
 import { FitText } from "../../FitText";
 import { RegSlideProps, splitPlaceholders } from "../../types";
-import { pickIcon } from "../../icons";
+import { iconFor } from "../../icons";
 import { GrainOverlay, KitDefs, KitObject } from "./kit";
 
 /*
@@ -80,14 +80,14 @@ const splitHeadline = (h: string) => {
   return { lead: "", heavy: words.slice(0, cut).join(" "), rest: words.slice(cut).join(" ") };
 };
 
-export const NewsprintCollageLite: React.FC<RegSlideProps> = ({ width, height, slide, index }) => {
+export const NewsprintCollageLite: React.FC<RegSlideProps> = ({ width, height, slide, index, icon: chosenIcon, cutout, noPicture }) => {
   const pad = Math.round(width * 0.08);
   const inner = width - pad * 2;
   const words = `${slide.headline} ${slide.body}`.replace(/[^\w\s]/g, "").split(/\s+/).filter((w) => w.length > 2);
   const bodyWords = slide.body ? slide.body.split(" ").length : 0;
   const capsLine = bodyWords > 0 && bodyWords <= 12;
   const circle = width * (bodyWords > 18 ? 0.44 : 0.56);
-  const icon = pickIcon(`${slide.headline} ${slide.body}`, index);
+  const icon = iconFor(chosenIcon, `${slide.headline} ${slide.body}`, index);
   const { lead, heavy, rest } = splitHeadline(slide.headline);
   const isNumber = /\d/.test(heavy) && heavy.length <= 5;
   const uid = `np${index}`;
@@ -110,9 +110,9 @@ export const NewsprintCollageLite: React.FC<RegSlideProps> = ({ width, height, s
       </div>
       <div style={{ position: "relative", width: circle, height: circle, flexShrink: 0 }}>
         <TornRim size={circle} />
-        <div style={{ position: "absolute", left: circle * 0.12, top: -circle * 0.1 }}>
-          <KitObject name={icon} finish="woodcut" size={circle * 0.82} uid={uid} rim />
-        </div>
+        {noPicture ? null : <div style={{ position: "absolute", left: circle * 0.12, top: -circle * 0.1 }}>
+          <KitObject name={icon} finish="woodcut" size={circle * 0.82} uid={uid} rim src={cutout} />
+        </div>}
       </div>
       {slide.body ? (
         <div style={{ position: "relative", width: inner, textAlign: "center", fontFamily: inter.fontFamily, fontWeight: 500, fontSize: capsLine ? 30 : 34, lineHeight: 1.45, letterSpacing: capsLine ? "0.14em" : "0.01em", textTransform: capsLine ? "uppercase" : "none", color: "#111" }}>

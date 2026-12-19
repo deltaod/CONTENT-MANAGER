@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { FitText } from "../../FitText";
 import { RegSlideProps, inkFor, splitPlaceholders } from "../../types";
-import { pickIcon } from "../../icons";
+import { iconFor } from "../../icons";
 import { GrainOverlay, KitDefs, KitObject } from "./kit";
 
 /*
@@ -19,12 +19,12 @@ const inter = loadInter("normal", { weights: ["400", "500"], subsets: ["latin"] 
 const ready = inter.waitUntilDone();
 const PINK = "#F27BC0";
 
-export const MulticolorExplainerLite: React.FC<RegSlideProps> = ({ width, height, slide, index, total }) => {
+export const MulticolorExplainerLite: React.FC<RegSlideProps> = ({ width, height, slide, index, total, icon: chosenIcon, cutout, noPicture }) => {
   const ink = inkFor(slide.background);
   const light = ink !== "#111111";
   const pad = Math.round(width * 0.075);
   const inner = width - pad * 2;
-  const icon = pickIcon(`${slide.headline} ${slide.body}`, index);
+  const icon = iconFor(chosenIcon, `${slide.headline} ${slide.body}`, index);
   const bodyWords = slide.body ? slide.body.split(" ").length : 0;
   const obj = width * (bodyWords > 22 ? 0.66 : 0.82);
   const uid = `mc${index}`;
@@ -53,9 +53,9 @@ export const MulticolorExplainerLite: React.FC<RegSlideProps> = ({ width, height
             ))}
           </div>
         ) : null}
-        <div style={{ position: "absolute", right: -obj * 0.14, bottom: -obj * 0.2, transform: "rotate(-8deg)" }}>
-          <KitObject name={icon} finish="color" size={obj} uid={uid} variant={index} />
-        </div>
+        {noPicture ? null : (<div style={{ position: "absolute", right: -obj * 0.14, bottom: -obj * 0.2, transform: "rotate(-8deg)" }}>
+          <KitObject name={icon} finish="color" size={obj} uid={uid} variant={index} src={cutout} />
+        </div>)}
         <GrainOverlay opacity={0.16} />
       </div>
     </AbsoluteFill>

@@ -241,7 +241,9 @@ export const KitObject: React.FC<{
   rim?: boolean;
   clip?: "top" | "bottom";
   style?: React.CSSProperties;
-}> = ({ name, finish, size, uid, variant = 0, rim, clip, style }) => {
+  /** A sourced or generated image (data URL) drawn in place of the object, with the same finish. */
+  src?: string;
+}> = ({ name, finish, size, uid, variant = 0, rim, clip, style, src }) => {
   const pals = PALS[finish];
   const p = pals[variant % pals.length];
   const O = OBJECTS[name];
@@ -261,7 +263,7 @@ export const KitObject: React.FC<{
       <g filter={rim ? `url(#rim-${uid})` : undefined}>
         <g clipPath={clipPath}>
           <g filter={finishFilter}>
-            <O p={p} id={id} />
+            {src ? <image href={src} x="0" y="0" width="400" height="400" preserveAspectRatio="xMidYMid meet" /> : <O p={p} id={id} />}
           </g>
         </g>
       </g>

@@ -4,7 +4,7 @@ import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadSerif } from "@remotion/google-fonts/SourceSerif4";
 import { FitText } from "../../FitText";
 import { RegSlideProps, inkFor, splitPlaceholders } from "../../types";
-import { pickIcon } from "../../icons";
+import { iconFor } from "../../icons";
 import { GrainOverlay, KitDefs, KitObject } from "./kit";
 
 /*
@@ -45,11 +45,11 @@ const Hatch: React.FC = () => (
   </svg>
 );
 
-export const GraphPaperCutoutLite: React.FC<RegSlideProps> = ({ width, height, slide, index }) => {
+export const GraphPaperCutoutLite: React.FC<RegSlideProps> = ({ width, height, slide, index, icon: chosenIcon, cutout, noPicture }) => {
   const ink = inkFor(slide.background);
   const pad = Math.round(width * 0.08);
   const inner = width - pad * 2;
-  const icon = pickIcon(`${slide.headline} ${slide.body}`, index);
+  const icon = iconFor(chosenIcon, `${slide.headline} ${slide.body}`, index);
   const lineColor = ink === "#111111" ? "rgba(0,0,0,.09)" : "rgba(255,255,255,.12)";
   const grid = `linear-gradient(${lineColor} 2px, transparent 2px), linear-gradient(90deg, ${lineColor} 2px, transparent 2px)`;
   const bodyWords = slide.body ? slide.body.split(" ").length : 0;
@@ -76,12 +76,14 @@ export const GraphPaperCutoutLite: React.FC<RegSlideProps> = ({ width, height, s
       ) : null}
       {slide.body && !long ? <Burst x={width * 0.18} y={height * 0.36} color={ink} s={0.8} rot={-20} /> : null}
       <LoopArrow x={pad * 0.7} y={height * (long ? 0.64 : 0.36)} />
+      {noPicture ? null : (<>
       <div style={{ position: "absolute", right: -obj * 0.08, bottom: -obj * 0.12 }}>
-        <KitObject name={icon} finish="photo" size={obj} uid={uid} rim clip="bottom" />
+        <KitObject name={icon} finish="photo" size={obj} src={cutout} uid={uid} rim clip="bottom" />
       </div>
       <div style={{ position: "absolute", right: -obj * 0.02, bottom: -obj * 0.12 + obj * 0.16 }}>
-        <KitObject name={icon} finish="photo" size={obj} uid={uid} rim clip="top" style={{ transform: "rotate(-5deg)" }} />
+        <KitObject name={icon} finish="photo" size={obj} src={cutout} uid={uid} rim clip="top" style={{ transform: "rotate(-5deg)" }} />
       </div>
+      </>)}
       <GrainOverlay opacity={0.1} />
     </AbsoluteFill>
   );

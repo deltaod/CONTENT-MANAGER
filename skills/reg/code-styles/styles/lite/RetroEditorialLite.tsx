@@ -4,7 +4,7 @@ import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadInstrument } from "@remotion/google-fonts/InstrumentSerif";
 import { FitText } from "../../FitText";
 import { RegSlideProps, inkFor, splitPlaceholders } from "../../types";
-import { pickIcon } from "../../icons";
+import { iconFor } from "../../icons";
 import { GrainOverlay, KitDefs, KitObject } from "./kit";
 
 /*
@@ -20,7 +20,7 @@ const inter = loadInter("normal", { weights: ["500", "900"], subsets: ["latin"] 
 const inst = loadInstrument("italic", { weights: ["400"], subsets: ["latin"] });
 const ready = Promise.all([inter.waitUntilDone(), inst.waitUntilDone()]);
 
-export const RetroEditorialLite: React.FC<RegSlideProps> = ({ width, height, slide, index }) => {
+export const RetroEditorialLite: React.FC<RegSlideProps> = ({ width, height, slide, index, icon: chosenIcon, cutout, noPicture }) => {
   const ink = inkFor(slide.background);
   const pad = Math.round(width * 0.075);
   const inner = width - pad * 2;
@@ -30,7 +30,7 @@ export const RetroEditorialLite: React.FC<RegSlideProps> = ({ width, height, sli
   const italic = words.slice(cut).join(" ");
   const bodyWords = slide.body ? slide.body.split(" ").length : 0;
   const obj = width * (bodyWords > 18 ? 0.58 : bodyWords ? 0.7 : 0.84);
-  const icon = pickIcon(`${slide.headline} ${slide.body}`, index);
+  const icon = iconFor(chosenIcon, `${slide.headline} ${slide.body}`, index);
   const letter = (words[0] ?? "A").replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase() || "A";
   const uid = `re${index}`;
   const dark = ink !== "#111111";
@@ -60,9 +60,9 @@ export const RetroEditorialLite: React.FC<RegSlideProps> = ({ width, height, sli
           </div>
         ) : null}
       </div>
-      <div style={{ position: "absolute", right: width * 0.02, bottom: -obj * 0.2 }}>
-        <KitObject name={icon} finish="photo" size={obj} uid={uid} />
-      </div>
+      {noPicture ? null : (<div style={{ position: "absolute", right: width * 0.02, bottom: -obj * 0.2 }}>
+        <KitObject name={icon} finish="photo" size={obj} uid={uid} src={cutout} />
+      </div>)}
       <GrainOverlay opacity={0.12} />
     </AbsoluteFill>
   );

@@ -31,7 +31,12 @@
       ],
       "max_headline_words": 12,
       "max_body_words": 40,
-      "status": "ready"
+      "status": "ready",
+      "picture_kinds": [
+        "file",
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "jumbo-type",
@@ -59,7 +64,11 @@
       ],
       "max_headline_words": 10,
       "max_body_words": 18,
-      "status": "ready"
+      "status": "ready",
+      "picture_kinds": [
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "huashu-xhs-02-sticker-notebook",
@@ -87,7 +96,11 @@
       ],
       "max_headline_words": 12,
       "max_body_words": 40,
-      "status": "ready"
+      "status": "ready",
+      "picture_kinds": [
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "huashu-xhs-05-daily-paper",
@@ -116,7 +129,11 @@
       ],
       "max_headline_words": 12,
       "max_body_words": 45,
-      "status": "ready"
+      "status": "ready",
+      "picture_kinds": [
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "huashu-web-06-bold-big-type",
@@ -145,7 +162,11 @@
       ],
       "max_headline_words": 10,
       "max_body_words": 35,
-      "status": "ready"
+      "status": "ready",
+      "picture_kinds": [
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "huashu-ppt-18-humanist-rounded-cards",
@@ -174,7 +195,11 @@
       ],
       "max_headline_words": 12,
       "max_body_words": 40,
-      "status": "ready"
+      "status": "ready",
+      "picture_kinds": [
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "red-white-explainer",
@@ -201,7 +226,11 @@
       ],
       "max_headline_words": 12,
       "max_body_words": 40,
-      "status": "ready"
+      "status": "ready",
+      "picture_kinds": [
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "clipped-paper-editorial-lite",
@@ -231,7 +260,11 @@
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready",
-      "lite_of": "clipped-paper-editorial"
+      "lite_of": "clipped-paper-editorial",
+      "picture_kinds": [
+        "none"
+      ],
+      "picture_required": false
     },
     {
       "id": "graph-paper-cutout-lite",
@@ -261,7 +294,13 @@
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready",
-      "lite_of": "graph-paper-cutout"
+      "lite_of": "graph-paper-cutout",
+      "picture_kinds": [
+        "icon",
+        "file",
+        "none"
+      ],
+      "picture_required": true
     },
     {
       "id": "newsprint-collage-lite",
@@ -290,7 +329,13 @@
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready",
-      "lite_of": "newsprint-collage"
+      "lite_of": "newsprint-collage",
+      "picture_kinds": [
+        "icon",
+        "file",
+        "none"
+      ],
+      "picture_required": true
     },
     {
       "id": "monochrome-illustrated-cards-lite",
@@ -320,7 +365,13 @@
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready",
-      "lite_of": "monochrome-illustrated-cards"
+      "lite_of": "monochrome-illustrated-cards",
+      "picture_kinds": [
+        "person",
+        "file",
+        "none"
+      ],
+      "picture_required": true
     },
     {
       "id": "multicolor-object-explainer-lite",
@@ -353,7 +404,13 @@
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready",
-      "lite_of": "multicolor-object-explainer"
+      "lite_of": "multicolor-object-explainer",
+      "picture_kinds": [
+        "icon",
+        "file",
+        "none"
+      ],
+      "picture_required": true
     },
     {
       "id": "retro-editorial-lite",
@@ -383,7 +440,13 @@
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready",
-      "lite_of": "retro-editorial"
+      "lite_of": "retro-editorial",
+      "picture_kinds": [
+        "icon",
+        "file",
+        "none"
+      ],
+      "picture_required": true
     }
   ]
 }

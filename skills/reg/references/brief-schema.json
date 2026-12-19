@@ -265,6 +265,50 @@
           },
           "layout_notes": {
             "type": "string"
+          },
+          "picture": {
+            "type": "object",
+            "description": "Code route: the slide picture and why it fits (references/image-relevance.md).",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "icon",
+                  "person",
+                  "file",
+                  "none"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "source_url": {
+                "type": "string"
+              },
+              "licence": {
+                "enum": [
+                  "Unsplash",
+                  "Pexels",
+                  "Pixabay",
+                  "CC0",
+                  "Public domain",
+                  "CC BY",
+                  "Own"
+                ]
+              },
+              "author": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "why"
+            ]
           }
         }
       }
@@ -311,6 +355,10 @@
         }
       },
       "description": "Original direction, not a reference-derived spec. Requires original_design_requested: true; never fabricate source-image evidence."
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Who the post is for and what they should do after reading. Pictures are checked against it (references/image-relevance.md). Required for code styles that draw pictures."
     }
   },
   "allOf": [

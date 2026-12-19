@@ -5,6 +5,11 @@ import React from "react";
  * pickIcon() chooses one from the slide's words so each slide gets a relevant object.
  */
 export type IconName = "clock" | "calendar" | "bubble" | "stack" | "checklist" | "envelope";
+export const ICON_NAMES: IconName[] = ["clock", "calendar", "bubble", "stack", "checklist", "envelope"];
+
+/** The brief's chosen icon when valid, else a guess from the slide words (the brief should choose). */
+export const iconFor = (chosen: string | undefined, text: string, index: number): IconName =>
+  chosen && (ICON_NAMES as string[]).includes(chosen) ? (chosen as IconName) : pickIcon(text, index);
 
 const RULES: [RegExp, IconName][] = [
   [/\b(copy|message|reply|dm|text|send this)\b/i, "bubble"],
