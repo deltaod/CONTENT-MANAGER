@@ -12,6 +12,15 @@ These styles are rendered with code (Remotion stills), so an agent without Image
 | huashu-ppt-18-humanist-rounded-cards (#24) | `styles/HumanistRoundedCards.tsx` | none: pastel circle panels, chips | all |
 | red-white-explainer (#52) | `styles/RedWhiteExplainer.tsx` | none: teaching blocks, arrow, scribble | all (alternate white and #D7261E) |
 
+| clipped-paper-editorial-lite (lite of #44) | `styles/lite/ClippedPaperLite.tsx` | drawn paper stack and clips | all |
+| graph-paper-cutout-lite (lite of #41) | `styles/lite/GraphPaperCutoutLite.tsx` | split icon cutout, doodle arrow | all |
+| newsprint-collage-lite (lite of #35) | `styles/lite/NewsprintCollageLite.tsx` | red circle, torn rim, icon; texture from the slide's own words | all |
+| monochrome-illustrated-cards-lite (lite of #48) | `styles/lite/MonochromeCardsLite.tsx` | big contour icon in an arch | all |
+| multicolor-object-explainer-lite (lite of #54) | `styles/lite/MulticolorExplainerLite.tsx` | two-tone icon, progress marks; change colour per slide | all |
+| retro-editorial-lite (lite of #36) | `styles/lite/RetroEditorialLite.tsx` | grey block where the photos were | all |
+
+**Lite styles** (`styles/lite/`) are code stand-ins for Codex-only styles: similar layout, type and colour, with drawn icons (`icons.tsx`, picked from the slide's words) instead of photos. They are never the ImageGen original; name them as lite. Each registry entry has `lite_of`.
+
 Previews of each, rendered with the K17 copy: `templates/previews/<style-id>.jpg`. Steps: in a `utility` slide, a body of short sentences is shown as numbered steps.
 
 Render: `python skills/reg/scripts/render_code_slides.py <brief.json> --out-dir <folder>` (needs `video-studio/node_modules`: run `python content-head/tools/setup.py` once).

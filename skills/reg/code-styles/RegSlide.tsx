@@ -8,6 +8,12 @@ import { DailyPaper } from "./styles/DailyPaper";
 import { BoldBigType } from "./styles/BoldBigType";
 import { HumanistRoundedCards } from "./styles/HumanistRoundedCards";
 import { RedWhiteExplainer } from "./styles/RedWhiteExplainer";
+import { ClippedPaperLite } from "./styles/lite/ClippedPaperLite";
+import { GraphPaperCutoutLite } from "./styles/lite/GraphPaperCutoutLite";
+import { NewsprintCollageLite } from "./styles/lite/NewsprintCollageLite";
+import { MonochromeCardsLite } from "./styles/lite/MonochromeCardsLite";
+import { MulticolorExplainerLite } from "./styles/lite/MulticolorExplainerLite";
+import { RetroEditorialLite } from "./styles/lite/RetroEditorialLite";
 
 /*
  * Claude's code library (REG code route). One still composition renders any coded style.
@@ -21,6 +27,12 @@ export const TEMPLATES: Record<string, React.FC<RegSlideProps>> = {
   "huashu-web-06-bold-big-type": BoldBigType,
   "huashu-ppt-18-humanist-rounded-cards": HumanistRoundedCards,
   "red-white-explainer": RedWhiteExplainer,
+  "clipped-paper-editorial-lite": ClippedPaperLite,
+  "graph-paper-cutout-lite": GraphPaperCutoutLite,
+  "newsprint-collage-lite": NewsprintCollageLite,
+  "monochrome-illustrated-cards-lite": MonochromeCardsLite,
+  "multicolor-object-explainer-lite": MulticolorExplainerLite,
+  "retro-editorial-lite": RetroEditorialLite,
 };
 
 const RegSlide: React.FC<RegSlideProps> = (props) => {

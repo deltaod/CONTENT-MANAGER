@@ -52,7 +52,16 @@ class StyleLibraryTests(unittest.TestCase):
 
     def test_ready_styles_match_code_registry(self):
         ready = {e['id'] for e in self.lib if e['claude_status'] == 'ready'}
-        self.assertEqual(ready, set(rcs.load_registry()))
+        lite = {e['claude_lite'] for e in self.lib if e.get('claude_lite')}
+        self.assertEqual(ready | lite, set(rcs.load_registry()))
+
+    def test_lite_versions_only_for_codex_styles(self):
+        reg = rcs.load_registry()
+        for e in self.lib:
+            if e.get('claude_lite'):
+                self.assertEqual(e['library'], 'codex', e['id'])
+                self.assertTrue(e['claude_lite'].endswith('-lite'))
+                self.assertEqual(reg[e['claude_lite']].get('lite_of'), e['id'])
 
     def test_every_reg_style_is_listed(self):
         reg = {s['id'] for s in json.loads((SKILL / 'references' / 'styles.json').read_text(encoding='utf-8'))['styles']}

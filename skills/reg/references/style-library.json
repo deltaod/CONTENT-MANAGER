@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-19",
-  "note": "Every DealDock image style, one row per Image Styles sheet row (1-54) plus #55. library: codex = needs ImageGen (Codex only); both = Codex (ImageGen or code) and Claude (code). claude_status: ready = coded in code-styles/registry.json; to-build = reference and source saved, template not written yet; needs-reference = no reference image yet; not-possible = ImageGen only. Only these styles are used (owner, 19 Dec 2026).",
+  "note": "Every DealDock image style, one row per Image Styles sheet row (1-54) plus #55. library: codex = needs ImageGen (Codex only); both = Codex (ImageGen or code) and Claude (code). claude_status: ready = coded in code-styles/registry.json; to-build = reference and source saved, template not written yet; needs-reference = no reference image yet; not-possible = ImageGen only. Only these styles are used (owner, 19 Dec 2026). claude_lite: id of a Claude-library lite code version of a Codex-only style (similar layout, type and colour; drawn icons instead of photos).",
   "styles": [
     {
       "sheet_no": 1,
@@ -421,7 +421,8 @@
       "library": "codex",
       "claude_status": "not-possible",
       "codex_route": "ImageGen with the reference (prepare_plan.py)",
-      "note": "Needs generated photos, illustration or real paper texture."
+      "note": "Needs generated photos, illustration or real paper texture. Exact look needs ImageGen; Claude has a lite code version (similar, not identical; owner decision 19 Dec 2026).",
+      "claude_lite": "newsprint-collage-lite"
     },
     {
       "sheet_no": 36,
@@ -433,7 +434,8 @@
       "library": "codex",
       "claude_status": "not-possible",
       "codex_route": "ImageGen with the reference (prepare_plan.py)",
-      "note": "Needs generated photos, illustration or real paper texture."
+      "note": "Needs generated photos, illustration or real paper texture. Exact look needs ImageGen; Claude has a lite code version (similar, not identical; owner decision 19 Dec 2026).",
+      "claude_lite": "retro-editorial-lite"
     },
     {
       "sheet_no": 37,
@@ -490,7 +492,8 @@
       "library": "codex",
       "claude_status": "not-possible",
       "codex_route": "ImageGen with the reference (prepare_plan.py)",
-      "note": "Needs generated photos, illustration or real paper texture."
+      "note": "Needs generated photos, illustration or real paper texture. Exact look needs ImageGen; Claude has a lite code version (similar, not identical; owner decision 19 Dec 2026).",
+      "claude_lite": "graph-paper-cutout-lite"
     },
     {
       "sheet_no": 42,
@@ -524,7 +527,8 @@
       "library": "codex",
       "claude_status": "not-possible",
       "codex_route": "ImageGen with the reference (prepare_plan.py)",
-      "note": "Needs generated photos, illustration or real paper texture."
+      "note": "Needs generated photos, illustration or real paper texture. Exact look needs ImageGen; Claude has a lite code version (similar, not identical; owner decision 19 Dec 2026).",
+      "claude_lite": "clipped-paper-editorial-lite"
     },
     {
       "sheet_no": 45,
@@ -570,7 +574,8 @@
       "library": "codex",
       "claude_status": "not-possible",
       "codex_route": "ImageGen with the reference (prepare_plan.py)",
-      "note": "Needs generated photos, illustration or real paper texture."
+      "note": "Needs generated photos, illustration or real paper texture. Exact look needs ImageGen; Claude has a lite code version (similar, not identical; owner decision 19 Dec 2026).",
+      "claude_lite": "monochrome-illustrated-cards-lite"
     },
     {
       "sheet_no": 49,
@@ -639,7 +644,8 @@
       "library": "codex",
       "claude_status": "not-possible",
       "codex_route": "ImageGen with the reference (prepare_plan.py)",
-      "note": "Needs generated photos, illustration or real paper texture."
+      "note": "Needs generated photos, illustration or real paper texture. Exact look needs ImageGen; Claude has a lite code version (similar, not identical; owner decision 19 Dec 2026).",
+      "claude_lite": "multicolor-object-explainer-lite"
     },
     {
       "sheet_no": 55,

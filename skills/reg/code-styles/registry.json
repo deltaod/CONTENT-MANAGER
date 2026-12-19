@@ -202,6 +202,188 @@
       "max_headline_words": 12,
       "max_body_words": 40,
       "status": "ready"
+    },
+    {
+      "id": "clipped-paper-editorial-lite",
+      "name": "Clipped paper editorial lite (code, from #44)",
+      "template": "styles/lite/ClippedPaperLite.tsx",
+      "reference_file": "skills/reg/assets/design-references/12_clipped-paper-editorial.jpg",
+      "copied_from": "Lite code version of Codex style clipped-paper-editorial (owner decision 19 Dec 2026); not the ImageGen original",
+      "default_background": "#1F5C46",
+      "suggested_backgrounds": [
+        "#1F5C46",
+        "#2B2F6B",
+        "#3B2A20"
+      ],
+      "fonts": [
+        "Playfair Display 600/800",
+        "Inter 400/500"
+      ],
+      "pictures": "drawn paper stack, paper clip, binder clip; no photo",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready",
+      "lite_of": "clipped-paper-editorial"
+    },
+    {
+      "id": "graph-paper-cutout-lite",
+      "name": "Graph paper cutout lite (code, from #41)",
+      "template": "styles/lite/GraphPaperCutoutLite.tsx",
+      "reference_file": "skills/reg/assets/design-references/09_graph-paper-cutout.jpg",
+      "copied_from": "Lite code version of Codex style graph-paper-cutout (owner decision 19 Dec 2026); not the ImageGen original",
+      "default_background": "#BFD7EA",
+      "suggested_backgrounds": [
+        "#BFD7EA",
+        "#F2C6B4",
+        "#CFE3C8"
+      ],
+      "fonts": [
+        "Archivo 800",
+        "Source Serif 4 400/600"
+      ],
+      "pictures": "split line-icon cutout picked from the slide words, doodle arrow and burst",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready",
+      "lite_of": "graph-paper-cutout"
+    },
+    {
+      "id": "newsprint-collage-lite",
+      "name": "Newsprint collage lite (code, from #35)",
+      "template": "styles/lite/NewsprintCollageLite.tsx",
+      "reference_file": "skills/reg/assets/design-references/03_newsprint-cutout.png",
+      "copied_from": "Lite code version of Codex style newsprint-collage (owner decision 19 Dec 2026); not the ImageGen original",
+      "default_background": "#F4F4F2",
+      "suggested_backgrounds": [
+        "#F4F4F2",
+        "#FFFFFF"
+      ],
+      "fonts": [
+        "Inter 500/800/900",
+        "Anton (texture)"
+      ],
+      "pictures": "red circle with torn rim and a black-and-white line icon",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready",
+      "lite_of": "newsprint-collage"
+    },
+    {
+      "id": "monochrome-illustrated-cards-lite",
+      "name": "Monochrome illustrated cards lite (code, from #48)",
+      "template": "styles/lite/MonochromeCardsLite.tsx",
+      "reference_file": "skills/reg/assets/design-references/carousel/02_monochrome-illustrated-cards-board.jpg",
+      "copied_from": "Lite code version of Codex style monochrome-illustrated-cards (owner decision 19 Dec 2026); not the ImageGen original",
+      "default_background": "#F2B5A0",
+      "suggested_backgrounds": [
+        "#F2B5A0",
+        "#9FC5E8",
+        "#B9D8C2",
+        "#111111"
+      ],
+      "fonts": [
+        "Poppins 300/600/800"
+      ],
+      "pictures": "one large black-and-white contour icon in the lower field",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready",
+      "lite_of": "monochrome-illustrated-cards"
+    },
+    {
+      "id": "multicolor-object-explainer-lite",
+      "name": "Multicolor object explainer lite (code, from #54)",
+      "template": "styles/lite/MulticolorExplainerLite.tsx",
+      "reference_file": "skills/reg/assets/design-references/carousel/08_multicolor-object-explainer-board.jpg",
+      "copied_from": "Lite code version of Codex style multicolor-object-explainer (owner decision 19 Dec 2026); not the ImageGen original",
+      "default_background": "#7DC36B",
+      "suggested_backgrounds": [
+        "#7DC36B",
+        "#5B2EE0",
+        "#1E1B22",
+        "#ECEBF3",
+        "#B82E2E",
+        "#3567B8",
+        "#E8DDF7"
+      ],
+      "fonts": [
+        "Inter 400/500"
+      ],
+      "pictures": "large flat two-tone icon cropped by the panel; progress marks",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready",
+      "lite_of": "multicolor-object-explainer"
+    },
+    {
+      "id": "retro-editorial-lite",
+      "name": "Retro editorial lite (code, from #36)",
+      "template": "styles/lite/RetroEditorialLite.tsx",
+      "reference_file": "skills/reg/assets/design-references/04_retro-editorial.png",
+      "copied_from": "Lite code version of Codex style retro-editorial (owner decision 19 Dec 2026); not the ImageGen original",
+      "default_background": "#EFEEE9",
+      "suggested_backgrounds": [
+        "#EFEEE9",
+        "#FFFFFF",
+        "#141414"
+      ],
+      "fonts": [
+        "Inter 500/900",
+        "Bodoni Moda 400 italic"
+      ],
+      "pictures": "pale grey geometric field where the original has photo cutouts",
+      "roles": [
+        "cover",
+        "second-cover",
+        "content",
+        "proof",
+        "utility",
+        "close"
+      ],
+      "max_headline_words": 12,
+      "max_body_words": 40,
+      "status": "ready",
+      "lite_of": "retro-editorial"
     }
   ]
 }

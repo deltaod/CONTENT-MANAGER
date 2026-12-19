@@ -20,7 +20,9 @@ DealDock uses only the styles in the sheet's Image Styles tab (owner, 19 Dec 202
    - **Code:** Claude library, as in rule 2.
    - **Code + ImageGen cutouts:** Claude library layout, plus small object pictures made with ImageGen (see below).
 
-The owner's 13 Dec rule "never substitute HTML/CSS/SVG artwork" still holds for the Codex library: a Codex-library style is never redrawn in code. Code artwork is allowed only through a style in the Claude library (owner decision, 19 Dec 2026).
+The owner's 13 Dec rule "never substitute HTML/CSS/SVG artwork" still holds for the Codex library: a Codex-library style itself is never redrawn in code, and a code render is never passed off as the ImageGen original. Code artwork is allowed only through a style in the Claude library (owner decision, 19 Dec 2026).
+
+**Lite versions (owner decision, 19 Dec 2026, updates the 13 Dec rule):** six Codex-only styles have a separate Claude-library style ending in `-lite`: clipped-paper-editorial-lite (#44), graph-paper-cutout-lite (#41), newsprint-collage-lite (#35), monochrome-illustrated-cards-lite (#48), multicolor-object-explainer-lite (#54) and retro-editorial-lite (#36). Each keeps the layout, type, colour and paper feel and replaces the photos or illustrations with simple drawn icons, so it looks similar, not identical. When offering one, name it as the lite version. With both AIs available, the closest result is the lite layout plus real Codex cutouts (`--request-cutouts`). The other six Codex-only styles (#33, #34, #38, #47, #51, #53) have no lite version: the photo is the design.
 
 ## Code route steps
 
