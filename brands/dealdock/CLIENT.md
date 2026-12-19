@@ -7,8 +7,8 @@ DealDock is a separate brand from Get Web Digital and Get5Star. Do not mix them 
 ## Brand
 
 - Logo: `brand/logo/dealdock-logo.svg` (orange `#FF7A1A` "d" on ink `#191D1B` rounded tile with a tag ring; orange since 27 Nov 2026, was yellow `#F9D84A`). Preview `dealdock-logo-preview.png` still shows the old yellow.
-- Animated face rig: `video-code/character/MantaScout.tsx` (19 expressions, lip sync, body acting) over `manta_scout_faceless.png`, made by `brand/characters/manta-scout/make_faceless.py`.
-- Character: **Manta Scout**, internal name Dock. `brand/characters/manta-scout/manta_scout_dealdock.png` (1155 x 855, transparent background) and the original SVG wrapper. A plush purple manta ray with ear fins, cream face and belly, wide wings, stubby legs, cream goggles with lavender lenses and a cheeky wink.
+- Animated face rig: `video-code/character/MantaScout.tsx` over `video-assets/character/manta_scout_faceless.png`. The original artwork folder `brand/characters/manta-scout/` was deleted on 19 Dec 2026 (owner: no longer needed), so the rig image cannot be regenerated.
+- Character: **Manta Scout**, internal name Dock. The artwork files were removed on 19 Dec 2026. (1155 x 855, transparent background) and the original SVG wrapper. A plush purple manta ray with ear fins, cream face and belly, wide wings, stubby legs, cream goggles with lavender lenses and a cheeky wink.
 - The character is never named on screen or in the voiceover.
 - Animate the real artwork. `reference/videoengine/dock-character-code/DockPuppet.tsx` already does this: it draws blinks, talking, winks and expressions over the artwork and moves the whole body, so the art is never cut apart.
 - Tone: friendly, clever, a little funny. Faceless and brand led.
@@ -35,7 +35,6 @@ Decided 26 Nov 2026 for all content (videos, posts, LinkedIn): faceless and bran
 | Folder | Contents |
 | --- | --- |
 | `brand/logo/` | Logo SVG and preview |
-| `brand/characters/manta-scout/` | Character artwork |
 | `research/instagram-2026-11/` | Instagram algorithm, safe zones, music rights and the reel craft rules (`reel-craft-rules.md`). Read before editing any reel. |
 | `reference/videoengine/` | Earlier DealDock work from the VIDEOENGINE repo: launch video plan and narration, Exposure episode, Dock puppet code and art, DealDock Remotion source. Media files were not in the repo. |
 | `reference/reels-2026-11-25/` | Six reference reels studied frame by frame, with scripts, hooks and what to borrow. Read `analysis/SUMMARY.md` when planning any DealDock reel |
@@ -52,6 +51,5 @@ Decided 26 Nov 2026 for all content (videos, posts, LinkedIn): faceless and bran
 
 ## Missing
 
-- `manta_scout_editable.svg` (the vector version mentioned inside the supplied SVG) was not supplied.
 - The finished launch video, Eric narration and Exposure media were stored on `E:/Codex/Projects/`, which is not on this PC.
 - Instagram and X handles: not recorded anywhere yet (website is https://dealdock.io).

@@ -29,8 +29,7 @@
     "tone": "Friendly, clever, a little funny. Faceless and brand led.",
     "character": {
       "name": "Manta Scout (internal name Dock)",
-      "art": "brand/characters/manta-scout/manta_scout_dealdock.png",
-      "svg": "brand/characters/manta-scout/manta_scout_dealdock.svg",
+      "art": "removed 19 Dec 2026: the manta-scout artwork folder was deleted on the owner's instruction. The faceless rig image remains at video-assets/character/manta_scout_faceless.png",
       "description": "Plush purple manta ray with ear fins, cream face and belly, wide wings, two stubby legs, cream aviator goggles with lavender lenses, cheeky wink. PNG has a transparent background.",
       "puppetCode": "reference/videoengine/dock-character-code/ (DockPuppet.tsx animates the real artwork: blink, talk, wink, expressions, body gestures)"
     }
