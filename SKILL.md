@@ -11,6 +11,7 @@ This repo is DealDock's content system. Read [CLAUDE.md](CLAUDE.md) and [README.
 
 - **Brand rules:** `brands/dealdock/` (client.json, CLIENT.md, strategy/, platforms/)
 - **Research and plans:** `brands/dealdock/plan/` (BUILD-TRACKER.md, radar/, weeks/, ideas-log.md)
+- **Image design:** `skills/reg` and `skills/reg-carousel` (saved REG styles, bundled reference images, planner and checks). Used by `dealdock-image-post`.
 - **Tools:** `content-head/tools/` (status.py, post_review.py, desk_db.py, telegram_bot.py and others)
 - **Video code and assets:** `video-code/` and `video-assets/`. Rendering also needs the VIDEO EDITOR workspace (motion-studio), which is not in this repo.
 

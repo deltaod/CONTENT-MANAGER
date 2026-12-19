@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REG reverse-engineered visual style specification",
+  "description": "Clean-room style specification extracted from a reference image. Captures visual grammar without copying source copy, brands, faces, or proprietary assets.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "source",
+    "observed_evidence",
+    "image_policy",
+    "composition",
+    "typography",
+    "palette",
+    "prompt_dna",
+    "do_not_copy"
+  ],
+  "properties": {
+    "reference_scope": {
+      "enum": ["single-image", "style-board", "carousel-sequence"]
+    },
+    "reference_panels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "description": "Role-to-panel location and visible treatment for a multi-panel board."
+    },
+    "carousel_system": {
+      "type": "object",
+      "required": ["invariants", "roles"],
+      "properties": {
+        "invariants": { "type": "string", "minLength": 1 },
+        "roles": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "output_palette": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+      "description": "Permitted adapted palette, separate from measured source colors."
+    },
+    "adaptation_notes": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["reg-house", "reverse-engineered"],
+      "default": "reverse-engineered"
+    },
+    "source": {
+      "type": "object",
+      "required": ["reference_file", "inspection_status"],
+      "properties": {
+        "reference_file": { "type": "string", "minLength": 1 },
+        "inspection_status": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "observed_evidence": {
+      "type": "object",
+      "description": "Factual measurements and visually verified traits from Phase 1-2; never invent unmeasured values.",
+      "required": ["aspect_ratio", "visual_hierarchy", "medium_and_texture"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "aspect_ratio": { "type": "string", "minLength": 1 },
+        "visual_hierarchy": { "type": "string", "minLength": 1 },
+        "medium_and_texture": { "type": "string", "minLength": 1 },
+        "lighting_and_depth": { "type": "string" },
+        "measured_palette": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["hex", "share"],
+            "properties": {
+              "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "share": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "whitespace_share": { "type": "number", "minimum": 0, "maximum": 1 },
+        "near_white_share": { "type": "number", "minimum": 0, "maximum": 1 },
+        "zone_balance": { "type": "string" }
+      }
+    },
+    "image_policy": {
+      "type": "string",
+      "enum": ["required", "conditional", "optional", "none"]
+    },
+    "image_kinds": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "composition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "typography": {
+      "type": "object",
+      "required": ["headline_anatomy", "supporting_copy"],
+      "properties": {
+        "headline_anatomy": { "type": "string", "minLength": 1 },
+        "supporting_copy": { "type": "string", "minLength": 1 },
+        "alignment_and_rhythm": { "type": "string" },
+        "font_identity_verified": { "type": "boolean", "default": false }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["background_role", "text_role", "examples"],
+      "properties": {
+        "background_role": { "type": "string", "minLength": 1 },
+        "text_role": { "type": "string", "minLength": 1 },
+        "accent_role": { "type": "string" },
+        "examples": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        }
+      }
+    },
+    "prompt_dna": {
+      "type": "string",
+      "minLength": 1
+    },
+    "do_not_copy": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Explicit clean-room exclusion list: source headlines, brand logos, handles, faces, mascots, claims, watermarks."
+    }
+  }
+}

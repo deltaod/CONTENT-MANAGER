@@ -1,5 +1,7 @@
 # Image style rotation (DealDock)
 
+> **Superseded for DealDock on 19 Dec 2026.** DealDock image design now uses the saved REG styles in `skills/reg` (`skills/reg/references/styles.json`). The selection and rotation described below no longer apply to DealDock and stay here for other brands and for history.
+
 **DealDock, from 4 Dec 2026 (team decision): choose by content, not list order.** `content-head/tools/style_select.py` scores every style in `style-catalog.csv` against the post brief (research and weights in `style-psychology.md`), skips styles used in the last 12 posts, rejected ones and hard-filtered ones, keeps max 2 per family and adds one wildcard. The 5–6 winners become first-slide cover mockups in `VIDEO/DealDock/_Content/1b Cover Picks/<piece>/`; the team picks one in the Review topic, then the full post is built. Every use is logged in `brands/dealdock/plan/image-style-log.csv` (mockup / picked / built / rejected). The sheet's Image Styles tab stays the human-readable list; mark Done there when the Sheets connector is available.
 
 The older rule below (next unused style in list order) still applies to other brands. Image styles and video styles are two separate rotations.

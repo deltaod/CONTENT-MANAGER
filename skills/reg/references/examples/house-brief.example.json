@@ -1,0 +1,23 @@
+{
+  "style_id": "editorial-cutout",
+  "taste_mode": "reg-default",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "series_notes": "Keep bold upper-left sans hierarchy and generous negative space across all slides.",
+  "slides": [
+    {
+      "headline": "Replace with approved slide 1 headline",
+      "body": "Optional short supporting line.",
+      "background": "#FEFEFE",
+      "image_description": "Isolated overhead photograph cutout of a content-relevant physical object anchored diagonally in the lower-right field."
+    },
+    {
+      "headline": "Replace with approved slide 2 headline",
+      "body": "Optional short supporting line.",
+      "background": "#DCE8F0",
+      "image_description": "Distinct side-angle studio cutout of a second content-relevant tool or deliverable with crisp directional shadow."
+    }
+  ]
+}

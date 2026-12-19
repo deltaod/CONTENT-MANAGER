@@ -1,0 +1,44 @@
+{
+  "id": "example-reverse-engineered-style",
+  "name": "Example Reverse-Engineered Editorial Cutout",
+  "origin": "reverse-engineered",
+  "source": {
+    "reference_file": "skills/reg/assets/design-references/02_editorial-cutout.png",
+    "inspection_status": "measured via analyze_reference.py and visually inspected",
+    "notes": "Example showing completed Phase 1-3 fields with source subjects excluded."
+  },
+  "observed_evidence": {
+    "dimensions": [622, 745],
+    "aspect_ratio": "622:745 (portrait)",
+    "visual_hierarchy": "1st: oversized bold sans headline top-left; 2nd: short muted grey support line; 3rd: large isolated cutout anchored diagonally lower-right.",
+    "medium_and_texture": "Clean flat paper-white field with sharp photographic cutout and one concentrated warm-red accent.",
+    "measured_palette": [
+      { "hex": "#FEFEFE", "share": 0.7771 },
+      { "hex": "#151412", "share": 0.0916 },
+      { "hex": "#7B7774", "share": 0.0419 },
+      { "hex": "#E53B2D", "share": 0.0356 }
+    ],
+    "whitespace_share": 0.7702,
+    "zone_balance": "Highest edge-activity cells: top-center (0.1561), top-left (0.1524), bottom-right (0.0962)"
+  },
+  "image_policy": "required",
+  "image_kinds": [
+    "single photographic cutout of a relevant object",
+    "faceless equipment or deliverable silhouette"
+  ],
+  "composition": "Left-aligned headline in upper 25-35%, one short supporting line below it, oversized isolated cutout anchored diagonally in lower-right; ample negative space; no rounded photo card.",
+  "typography": {
+    "headline_anatomy": "Very bold geometric sans, tight leading, sentence/title case.",
+    "supporting_copy": "Small subordinate muted grey sans line directly under headline.",
+    "alignment_and_rhythm": "Left-aligned upper text stack balanced against lower-right diagonal mass.",
+    "font_identity_verified": false
+  },
+  "palette": {
+    "background_role": "Light neutral paper field (#FEFEFE)",
+    "text_role": "Near-black primary ink (#151412) with muted grey support (#7B7774)",
+    "accent_role": "Single concentrated accent on the subject or small flat element",
+    "examples": ["#FEFEFE", "#151412", "#7B7774", "#E53B2D"]
+  },
+  "prompt_dna": "Minimalist high-contrast editorial layout pairing a heavy geometric sans upper-left heading with generous white space and one large diagonal photographic cutout.",
+  "do_not_copy": "Do not copy source seated person, red book, source headline text, handles or UI next-arrow."
+}

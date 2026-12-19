@@ -182,7 +182,7 @@
     },
     "researchVault": "D:/Documents/DeltaResearch/Delta Research/Instagram",
     "productDocs": "D:/Documents/ChatGPT/DealDock APP/dealdock-app/DealDock_Product_PRD.md",
-    "imageStyleRotation": "94 image styles in the sheet's Image Styles tab, in sheet order; the next one is marked Next up",
+    "imageStyleRotation": "superseded 19 Dec 2026: DealDock design uses the saved REG styles (skills/reg). The Image Styles tab lists them as numbers 33-54, linked to their images",
     "styleRotation": "211 styles in the sheet's Video Styles tab, in sheet order; the next one is marked Next up",
     "mix": {
       "_note": "8 Dec 2026, from research/reports/Autonomous content system architecture.md. Playbooks: platforms/<p>/playbook.md. Shares add to 100 per platform.",

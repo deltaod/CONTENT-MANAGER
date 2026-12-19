@@ -1,0 +1,11 @@
+[project]
+name = "reg"
+version = "0.1.0"
+description = "REG (Reverse Engineer Graphics) — reference-led social artwork and visual reverse-engineering skill."
+requires-python = ">=3.11"
+dependencies = [
+  "pillow>=10.0.0",
+]
+
+[tool.pyrefly]
+search-path = ["skills/reg/scripts"]

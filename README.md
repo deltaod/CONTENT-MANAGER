@@ -22,6 +22,9 @@ DEALDOCK CONTENT MANAGER/
   VIDEO/_Inbox/      unsorted drops
 ```
 
+## Image design (REG)
+`skills/reg` and `skills/reg-carousel` hold DealDock's saved design styles, their reference images and the carousel planner. `dealdock-image-post` uses them for every carousel and image post. Tests: `python -m pytest skills/reg/scripts/test_prepare_plan.py`. A finished example is in `examples/usage-rights/`.
+
 ## How to use it
 Talk normally in any chat: "what's pending", "give me Instagram content", "voice for G5 is done", "posted <link>", "check my Insights". Claude uses `dealdock-content-head`, which always means DealDock and asks only which platforms.
 
