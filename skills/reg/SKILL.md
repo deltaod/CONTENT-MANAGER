@@ -37,7 +37,7 @@ When the owner requests content first, record the approved headline, body, slide
 
 ## Build routes: two libraries (19 Dec 2026)
 
-REG has a **Codex library** (`references/styles.json`, 23 styles, built-in ImageGen) and a **Claude library** (`code-styles/registry.json`, styles coded in Remotion, exact text). Only ImageGen: Codex library. No ImageGen: Claude library only, rendered with `scripts/render_code_slides.py`. Both: the owner picks per post (ImageGen, Code, or Code + ImageGen cutouts). Full rules: [build-routes.md](references/build-routes.md); adding a collected design to the Claude library: [code-styles/README.md](code-styles/README.md). Everything below about ImageGen applies to the Codex library.
+REG has a **Codex library** (`references/styles.json`, 23 styles, built-in ImageGen) and a **Claude library** (`code-styles/registry.json`, styles coded in Remotion, exact text). Only ImageGen: Codex library. No ImageGen: Claude library only, rendered with `scripts/render_code_slides.py`. Both: the owner picks per post (ImageGen, Code, or Code + ImageGen cutouts). All 55 sheet styles and which AI can make each: [style-library.json](references/style-library.json). Full rules: [build-routes.md](references/build-routes.md); adding a collected design to the Claude library: [code-styles/README.md](code-styles/README.md). Everything below about ImageGen applies to the Codex library.
 
 ## Visual Routes
 

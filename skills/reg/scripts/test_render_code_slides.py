@@ -32,6 +32,33 @@ class RegistryTests(unittest.TestCase):
         self.assertFalse(any('build_routes' in s or 'template' in s for s in codex))
 
 
+class StyleLibraryTests(unittest.TestCase):
+    def setUp(self):
+        self.lib = json.loads((SKILL / 'references' / 'style-library.json').read_text(encoding='utf-8'))['styles']
+
+    def test_one_row_per_sheet_number_1_to_55(self):
+        self.assertEqual(sorted(e['sheet_no'] for e in self.lib), list(range(1, 56)))
+        self.assertEqual(len({e['id'] for e in self.lib}), 55)
+
+    def test_references_exist_and_library_values_valid(self):
+        for e in self.lib:
+            self.assertIn(e['library'], {'codex', 'both'})
+            self.assertIn(e['claude_status'], {'ready', 'to-build', 'needs-reference', 'not-possible'})
+            if e['library'] == 'codex':
+                self.assertEqual(e['claude_status'], 'not-possible')
+            for key in ('reference_file', 'source_code'):
+                if e.get(key):
+                    self.assertTrue((SKILL / e[key].removeprefix('skills/reg/')).is_file(), e[key])
+
+    def test_ready_styles_match_code_registry(self):
+        ready = {e['id'] for e in self.lib if e['claude_status'] == 'ready'}
+        self.assertEqual(ready, set(rcs.load_registry()))
+
+    def test_every_reg_style_is_listed(self):
+        reg = {s['id'] for s in json.loads((SKILL / 'references' / 'styles.json').read_text(encoding='utf-8'))['styles']}
+        self.assertTrue(reg <= {e['id'] for e in self.lib})
+
+
 class CheckBriefTests(unittest.TestCase):
     def setUp(self):
         self.reg = rcs.load_registry()

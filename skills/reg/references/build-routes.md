@@ -7,6 +7,10 @@ REG keeps **two design libraries**. Which one an agent uses depends on the tools
 | **Codex library** (ImageGen) | Codex, or any agent with the built-in ImageGen tool | `references/styles.json` + `assets/design-references/` (23 styles) | `prepare_plan.py` → ImageGen with the style's real reference image |
 | **Claude library** (code) | Claude, or any agent without ImageGen | `code-styles/registry.json` + `code-styles/styles/*.tsx` | `render_code_slides.py` → Remotion still render, exact text |
 
+## The full list: 55 styles
+
+DealDock uses only the styles in the sheet's Image Styles tab (owner, 19 Dec 2026). `style-library.json` lists all 55 with their sheet number and `library`: **codex** (12 styles that need ImageGen) or **both** (43 styles that can be made in code; Codex can also use ImageGen with the reference). For Claude, only `claude_status: ready` styles can be used today; the rest are built one by one (`code-styles/README.md`). Styles 1 to 32 came from the MIT-licensed huashu-design repo; their images and original HTML are in `code-styles/references/huashu/`.
+
 ## Which route
 
 1. **Only ImageGen (Codex):** use the Codex library. All its styles are allowed.

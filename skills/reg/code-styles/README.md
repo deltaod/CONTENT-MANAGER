@@ -20,6 +20,12 @@ Render: `python skills/reg/scripts/render_code_slides.py <brief.json> --out-dir 
 
 To use one: copy it to `brands/dealdock/pieces/<YYYY-MM-DD_slug>/brief.json`, change `headline`, `body`, `background` (any hex; text turns dark or cream by itself) and `caption`, then render. Never edit the template itself for one post.
 
+## Building the rest of the sheet's styles
+
+`../references/style-library.json` lists every style and its `claude_status`. To build a `to-build` style: read its `reference_file` (image) and, for sheet styles 1 to 32, its `source_code` (the original HTML in `references/huashu/`). Port the layout, type and colours into a template, replace the sample content with brief fields, then follow the steps below and set it to `ready` in `style-library.json`, `registry.json` and the sheet (column Q).
+
+`references/huashu/` is copied from github.com/alchaincyf/huashu-design (MIT; keep `LICENSE-huashu-design.txt` with it). Its sample content (birds, Chinese text) is never reused in DealDock posts.
+
 ## Add a collected design
 
 1. **Save the reference image** as `code-styles/references/NN_<style-id>.jpg` (or point at an existing image in `../assets/design-references/` when it copies a Codex-library style).

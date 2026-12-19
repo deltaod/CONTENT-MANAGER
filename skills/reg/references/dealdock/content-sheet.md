@@ -16,7 +16,7 @@ Read the `READ ME (for AI)` tab before planning. If it conflicts with this skill
 | READ ME (for AI) | 1005 | Brief for any AI: purpose, tab guide, live counts, content patterns, video steps, rules, posting windows, dated REG design rules |
 | Content Calendar | 1003 | One row per piece and version: slot, status, style, folder, notes |
 | Video Scripts & Results | 1004 | One row per video: script, hook, pattern, voice, caption, results after 48 h |
-| Image Styles | 0 | Numbers 1 to 32 are legacy designs, review only. Numbers 33 to 54 are saved REG styles, each linked to its image on GitHub |
+| Image Styles | 0 | All 55 DealDock styles (owner, 19 Dec 2026): 1 to 32 older code-built designs, 33 to 55 saved REG styles. Column P says which AI can make each (Codex only, or Codex + Claude), column Q Claude's state. Repo copy: `skills/reg/references/style-library.json` |
 | Video Styles | 1001 | Historical video styles. New looks still come from REG |
 | Style Sources | 1002 | REG is the required design source. Other libraries are historical |
 | Research & SEO | 1949953499 | Caption, sources, alt text, checks and measurement plan per piece |
@@ -58,7 +58,9 @@ The REG rows carry the GitHub link to the bundled image in columns K (File / lin
 | 42 | `floating-labels` | 53 | `purple-illustrated-story` |
 | 43 | `graph-paper-editorial` | 54 | `multicolor-object-explainer` |
 
-Not in the sheet yet: `minimal-creator-editorial` (registered 14 Dec 2026, used for the week 52 carousel). It is in `styles.json` and bundled in the repo. Add it as number 55 when the owner approves.
+`minimal-creator-editorial` is number 55 (added 19 Dec 2026).
+
+Numbers 1 to 32 (older designs, in use again from 19 Dec 2026) are listed with their IDs, references and Claude state in `skills/reg/references/style-library.json`. Keep that file and the sheet's columns P and Q in step: when a style's code template is finished, set it to `ready` in both.
 
 ## Working rules
 
