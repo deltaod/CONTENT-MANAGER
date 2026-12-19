@@ -1,4 +1,4 @@
-"""Audio assets for the DealDock brand deal reel.
+"""Audio assets for the DealDock brand deal reel. Running this file also runs make_music_soft.py and make_sfx_v2.py, so it makes everything the video asks for.
 - voice-env.json: mouth opening per video frame (30 fps) from the Priya voiceover, for lip sync
 - sfx/*.wav: original synthesized cartoon effects (pop, boing, ding, scratch, buzzer, wah, thud, cricket, tick)
 - music.wav: original synthesized upbeat bed, 112 BPM, about 66 s
@@ -150,3 +150,9 @@ fade[: SR // 2] = np.linspace(0, 1, SR // 2)
 fade[-SR * 2:] = np.linspace(1, 0, SR * 2)
 save(PUB / "music.wav", mix * fade)
 print("voice frames", len(smooth), "| sfx", len(list((PUB / 'sfx').iterdir())), "| music", dur, "s")
+
+# ---- the other two audio tools, so one command makes everything the composition asks for ----
+import runpy  # noqa: E402
+
+for extra in ("make_music_soft.py", "make_sfx_v2.py"):
+    runpy.run_path(str(Path(__file__).resolve().parent / extra), run_name="__main__")

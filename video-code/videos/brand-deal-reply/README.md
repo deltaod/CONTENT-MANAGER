@@ -39,7 +39,7 @@ cd video-studio
 npx remotion studio src/index.ts
 ```
 
-Open `DealDockBrandDealReply`. Saving `content.ts` updates the preview straight away. The voice MP3 is not in the repo: put the team's file at `video-assets/brand-deal-reply/voice.mp3` (or, for a test render only, `python video-studio/tools/standin_voice.py video-assets/brand-deal-reply/voice.mp3 --seconds 66`). Make the music and effects with `python video-code/videos/brand-deal-reply/tools/make_audio.py` and `make_music_soft.py`.
+Open `DealDockBrandDealReply`. Saving `content.ts` updates the preview straight away. The voice MP3 is not in the repo: put the team's file at `video-assets/brand-deal-reply/voice.mp3` (or, for a test render only, `python video-studio/tools/standin_voice.py video-assets/brand-deal-reply/voice.mp3 --seconds 66`). Make all music and effects with `python video-code/videos/brand-deal-reply/tools/make_audio.py` (it also runs `make_music_soft.py` and `make_sfx_v2.py`).
 
 ## Render a new version
 
