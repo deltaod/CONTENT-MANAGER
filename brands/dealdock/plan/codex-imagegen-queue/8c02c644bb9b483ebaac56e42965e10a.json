@@ -1,0 +1,39 @@
+{
+  "id": "8c02c644bb9b483ebaac56e42965e10a",
+  "kind": "revision",
+  "piece": "2026-12-05_readable-screen-tutorial-v2",
+  "details": {
+    "requests": [
+      "Fix the wording",
+      "Fewer slides"
+    ]
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-05T21:58:56",
+  "status": "delivered",
+  "resume_warning": false,
+  "chat_busy": false,
+  "build_piece": "2026-12-05_readable-screen-tutorial-v3",
+  "build_started_at": "2026-12-05T22:01:41",
+  "build_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "completed_at": "2026-12-05T22:14:16.709094+05:30",
+  "final_piece": "2026-12-05_readable-screen-tutorial-v3",
+  "delivery": {
+    "piece": "2026-12-05_readable-screen-tutorial-v3",
+    "kind": "post",
+    "card_message_id": 336,
+    "url": "https://t.me/c/5915224441/2/336",
+    "album_message_ids": [
+      337,
+      338,
+      339,
+      340,
+      341,
+      342
+    ],
+    "status": "awaiting owner approval"
+  },
+  "delivery_receipt": "C:\\Users\\Nahush Patel\\Desktop\\DEALDOCK CONTENT MANAGER\\brands\\dealdock\\pieces\\2026-12-05_readable-screen-tutorial-v3\\verification-receipt.json",
+  "owner_review": "pending",
+  "social_published": false
+}

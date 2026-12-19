@@ -1,0 +1,223 @@
+{
+  "model": "faster-whisper small",
+  "language": "en",
+  "languageProbability": 0.959,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.54,
+      "text": "Getting good at editing is not just about the skills.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": "Getting"
+        },
+        {
+          "start": 0.4,
+          "end": 0.68,
+          "word": "good"
+        },
+        {
+          "start": 0.68,
+          "end": 0.84,
+          "word": "at"
+        },
+        {
+          "start": 0.84,
+          "end": 1.16,
+          "word": "editing"
+        },
+        {
+          "start": 1.16,
+          "end": 1.42,
+          "word": "is"
+        },
+        {
+          "start": 1.42,
+          "end": 1.62,
+          "word": "not"
+        },
+        {
+          "start": 1.62,
+          "end": 1.84,
+          "word": "just"
+        },
+        {
+          "start": 1.84,
+          "end": 2.06,
+          "word": "about"
+        },
+        {
+          "start": 2.06,
+          "end": 2.22,
+          "word": "the"
+        },
+        {
+          "start": 2.22,
+          "end": 2.54,
+          "word": "skills."
+        }
+      ]
+    },
+    {
+      "start": 2.86,
+      "end": 8.08,
+      "text": "It's about how you observe the things you see either in movies or in animated films.",
+      "words": [
+        {
+          "start": 2.86,
+          "end": 3.0,
+          "word": "It's"
+        },
+        {
+          "start": 3.0,
+          "end": 3.2,
+          "word": "about"
+        },
+        {
+          "start": 3.2,
+          "end": 3.5,
+          "word": "how"
+        },
+        {
+          "start": 3.5,
+          "end": 3.68,
+          "word": "you"
+        },
+        {
+          "start": 3.68,
+          "end": 4.1,
+          "word": "observe"
+        },
+        {
+          "start": 4.1,
+          "end": 4.3,
+          "word": "the"
+        },
+        {
+          "start": 4.3,
+          "end": 4.56,
+          "word": "things"
+        },
+        {
+          "start": 4.56,
+          "end": 4.76,
+          "word": "you"
+        },
+        {
+          "start": 4.76,
+          "end": 5.08,
+          "word": "see"
+        },
+        {
+          "start": 5.08,
+          "end": 5.84,
+          "word": "either"
+        },
+        {
+          "start": 5.84,
+          "end": 6.22,
+          "word": "in"
+        },
+        {
+          "start": 6.22,
+          "end": 6.56,
+          "word": "movies"
+        },
+        {
+          "start": 6.56,
+          "end": 7.08,
+          "word": "or"
+        },
+        {
+          "start": 7.08,
+          "end": 7.2,
+          "word": "in"
+        },
+        {
+          "start": 7.2,
+          "end": 7.58,
+          "word": "animated"
+        },
+        {
+          "start": 7.58,
+          "end": 8.08,
+          "word": "films."
+        }
+      ]
+    },
+    {
+      "start": 8.4,
+      "end": 12.02,
+      "text": "Studying the work of other people and implementing it in your own ideas.",
+      "words": [
+        {
+          "start": 8.4,
+          "end": 8.94,
+          "word": "Studying"
+        },
+        {
+          "start": 8.94,
+          "end": 9.06,
+          "word": "the"
+        },
+        {
+          "start": 9.06,
+          "end": 9.22,
+          "word": "work"
+        },
+        {
+          "start": 9.22,
+          "end": 9.36,
+          "word": "of"
+        },
+        {
+          "start": 9.36,
+          "end": 9.52,
+          "word": "other"
+        },
+        {
+          "start": 9.52,
+          "end": 9.88,
+          "word": "people"
+        },
+        {
+          "start": 9.88,
+          "end": 10.28,
+          "word": "and"
+        },
+        {
+          "start": 10.28,
+          "end": 10.78,
+          "word": "implementing"
+        },
+        {
+          "start": 10.78,
+          "end": 11.22,
+          "word": "it"
+        },
+        {
+          "start": 11.22,
+          "end": 11.4,
+          "word": "in"
+        },
+        {
+          "start": 11.4,
+          "end": 11.52,
+          "word": "your"
+        },
+        {
+          "start": 11.52,
+          "end": 11.72,
+          "word": "own"
+        },
+        {
+          "start": 11.72,
+          "end": 12.02,
+          "word": "ideas."
+        }
+      ]
+    }
+  ]
+}

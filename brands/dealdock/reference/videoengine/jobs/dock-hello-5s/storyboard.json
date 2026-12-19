@@ -1,0 +1,41 @@
+{
+  "status": "rendered-test",
+  "audience": "DealDock social viewers (test)",
+  "message": "Introduce Dock with one spoken line",
+  "direction": "Single 5 s vertical shot; Dock glides in, waves, speaks, winks",
+  "scenes": [
+    {
+      "id": "hello",
+      "start": 0,
+      "end": 5,
+      "beats": [
+        {
+          "at": 0,
+          "what": "Dock glides in from the right, excited"
+        },
+        {
+          "at": 0.9,
+          "what": "Voice: Hi, I'm Dock! (wave)"
+        },
+        {
+          "at": 2.07,
+          "what": "Voice: Let's find the messages that actually matter. (point at 2.6)"
+        },
+        {
+          "at": 4.2,
+          "what": "Wink and bounce to end"
+        }
+      ]
+    }
+  ],
+  "audioCues": [
+    {
+      "id": "voice",
+      "start": 0.9,
+      "file": "public/jobs/dock-hello-5s/voice-master.wav"
+    }
+  ],
+  "assumptions": [
+    "Line, voice and staging chosen by Claude; no product claims beyond Dock's role"
+  ]
+}

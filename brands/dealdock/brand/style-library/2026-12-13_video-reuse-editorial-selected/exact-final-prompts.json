@@ -1,0 +1,111 @@
+{
+  "tool": "built-in ImageGen",
+  "slides": [
+    {
+      "n": 1,
+      "h": "They want to reuse your video.",
+      "b": "4 questions before you agree.",
+      "color": "cool off-white",
+      "v": "Keep the exact approved cover photo: camera and laptop with editing timeline. This is the only slide with that photograph. REMOVE the torn Example label completely and reconstruct the underlying photograph seamlessly.",
+      "prompt": "Make final postable carousel slide 1 on EXACT SAME1122x1402 canvas, 4:5 aspect ratio, as FIRST reference. Owner-selected editorial typography from reference: oversized refined black high-contrast serif headline, clean black sans body, generous margins, one cinematic editorial photograph in a white mat with soft subtle shadow. IMPORTANT NEW OWNER NOTES: EVERY slide gets a different relevant creator-work PHOTO, and a DIFFERENT PAGE COLOR; no repeated desk scene. Entire page background for THIS slide: cool off-white. Text colors should have strong readable contrast. REMOVE ALL \"Example\" text, torn labels, bottom tags, page/option numbers and cover-option labels. No DealDock, logos, brand names, replacement branding, watermark, faces, hands, prices, fake results or yellow/orange design accents. Exact and ONLY readable text: headline \"They want to reuse your video.\" supporting copy \"4 questions before you agree.\". All words fully visible, no clipping. PHOTO: Keep the exact approved cover photo: camera and laptop with editing timeline. This is the only slide with that photograph. REMOVE the torn Example label completely and reconstruct the underlying photograph seamlessly. Keep contemporary Instagram-creator relevance, not metaphors. Output a single full frame, no collage of different slides.",
+      "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-6cb9679a-5bd0-43f5-b74d-ef4b3d0004fe.png",
+      "references": [
+        "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png"
+      ]
+    },
+    {
+      "n": 2,
+      "h": "Where will it appear?",
+      "b": "Ask for the accounts, platforms, websites and emails where your video will be used.",
+      "color": "pale powder BLUE, visibly blue across entire page",
+      "v": "A fresh direct creator-production photograph: a smartphone mounted vertically on a compact tripod filming an unbranded skincare jar and dropper bottle on a small home-studio tabletop, softbox edge visible, smartphone screen showing that same product video in portrait. Clearly a UGC creator shoot. No laptops or cameras from cover, no architecture, no envelopes, no abstract still-life. No human face or hands.",
+      "prompt": "Make final postable carousel slide 2 on EXACT SAME1122x1402 canvas, 4:5 aspect ratio, as FIRST reference. Owner-selected editorial typography from reference: oversized refined black high-contrast serif headline, clean black sans body, generous margins, one cinematic editorial photograph in a white mat with soft subtle shadow. IMPORTANT NEW OWNER NOTES: EVERY slide gets a different relevant creator-work PHOTO, and a DIFFERENT PAGE COLOR; no repeated desk scene. Entire page background for THIS slide: pale powder BLUE, visibly blue across entire page. Text colors should have strong readable contrast. REMOVE ALL \"Example\" text, torn labels, bottom tags, page/option numbers and cover-option labels. No DealDock, logos, brand names, replacement branding, watermark, faces, hands, prices, fake results or yellow/orange design accents. Exact and ONLY readable text: headline \"Where will it appear?\" supporting copy \"Ask for the accounts, platforms, websites and emails where your video will be used.\". All words fully visible, no clipping. PHOTO: A fresh direct creator-production photograph: a smartphone mounted vertically on a compact tripod filming an unbranded skincare jar and dropper bottle on a small home-studio tabletop, softbox edge visible, smartphone screen showing that same product video in portrait. Clearly a UGC creator shoot. No laptops or cameras from cover, no architecture, no envelopes, no abstract still-life. No human face or hands. Keep contemporary Instagram-creator relevance, not metaphors. Output a single full frame, no collage of different slides.",
+      "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-fdb325b7-d450-4e52-bfb2-221311c7bae4.png",
+      "references": [
+        "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png"
+      ]
+    },
+    {
+      "n": 3,
+      "h": "Will they run paid ads?",
+      "b": "Ask whether they want an ordinary repost or permission to use your video in paid advertising.",
+      "color": "dusty pale PINK, visibly pink across entire page",
+      "v": "Fresh close-up photograph of a single modern smartphone resting at a slight angle on a neutral textile, displaying a fictional vertical creator food video of a finished breakfast bowl and coffee, recognizable simple generic feed controls but NO words, NO metric numbers or branding, no people/hands. This is an illustrative vertical video ad preview, no actual campaign results. No billboard, architecture, mug desk setup, camera, tripod or laptop. Dominant phone fills the photo distinctly from slide2 filming rig.",
+      "prompt": "Make final postable carousel slide 3 on EXACT SAME1122x1402 canvas, 4:5 aspect ratio, as FIRST reference. Owner-selected editorial typography from reference: oversized refined black high-contrast serif headline, clean black sans body, generous margins, one cinematic editorial photograph in a white mat with soft subtle shadow. IMPORTANT NEW OWNER NOTES: EVERY slide gets a different relevant creator-work PHOTO, and a DIFFERENT PAGE COLOR; no repeated desk scene. Entire page background for THIS slide: dusty pale PINK, visibly pink across entire page. Text colors should have strong readable contrast. REMOVE ALL \"Example\" text, torn labels, bottom tags, page/option numbers and cover-option labels. No DealDock, logos, brand names, replacement branding, watermark, faces, hands, prices, fake results or yellow/orange design accents. Exact and ONLY readable text: headline \"Will they run paid ads?\" supporting copy \"Ask whether they want an ordinary repost or permission to use your video in paid advertising.\". All words fully visible, no clipping. PHOTO: Fresh close-up photograph of a single modern smartphone resting at a slight angle on a neutral textile, displaying a fictional vertical creator food video of a finished breakfast bowl and coffee, recognizable simple generic feed controls but NO words, NO metric numbers or branding, no people/hands. This is an illustrative vertical video ad preview, no actual campaign results. No billboard, architecture, mug desk setup, camera, tripod or laptop. Dominant phone fills the photo distinctly from slide2 filming rig. Keep contemporary Instagram-creator relevance, not metaphors. Output a single full frame, no collage of different slides.",
+      "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-011f0e09-7de8-4e60-9464-7ad56ca60a29.png",
+      "references": [
+        "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png"
+      ]
+    },
+    {
+      "n": 4,
+      "h": "Get a start date. And an end date.",
+      "b": "Ask how long they want to use it and what happens when that period ends.",
+      "color": "soft muted SAGE GREEN",
+      "v": "A new overhead photograph of a creator's content planning board: a blank paper month-grid planner with a clearly marked deep-red start-to-end span and two small printed thumbnails of a skincare video shoot pinned alongside it. A compact wireless microphone and phone tripod adapter rest beside it, making creator-work context clear. No repeated camera/laptop desk photo, no architecture or analog film. No readable dates, numbers or words in the photograph.",
+      "prompt": "Create final postable Instagram carousel slide on EXACT SAME1122x1402 canvas, 4:5 aspect ratio, as attached reference. Continue selected EDITORIAL DESIGN ONLY: elegant oversized high-contrast serif headline, clean sans supporting body, generous margins, one framed cinematic photograph in lower portion with restrained white mat and subtle shadow. Background for THIS slide is soft muted SAGE GREEN, visible across the whole page. ALL7slides have different colors and different photographs. No \"Example\" anywhere, no torn labels, bottom tags, page numbers, option labels, DealDock, any brand/wordmark/replacement branding, watermarks, prices, fake results, yellow/orange accent. No people, hands, faces. Exact ONLY readable text: headline \"Get a start date. And an end date.\" body \"Ask how long they want to use it and what happens when that period ends.\" . Keep complete words comfortably visible, no clipping or tiny body copy. PHOTO/COMPOSITION: A new overhead photograph of a creator's content planning board: a blank paper month-grid planner with a clearly marked deep-red start-to-end span and two small printed thumbnails of a skincare video shoot pinned alongside it. A compact wireless microphone and phone tripod adapter rest beside it, making creator-work context clear. No repeated camera/laptop desk photo, no architecture or analog film. No readable dates, numbers or words in the photograph. Reference cover photo must not be reused. Important: photos should make direct sense to Instagram creators receiving video reuse requests, contemporary creator work not visual metaphors.",
+      "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-0c17a56b-6f8e-4684-9311-9f670c40ee8d.png",
+      "references": [
+        "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png"
+      ]
+    },
+    {
+      "n": 5,
+      "h": "What can they change?",
+      "b": "Ask about cropping, shortening, added text and translations before you agree.",
+      "color": "pale LAVENDER",
+      "v": "A new very tight oblique close-up of a modern large video editing monitor, screen filling photo. Generic non-branded editing timeline under a preview of a faceless creator fashion video: neat clothing flat-lay on a neutral floor, white crop guides and multiple video clips. Clearly contemporary creator video editing. NO architecture, film strips, scissors, camera, laptop desk, people or hands. No readable UI words, numbers or actual branded editor.",
+      "prompt": "Create final postable Instagram carousel slide on EXACT SAME1122x1402 canvas, 4:5 aspect ratio, as attached reference. Continue selected EDITORIAL DESIGN ONLY: elegant oversized high-contrast serif headline, clean sans supporting body, generous margins, one framed cinematic photograph in lower portion with restrained white mat and subtle shadow. Background for THIS slide is pale LAVENDER, visible across the whole page. ALL7slides have different colors and different photographs. No \"Example\" anywhere, no torn labels, bottom tags, page numbers, option labels, DealDock, any brand/wordmark/replacement branding, watermarks, prices, fake results, yellow/orange accent. No people, hands, faces. Exact ONLY readable text: headline \"What can they change?\" body \"Ask about cropping, shortening, added text and translations before you agree.\" . Keep complete words comfortably visible, no clipping or tiny body copy. PHOTO/COMPOSITION: A new very tight oblique close-up of a modern large video editing monitor, screen filling photo. Generic non-branded editing timeline under a preview of a faceless creator fashion video: neat clothing flat-lay on a neutral floor, white crop guides and multiple video clips. Clearly contemporary creator video editing. NO architecture, film strips, scissors, camera, laptop desk, people or hands. No readable UI words, numbers or actual branded editor. Reference cover photo must not be reused. Important: photos should make direct sense to Instagram creators receiving video reuse requests, contemporary creator work not visual metaphors.",
+      "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-fc293d6a-6b03-4f73-804c-d3ed32c65f8e.png",
+      "references": [
+        "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png"
+      ]
+    },
+    {
+      "n": 6,
+      "h": "Send this before you agree.",
+      "b": "Before I agree, please confirm the platforms, any paid ads, the usage dates and any edits you want to make.",
+      "color": "deep rich BURGUNDY with CREAM typography",
+      "v": "Make the reply sentence the hero in a very large clear cream sans-serif block under headline, around four comfortable lines; do not hide it inside a photograph or tiny phone. A smaller lower wide photograph shows a new close-up of a creator's email-reply setup: angled unbranded smartphone with an entirely blank white compose area and small keyboard at its edge, a compact wireless creator microphone alongside. No fictional chat texts, no repeated camera/plant/window workspace. No extra text in photograph.",
+      "prompt": "Create final postable Instagram carousel slide on EXACT SAME1122x1402 canvas, 4:5 aspect ratio, as attached reference. Continue selected EDITORIAL DESIGN ONLY: elegant oversized high-contrast serif headline, clean sans supporting body, generous margins, one framed cinematic photograph in lower portion with restrained white mat and subtle shadow. Background for THIS slide is deep rich BURGUNDY with CREAM typography, visible across the whole page. ALL7slides have different colors and different photographs. No \"Example\" anywhere, no torn labels, bottom tags, page numbers, option labels, DealDock, any brand/wordmark/replacement branding, watermarks, prices, fake results, yellow/orange accent. No people, hands, faces. Exact ONLY readable text: headline \"Send this before you agree.\" body \"Before I agree, please confirm the platforms, any paid ads, the usage dates and any edits you want to make.\" . Keep complete words comfortably visible, no clipping or tiny body copy. PHOTO/COMPOSITION: Make the reply sentence the hero in a very large clear cream sans-serif block under headline, around four comfortable lines; do not hide it inside a photograph or tiny phone. A smaller lower wide photograph shows a new close-up of a creator's email-reply setup: angled unbranded smartphone with an entirely blank white compose area and small keyboard at its edge, a compact wireless creator microphone alongside. No fictional chat texts, no repeated camera/plant/window workspace. No extra text in photograph. Reference cover photo must not be reused. Important: photos should make direct sense to Instagram creators receiving video reuse requests, contemporary creator work not visual metaphors.",
+      "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-ff0b6f70-f8cf-48f3-8900-e7f189a3b088.png",
+      "references": [
+        "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png"
+      ]
+    },
+    {
+      "n": 7,
+      "h": "Send this to a creator reviewing a brand deal.",
+      "b": "General information, not legal advice.",
+      "extra": "Source: SAG-AFTRA",
+      "color": "deep CHARCOAL with CREAM typography",
+      "v": "A new wide photograph of a small modern home creator recording set ready to film: lit circular ring light, vertical smartphone on tall tripod, boom microphone and neutral fabric backdrop with a few faceless product-shoot props. No people, chairs shaped as people, faces or hands. Not the cover desk shot, not architecture or stock abstract art. Strong creator studio atmosphere, restrained neutral tones.",
+      "prompt": "FIRST reference is the EXACT1122x1402 4:5 CANVAS reference. SECOND reference is the CONTENT target to preserve. Reflow SECOND reference to FIRST reference's exact canvas/aspect ratio1122x1402. Preserve its charcoal background, cream editorial serif heading, clean cream sans disclaimer, framed home creator-studio photograph with ring light, phone, boom mic and product props, and small plain-source credit. ONLY text: 'Send this to a creator reviewing a brand deal.' then 'General information, not legal advice.' and 'Source: SAG-AFTRA'. Do not use the first reference headline, photograph or pale background. Do not add Example, brands, logos, page numbers or other words. Entire completed charcoal closing slide, same1122x1402 canvas as FIRST reference, fully visible text and generous margins.",
+      "references": [
+        "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png",
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-3cd6433a-9965-424d-bbe5-c669368cb157.png"
+      ],
+      "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-84b61099-7718-4cd0-ba89-95c02d3e6473.png"
+    }
+  ],
+  "owner_notes": [
+    "Owner selected editorial cover and requested full carousel",
+    "Every slide distinct relevant creator-work photograph",
+    "Remove Example labels from all artwork",
+    "Different background colors across slides; coherent editorial typography"
+  ],
+  "history7BeforeCanvasFix": {
+    "n": 7,
+    "h": "Send this to a creator reviewing a brand deal.",
+    "b": "General information, not legal advice.",
+    "extra": "Source: SAG-AFTRA",
+    "color": "deep CHARCOAL with CREAM typography",
+    "v": "A new wide photograph of a small modern home creator recording set ready to film: lit circular ring light, vertical smartphone on tall tripod, boom microphone and neutral fabric backdrop with a few faceless product-shoot props. No people, chairs shaped as people, faces or hands. Not the cover desk shot, not architecture or stock abstract art. Strong creator studio atmosphere, restrained neutral tones.",
+    "prompt": "Create final postable Instagram carousel slide on EXACT SAME1122x1402 canvas, 4:5 aspect ratio, as attached reference. Continue selected EDITORIAL DESIGN ONLY: elegant oversized high-contrast serif headline, clean sans supporting body, generous margins, one framed cinematic photograph in lower portion with restrained white mat and subtle shadow. Background for THIS slide is deep CHARCOAL with CREAM typography, visible across the whole page. ALL7slides have different colors and different photographs. No \"Example\" anywhere, no torn labels, bottom tags, page numbers, option labels, DealDock, any brand/wordmark/replacement branding, watermarks, prices, fake results, yellow/orange accent. No people, hands, faces. Exact ONLY readable text: headline \"Send this to a creator reviewing a brand deal.\" body \"General information, not legal advice.\" and small plain-source credit \"Source: SAG-AFTRA\". Keep complete words comfortably visible, no clipping or tiny body copy. PHOTO/COMPOSITION: A new wide photograph of a small modern home creator recording set ready to film: lit circular ring light, vertical smartphone on tall tripod, boom microphone and neutral fabric backdrop with a few faceless product-shoot props. No people, chairs shaped as people, faces or hands. Not the cover desk shot, not architecture or stock abstract art. Strong creator studio atmosphere, restrained neutral tones. Reference cover photo must not be reused. Important: photos should make direct sense to Instagram creators receiving video reuse requests, contemporary creator work not visual metaphors.",
+    "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-3cd6433a-9965-424d-bbe5-c669368cb157.png",
+    "references": [
+      "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-creator-workspace-v5.png"
+    ]
+  },
+  "reuse": "Selected style dormant for other posts unless explicitly requested"
+}

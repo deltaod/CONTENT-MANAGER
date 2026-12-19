@@ -1,0 +1,36 @@
+{
+  "id": "6b269c57846342c28cab3d7770c59acb",
+  "kind": "new cover options",
+  "piece": "2026-12-13_clean-caption-export-v3",
+  "details": {
+    "reason": "owner rejected the previous set"
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-13T20:25:45",
+  "status": "awaiting owner style choice",
+  "resume_warning": true,
+  "chat_busy": true,
+  "build_piece": "2026-12-13_clean-caption-export-v4",
+  "started_at": "2026-12-13T20:29:36.2871382+05:30",
+  "delivery": {
+    "piece": "2026-12-13_clean-caption-export-v4",
+    "kind": "covers",
+    "card_message_id": 872,
+    "url": "https://t.me/c/5915224441/2/872",
+    "status": "awaiting owner style choice",
+    "option_album_attempt": {
+      "started_at": "2026-12-13T20:37:11.459767+05:30",
+      "status": "delivered"
+    },
+    "option_album_message_ids": [
+      873,
+      874,
+      875,
+      876
+    ]
+  },
+  "cover_options_delivered_at": "2026-12-13T20:39:08.068228+05:30",
+  "completed_at": null,
+  "planned_final_image_count": 1,
+  "owner_review": "selection pending; no final approval or publication"
+}

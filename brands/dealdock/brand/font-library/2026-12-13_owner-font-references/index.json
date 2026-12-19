@@ -1,0 +1,28 @@
+{
+  "owner_request": "Save these font references for future designs",
+  "references": [
+    {
+      "name": "01_fun-fonts-overview",
+      "file": "01_fun-fonts-overview.png"
+    },
+    {
+      "name": "02_molen-friend-demo",
+      "file": "02_molen-friend-demo.png"
+    },
+    {
+      "name": "03_aloha-nineties",
+      "file": "03_aloha-nineties.png"
+    },
+    {
+      "name": "04_lova-bold",
+      "file": "04_lova-bold.png"
+    },
+    {
+      "name": "05_mocka-labelled-specimen",
+      "file": "05_mocka-labelled-specimen.png"
+    }
+  ],
+  "font_files_installed": false,
+  "commercial_licences_verified": false,
+  "current_carousel_font_changed": false
+}

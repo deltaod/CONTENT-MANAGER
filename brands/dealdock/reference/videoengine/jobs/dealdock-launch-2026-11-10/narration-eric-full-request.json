@@ -1,0 +1,12 @@
+{
+  "voiceId": "cjVigY5qzO86Huf0OWal",
+  "text": "[warm, steady, conversational] Your next customer might already be in your DMs.\nSomewhere between, love this, how do I join, and, I'll reply later.\n[lightly amused] Good enquiries. Terrible hiding spots.\n[confident] Meet Deal Dock.\n[warm, conversational] Keep promising conversations in view. Draft a reply. Give it your touch.\nYou approve every send.\nAnd when a sale is confirmed, keep a clear record.\nLess inbox hide-and-seek. More clarity on what's next.\n[warm, confident] Deal Dock. Good conversations deserve a next step.",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "speed": 1,
+    "use_speaker_boost": false
+  }
+}

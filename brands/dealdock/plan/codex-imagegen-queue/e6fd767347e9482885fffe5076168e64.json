@@ -1,0 +1,47 @@
+{
+  "id": "e6fd767347e9482885fffe5076168e64",
+  "kind": "revision",
+  "piece": "2026-12-11_brand-post-4-checks",
+  "details": {
+    "requests": [
+      "Try a different style",
+      "Stronger cover / hook",
+      "Bigger, bolder text",
+      "Better visuals / phone",
+      "Fewer slides"
+    ]
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-11T17:52:36",
+  "status": "awaiting owner style choice",
+  "resume_warning": false,
+  "chat_busy": false,
+  "build_piece": "2026-12-11_brand-post-4-checks-v2",
+  "build_stage": "redesign: four cover choices and condensed six-page plan",
+  "build_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "build_started_at": "2026-12-11T17:55:03.821387+05:30",
+  "art_stage": "four redesign options delivered; six-page plan ready, final pages pending choice",
+  "final_piece": "2026-12-11_brand-post-4-checks-v2",
+  "delivery": {
+    "piece": "2026-12-11_brand-post-4-checks-v2",
+    "kind": "covers",
+    "card_message_id": 788,
+    "url": "https://t.me/c/5915224441/2/788",
+    "status": "awaiting owner style choice",
+    "option_album_attempt": {
+      "started_at": "2026-12-11T18:08:53.079611+05:30",
+      "status": "delivered"
+    },
+    "option_album_message_ids": [
+      789,
+      790,
+      791,
+      792
+    ]
+  },
+  "delivery_receipt": "C:\\Users\\Nahush Patel\\Desktop\\DEALDOCK CONTENT MANAGER\\brands\\dealdock\\pieces\\2026-12-11_brand-post-4-checks-v2\\verification-receipt.json",
+  "completed_at": null,
+  "cover_options_delivered_at": "2026-12-11T18:11:37.329247+05:30",
+  "owner_review": "style choice pending",
+  "social_published": false
+}

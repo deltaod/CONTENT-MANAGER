@@ -1,0 +1,33 @@
+{
+  "profile": "portrait",
+  "fps": 30,
+  "transitionSeconds": 0,
+  "label": "",
+  "audio": [
+    { "id": "voice", "src": "jobs/dock-hello-5s/voice-master.wav", "start": 0.9, "duration": 3.6, "role": "voiceover", "gainDb": 0, "fadeIn": 0.01, "fadeOut": 0.05 }
+  ],
+  "scenes": [
+    {
+      "id": "hello",
+      "duration": 5,
+      "background": ["#F4EFFF", "#E3D8FB"],
+      "cast": [
+        {
+          "x": 0.5, "y": 0.84, "size": 1.0,
+          "enter": "right", "enterAt": 0, "action": "glide", "expression": "excited", "look": { "x": -0.5, "y": 0 },
+          "autoTalk": false,
+          "talk": [[0.92, 1.72], [2.08, 4.15]],
+          "changes": [
+            { "at": 0.85, "action": "none", "pose": "wave", "expression": "happy", "look": { "x": 0, "y": 0 } },
+            { "at": 2.6, "pose": "point" },
+            { "at": 4.2, "pose": "idle", "expression": "wink", "action": "bounce" }
+          ]
+        }
+      ],
+      "lines": [
+        { "speaker": 0, "text": "Hi, I'm Dock!", "start": 0.85, "end": 1.95 },
+        { "speaker": 0, "text": "Let's find the messages that actually matter.", "start": 2.0, "end": 4.75 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.env
+*.db
+*.db-*
+*.log
+*.bak*
+telegram_config.json*
+telegram_state.json
+telegram_allowed.json
+.claude/

@@ -1,0 +1,134 @@
+/*
+ * Shared structure for both voice versions of the reel (Hinglish Priya: content.ts, English Jessica: content-en.ts).
+ * buildCues() turns a version's timings into backgrounds, transitions, screen shakes and sound effects,
+ * so both versions follow the same design and each lands on its own voice.
+ * To change one version only, edit the SCENES / SFX arrays after buildCues() in that version's content file.
+ */
+
+export type Bg = "ink" | "yellow" | "purple" | "white" | "red" | "green" | "pink" | "grey" | "sky";
+export type Wipe = "circle" | "slide" | "bars" | "glitch" | "zoom" | "cut";
+export type FloatKind = "heart" | "play" | "eye" | "question" | "dot" | "ring" | "bell" | "chat" | "star" | "x" | "check"
+  | "box" | "calendar" | "clock" | "wallet" | "sweat" | "plane" | "cloud" | "bookmark" | "plus" | "spark";
+export type Scene = { at: number; bg: Bg; wipe: Wipe; float: FloatKind[]; x?: number; y?: number };
+export type Sfx = [number, string, number];
+
+export type Texts = {
+  reelViews: string; brandQ: string; refresh: string; noMessages: string; inboxTitle: string; brandName: string; notif: string;
+  brandDM: string; typedReply: string; stop: string; ask3: string; tiles: string[]; q1: string; q1More: string; items: string[];
+  q2: string; q2More: string; create: string; post: string; q3: string; q3More: string; budgetCard: string; dateCard: string;
+  awkward: string; meterLow: string; meterHigh: string; normal: string; replyTitle: string; brandShort: string; template1: string;
+  chips1: string[]; sentShort: string; noReply: string; days: string; followUp: string; aurHaan: string; badMsg: string; dont: string;
+  followTitle: string; daysLater: string; template2: string; chips2: string[]; step1: string; step2: string; step3: string;
+  save: string; saveSub: string; brandSign: string; sample: string;
+};
+
+/** Section starts, seconds in the voiceover. Names come from the Hinglish script. */
+export type Sections = {
+  hook: number; brandQ: number; refresh: number; msg: number; ask3: number; n1: number; deliv: number; matlab: number;
+  n2: number; timeline: number; kab: number; n3: number; budget: number; payment: number; awk: number; normal: number;
+  aise: number; tpl1: number; tpl1End: number; noReply: number; days: number; aurHaan: number; basChecking: number;
+  aiseLikho: number; tpl2: number; tpl2End: number; views: number; clear: number; save: number; end: number;
+};
+
+/** Smaller moments inside sections. */
+export type Moments = {
+  viewsWord: number; graph: number; qmark: number; refreshPulses: number[]; crickets: number; dmOpen: number; stop: number;
+  three: number; tiles: number[]; items: number[]; itemsDone: number; create: number; post: number; budgetCheck: number;
+  dateCircle: number; awkWord: number; chips1At: number[]; seenDots: number[]; flipStart: number; dayFlip: number; followUp: number;
+  cross: number[]; dont: number; chips2At: number[]; deal: number; saveTap: number; saveSub: number; endCard: number;
+};
+
+export type Content = {
+  id: string; voice: string; env: number[]; TX: Texts; T: Sections; M: Moments;
+  SCENES: Scene[]; BEATS: number[]; IMPACTS: number[]; SFX: Sfx[];
+};
+
+/** Time a keyword is typed, from its position in the template, if it is not measured from the voice. */
+export const typedAt = (text: string, word: string, a: number, b: number) => a + ((b - a) * text.toLowerCase().indexOf(word)) / text.length + 0.25;
+
+/** Keep word onsets at least `gap` seconds apart: the camera moves on each. */
+export const thin = (times: number[], gap = 0.7) => times.reduce<number[]>((acc, x) => (acc.length && x - acc[acc.length - 1] < gap ? acc : [...acc, x]), []);
+
+export function buildCues(T: Sections, M: Moments) {
+  const SCENES: Scene[] = [
+    { at: 0, bg: "ink", wipe: "cut", float: ["heart", "play", "eye", "spark"] },
+    { at: T.brandQ - 0.05, bg: "grey", wipe: "glitch", float: ["question", "dot"] },
+    { at: T.refresh, bg: "white", wipe: "bars", float: ["ring", "dot", "chat"] },
+    { at: M.crickets, bg: "grey", wipe: "slide", float: ["dot", "ring"] },
+    { at: T.msg - 0.07, bg: "purple", wipe: "circle", float: ["bell", "heart", "star", "chat"], x: 540, y: 260 },
+    { at: M.stop, bg: "red", wipe: "cut", float: ["x", "plus"] },
+    { at: M.three, bg: "ink", wipe: "zoom", float: ["box", "calendar", "wallet", "spark"] },
+    { at: T.n1 - 0.05, bg: "yellow", wipe: "circle", float: ["box", "check", "plus"] },
+    { at: T.matlab, bg: "white", wipe: "slide", float: ["play", "heart", "box"] },
+    { at: T.n2 - 0.03, bg: "purple", wipe: "circle", float: ["clock", "calendar", "spark"] },
+    { at: T.kab, bg: "ink", wipe: "bars", float: ["clock", "calendar", "dot"] },
+    { at: T.n3 - 0.03, bg: "yellow", wipe: "circle", float: ["wallet", "check", "plus"] },
+    { at: T.payment, bg: "white", wipe: "slide", float: ["calendar", "check", "wallet"] },
+    { at: T.awk, bg: "pink", wipe: "bars", float: ["sweat", "question", "dot"] },
+    { at: T.normal, bg: "green", wipe: "circle", float: ["check", "star", "spark"], y: 420 },
+    { at: T.aise, bg: "ink", wipe: "slide", float: ["chat", "dot", "spark"] },
+    { at: M.chips1At[0] - 0.1, bg: "purple", wipe: "circle", float: ["check", "chat", "star"], x: 540, y: 1000 },
+    { at: T.tpl1End, bg: "green", wipe: "circle", float: ["plane", "check", "spark"], x: 840, y: 1380 },
+    { at: T.noReply, bg: "grey", wipe: "slide", float: ["clock", "dot", "question"] },
+    { at: T.days, bg: "sky", wipe: "zoom", float: ["cloud", "star"] },
+    { at: T.aurHaan, bg: "ink", wipe: "bars", float: ["dot", "ring"] },
+    { at: M.dont, bg: "red", wipe: "glitch", float: ["x", "plus"] },
+    { at: T.aiseLikho, bg: "white", wipe: "circle", float: ["chat", "dot", "check"] },
+    { at: T.tpl2 + (T.tpl2End - T.tpl2) * 0.35, bg: "purple", wipe: "slide", float: ["chat", "star", "spark"] },
+    { at: T.tpl2End, bg: "green", wipe: "circle", float: ["plane", "check", "spark"], x: 840, y: 1380 },
+    { at: T.views, bg: "ink", wipe: "zoom", float: ["eye", "play", "heart"] },
+    { at: T.clear, bg: "purple", wipe: "bars", float: ["chat", "check", "dot"] },
+    { at: M.deal, bg: "yellow", wipe: "circle", float: ["star", "spark", "check"], y: 1280 },
+    { at: T.save, bg: "ink", wipe: "slide", float: ["bookmark", "spark", "plus"] },
+    { at: M.endCard, bg: "yellow", wipe: "circle", float: ["bookmark", "star", "spark"] },
+  ];
+
+  const IMPACTS = [T.brandQ, M.stop, T.n1, T.n2, T.n3, T.normal, M.dont, M.deal, M.endCard];
+
+  const SFX: Sfx[] = [
+    // hook
+    [0.0, "sfx/riser.wav", 0.35], [0.12, "sfx/pop.wav", 0.6], [M.viewsWord, "sfx/sparkle.wav", 0.45], [M.graph, "sfx/swoosh-up.wav", 0.45],
+    [T.brandQ - 0.05, "sfx/scratch.wav", 0.6], [T.brandQ, "sfx/glitch.wav", 0.45], [M.qmark, "sfx/thud.wav", 0.6],
+    // empty inbox
+    ...M.refreshPulses.map((x): Sfx => [x, "sfx/tick.wav", 0.55]), [M.crickets, "sfx/cricket.wav", 0.5],
+    // brand DM, typing, stop
+    [T.msg - 0.02, "sfx/ding.wav", 0.6], [T.msg + 0.03, "sfx/bell.wav", 0.4], [M.dmOpen, "sfx/swoosh-up.wav", 0.45],
+    [M.stop, "sfx/buzzer.wav", 0.5], [M.stop + 0.01, "sfx/stamp.wav", 0.6],
+    ...M.tiles.map((x): Sfx => [x, "sfx/pop.wav", 0.55]),
+    // the three questions
+    [T.n1 + 0.05, "sfx/impact.mp3", 0.55], [T.n1 + 0.05, "sfx/rumble.wav", 0.35], [T.deliv, "sfx/pop-low.wav", 0.45],
+    ...M.items.map((x): Sfx => [x, "sfx/whoosh.wav", 0.45]), [M.itemsDone, "sfx/sparkle.wav", 0.4],
+    [T.n2 + 0.07, "sfx/impact.mp3", 0.55], [T.n2 + 0.07, "sfx/rumble.wav", 0.35], [T.timeline, "sfx/pop-low.wav", 0.45],
+    [M.create, "sfx/pop.wav", 0.55], [M.post, "sfx/pop.wav", 0.55],
+    [T.n3 + 0.07, "sfx/impact.mp3", 0.55], [T.n3 + 0.07, "sfx/rumble.wav", 0.35], [T.budget, "sfx/pop-low.wav", 0.45],
+    [T.payment, "sfx/pop.wav", 0.5], [T.payment + 0.36, "sfx/pop.wav", 0.5], [M.dateCircle, "sfx/swoosh-up.wav", 0.35],
+    // awkward to normal
+    [T.awk, "sfx/cricket.wav", 0.35], [M.awkWord, "sfx/boing.wav", 0.4],
+    [T.normal - 0.05, "sfx/stamp.wav", 0.7], [T.normal + 0.05, "sfx/chime.wav", 0.5], [T.normal + 0.1, "sfx/sparkle.wav", 0.45],
+    // reply template
+    [T.aise + 0.04, "sfx/pop.wav", 0.4], [T.tpl1End, "sfx/plane.wav", 0.55], [T.tpl1End + 0.05, "sfx/ding.wav", 0.45],
+    // no reply, wait
+    [T.noReply, "sfx/pop-low.wav", 0.4], [M.seenDots[0] + 0.3, "sfx/sad-wah.wav", 0.5],
+    ...[0, 1, 2, 3].map((k): Sfx => [M.flipStart + k * M.dayFlip, "sfx/shutter.wav", 0.4]), [M.followUp, "sfx/bell.wav", 0.35],
+    // never send the lazy follow-up
+    [T.aurHaan, "sfx/pop-low.wav", 0.4], [T.basChecking, "sfx/pop.wav", 0.5], [M.cross[0], "sfx/buzzer.wav", 0.5],
+    [M.dont, "sfx/stamp.wav", 0.55], [M.dont, "sfx/glitch.wav", 0.4],
+    // follow-up template
+    [T.aiseLikho + 0.06, "sfx/pop.wav", 0.4], [T.tpl2End, "sfx/plane.wav", 0.55], [T.tpl2End + 0.05, "sfx/ding.wav", 0.45],
+    // funnel
+    [T.views + 0.16, "sfx/swoosh-down.wav", 0.4], [T.clear + 0.14, "sfx/swoosh-down.wav", 0.4],
+    [M.deal, "sfx/impact.mp3", 0.5], [M.deal + 0.05, "sfx/chime.wav", 0.5], [M.deal + 0.1, "sfx/sparkle.wav", 0.45],
+    // save and end card
+    [M.saveTap, "sfx/tap.wav", 0.6], [M.saveTap + 0.05, "sfx/sparkle.wav", 0.5], [M.endCard, "sfx/impact.mp3", 0.4], [M.endCard + 0.05, "sfx/chime.wav", 0.5],
+  ];
+  // typing: templates and the over-eager reply
+  for (let x = T.tpl1; x < T.tpl1End; x += 0.16) SFX.push([x, "sfx/click.wav", 0.16]);
+  for (let x = T.tpl2; x < T.tpl2End; x += 0.16) SFX.push([x, "sfx/click.wav", 0.16]);
+  for (let x = T.ask3 + 0.05; x < Math.min(T.ask3 + 1.0, M.stop - 0.1); x += 0.12) SFX.push([x, "sfx/tap.wav", 0.3]);
+  // keyword chips
+  for (const x of [...M.chips1At, ...M.chips2At]) SFX.push([x, "sfx/pop.wav", 0.45]);
+  // a whip on every background change
+  for (const s of SCENES) if (s.at > 0 && s.wipe !== "cut") SFX.push([Math.max(0, s.at - 0.1), "sfx/whip.wav", 0.4]);
+
+  return { SCENES, IMPACTS, SFX };
+}

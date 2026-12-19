@@ -1,0 +1,29 @@
+DealDock videos — completed 10 November 2026
+
+Corrected existing edit:
+  dealdock-launch-v2-smooth-uncut.mp4
+  dealdock-launch-source-v2.zip
+
+Separate advanced version:
+  dealdock-launch-advanced-v1.mp4
+  dealdock-launch-advanced-source-v1.zip
+
+Both: 1080 x 1920, 30fps, approximately 30.4 seconds.
+Both retain the original continuous Eric recording, without scene splices,
+injected pauses or playback-speed changes. Messages appear on spoken timestamps.
+No monetary figures. Original logo, fictional/sample-data UI and product-preview labels.
+
+Preserve these versioned files for corrections. Earlier V1 exports remain intact.
+Latest metadata is in LATEST.json; measured QA and source-specific READMEs are here.
+The 60-second reference breakdown and exact one-second contact sheets are in
+../revision-v2/. Do not use the legacy prepare-launch.mjs audio-splitting helper
+for these versions. Current engine compositions:
+  DealDockLaunch20261110
+  DealDockAdvanced20261110
+Use one rendering worker on this machine. Preview: http://localhost:3100
+
+REVIEW ONLY: the earlier ElevenLabs generation used Free tier. Commercial
+publication needs appropriately licensed regenerated narration. Nothing was posted,
+scheduled to social channels, pushed to Git or changed in CRM/application code.
+No automatic quota-reset automation was created; both videos are now complete.
+The requested future-video preferences were saved in an explicit memory note.

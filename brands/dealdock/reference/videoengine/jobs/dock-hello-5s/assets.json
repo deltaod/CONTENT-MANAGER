@@ -1,0 +1,61 @@
+{
+  "assets": [
+    {
+      "id": "voice-raw",
+      "path": "public/jobs/dock-hello-5s/voice.mp3",
+      "kind": "voiceover",
+      "sourceUrl": "https://api.elevenlabs.io/v1/text-to-speech",
+      "author": "ElevenLabs TTS, premade voice Jessica (cgSgspJ2msm6clMCkdW9), model eleven_multilingual_v2",
+      "license": "ElevenLabs Free tier: non-commercial; attribution required on free tier",
+      "licenseUrl": "https://elevenlabs.io/terms-of-use",
+      "verifiedOn": "2026-11-21",
+      "allowedUse": "Internal test only; regenerate on a paid account before publishing",
+      "attribution": "Voice: ElevenLabs",
+      "redistributionAllowed": false,
+      "sha256": null
+    },
+    {
+      "id": "voice-master",
+      "path": "public/jobs/dock-hello-5s/voice-master.wav",
+      "kind": "voiceover",
+      "sourceUrl": "derived from voice-raw (ffmpeg loudnorm, linear, I=-16 TP=-2)",
+      "author": "derived",
+      "license": "same as voice-raw",
+      "licenseUrl": "https://elevenlabs.io/terms-of-use",
+      "verifiedOn": "2026-11-21",
+      "allowedUse": "Internal test only",
+      "attribution": "Voice: ElevenLabs",
+      "redistributionAllowed": false,
+      "sha256": null
+    },
+    {
+      "id": "dock",
+      "path": "src/characters/",
+      "kind": "character",
+      "sourceUrl": "src/characters/reference/dock-reference.webp",
+      "author": "User-supplied artwork; code drawing by Claude",
+      "license": "User-owned project asset",
+      "licenseUrl": null,
+      "verifiedOn": "2026-11-21",
+      "allowedUse": "DealDock content",
+      "attribution": null,
+      "redistributionAllowed": true,
+      "sha256": null
+    }
+  ],
+  "requiredFields": [
+    "id",
+    "path",
+    "kind",
+    "sourceUrl",
+    "author",
+    "license",
+    "licenseUrl",
+    "verifiedOn",
+    "allowedUse",
+    "attribution",
+    "redistributionAllowed",
+    "sha256"
+  ],
+  "note": "Record original assets as original and user assets as user-provided; verify external licences for the actual use."
+}

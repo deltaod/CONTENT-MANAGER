@@ -1,0 +1,11 @@
+# Docky says hello. Times in seconds. <start> <end> <action> [argument]
+length 8
+0.0 1.6 look camera
+0.3 2.1 wave right
+2.1 2.9 hop
+3.0 4.3 thinking
+4.3 5.0 surprised
+4.3 5.4 glow
+5.0 6.5 happy
+5.2 6.5 talk
+6.5 7.9 celebrate

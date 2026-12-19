@@ -1,0 +1,182 @@
+/*
+ * EDIT THIS FILE to change the DealDock "Brand deal reply" reel (v2, motion graphics only, no character).
+ * Remotion Studio reloads on save.
+ *   - TX: every word shown on screen and in the sample chat
+ *   - T: when each section starts, in seconds of the Priya voiceover (keep them in order)
+ *   - M: smaller moments inside a section (a card landing, a stamp, a chip popping)
+ *   - SCENES: background look and the transition used to reach it
+ *       bg: ink yellow purple white red green pink grey sky
+ *       wipe: circle slide bars glitch zoom cut
+ *       float: floating elements in that background (see FloatKind)
+ *   - BEATS: every time listed here the camera makes a new push, tilt or drift
+ *   - SFX: sound effects [time in s, file in public/clients/dealdock/brand-deal-reply/, volume 0..1]
+ *     A whip is added automatically on every SCENES change that is not a cut.
+ * Canvas is 1080 x 1920. Rules: no money amounts, no em or en dashes.
+ */
+
+export const TX = {
+  reelViews: "Reel views",
+  brandQ: "Par brand deal kaise aayegi?",
+  refresh: "Inbox refresh... refresh... refresh",
+  noMessages: "No new messages",
+  inboxTitle: "Messages",
+  brandName: "GlowCo Brand",
+  notif: "sent you a message",
+  brandDM: "Hi! We loved your reels. Want to collab with us?",
+  typedReply: "INTERESTED!!!",
+  stop: "RUKO!",
+  ask3: "Pehle yeh 3 cheezein poochho",
+  tiles: ["Deliverables", "Timeline", "Budget"],
+  q1: "Deliverables kya hain?",
+  q1More: "Kitna content chahiye?",
+  items: ["Reels", "Stories", "Posts"],
+  q2: "Timeline kya hai?",
+  q2More: "Kab tak banana, kab post karna?",
+  create: "Create",
+  post: "Post",
+  q3: "Budget kitna hai?",
+  q3More: "Payment kab milegi?",
+  budgetCard: "Budget",
+  dateCard: "Payment date",
+  awkward: "Budget poochhna... awkward?",
+  meterLow: "Awkward",
+  meterHigh: "Normal",
+  normal: "BILKUL NORMAL",
+  replyTitle: "Aise reply karo",
+  brandShort: "Want to collab with us?",
+  template1: "Hi! Thanks for reaching out. Could you please share the deliverables, timeline, and budget for this collaboration?",
+  chips1: ["deliverables", "timeline", "budget"],
+  sentShort: "Could you please share the deliverables, timeline, and budget?",
+  noReply: "Reply nahi aaya?",
+  days: "3 se 4 din baad",
+  followUp: "Polite follow-up bhejo",
+  aurHaan: "Aur haan...",
+  badMsg: "bas checking 👀",
+  dont: "Mat bhejna!",
+  followTitle: "Aise likho",
+  daysLater: "3 days later",
+  template2: "Hi! Just following up on the collaboration. Let me know if you'd like to discuss the details.",
+  chips2: ["following", "details"],
+  step1: "Views = Attention",
+  step2: "Clear conversations",
+  step3: "Deal ke kareeb",
+  save: "Save kar lo",
+  saveSub: "agli brand enquiry ke liye",
+  brandSign: "DealDock",
+  sample: "Sample chat",
+};
+
+// measured phrase starts (s)
+export const T = {
+  hook: 0, brandQ: 2.5, refresh: 4.65, msg: 7.52, ask3: 9.31, n1: 13.25, deliv: 14.31, matlab: 15.86,
+  n2: 19.58, timeline: 20.64, kab: 21.99, n3: 24.78, budget: 25.88, payment: 27.04, awk: 28.86, normal: 31.25,
+  aise: 32.81, tpl1: 34.79, tpl1End: 40.4, noReply: 41.15, days: 43.03, aurHaan: 46.38, basChecking: 47.25,
+  aiseLikho: 49.49, tpl2: 50.56, tpl2End: 55.0, views: 55.69, clear: 57.66, save: 61.29, end: 65.5,
+};
+
+// smaller moments inside sections (s)
+export const M = {
+  viewsWord: 0.74, graph: 1.4, qmark: 3.5,
+  refreshPulses: [4.9, 5.35, 5.8], crickets: 6.3,
+  dmOpen: 8.3, stop: 10.55, tiles: [11.6, 11.85, 12.1],
+  items: [16.6, 17.5, 18.2], itemsDone: 18.9,
+  create: 22.8, post: 23.5, dateCircle: 27.8, awkWord: 29.7,
+  seenDots: [41.6, 42.3], dayFlip: 0.45, followUp: 44.6,
+  cross: [48.1, 48.35], dont: 48.3,
+  deal: 59.3, saveTap: 61.8, saveSub: 62.6, endCard: 63.4,
+};
+
+export type Bg = "ink" | "yellow" | "purple" | "white" | "red" | "green" | "pink" | "grey" | "sky";
+export type Wipe = "circle" | "slide" | "bars" | "glitch" | "zoom" | "cut";
+export type FloatKind = "heart" | "play" | "eye" | "question" | "dot" | "ring" | "bell" | "chat" | "star" | "x" | "check"
+  | "box" | "calendar" | "clock" | "wallet" | "sweat" | "plane" | "cloud" | "bookmark" | "plus" | "spark";
+export type Scene = { at: number; bg: Bg; wipe: Wipe; float: FloatKind[]; x?: number; y?: number };
+
+export const SCENES: Scene[] = [
+  { at: 0, bg: "ink", wipe: "cut", float: ["heart", "play", "eye", "spark"] },
+  { at: 2.45, bg: "grey", wipe: "glitch", float: ["question", "dot"] },
+  { at: 4.65, bg: "white", wipe: "bars", float: ["ring", "dot", "chat"] },
+  { at: 6.3, bg: "grey", wipe: "slide", float: ["dot", "ring"] },
+  { at: 7.45, bg: "purple", wipe: "circle", float: ["bell", "heart", "star", "chat"], x: 540, y: 260 },
+  { at: 10.55, bg: "red", wipe: "cut", float: ["x", "plus"] },
+  { at: 11.2, bg: "ink", wipe: "zoom", float: ["box", "calendar", "wallet", "spark"] },
+  { at: 13.2, bg: "yellow", wipe: "circle", float: ["box", "check", "plus"] },
+  { at: 15.86, bg: "white", wipe: "slide", float: ["play", "heart", "box"] },
+  { at: 19.55, bg: "purple", wipe: "circle", float: ["clock", "calendar", "spark"] },
+  { at: 21.99, bg: "ink", wipe: "bars", float: ["clock", "calendar", "dot"] },
+  { at: 24.75, bg: "yellow", wipe: "circle", float: ["wallet", "check", "plus"] },
+  { at: 27.04, bg: "white", wipe: "slide", float: ["calendar", "check", "wallet"] },
+  { at: 28.86, bg: "pink", wipe: "bars", float: ["sweat", "question", "dot"] },
+  { at: 31.25, bg: "green", wipe: "circle", float: ["check", "star", "spark"], y: 420 },
+  { at: 32.81, bg: "ink", wipe: "slide", float: ["chat", "dot", "spark"] },
+  { at: 37.7, bg: "purple", wipe: "circle", float: ["check", "chat", "star"], x: 540, y: 1000 },
+  { at: 40.4, bg: "green", wipe: "circle", float: ["plane", "check", "spark"], x: 840, y: 1380 },
+  { at: 41.15, bg: "grey", wipe: "slide", float: ["clock", "dot", "question"] },
+  { at: 43.03, bg: "sky", wipe: "zoom", float: ["cloud", "star"] },
+  { at: 46.38, bg: "ink", wipe: "bars", float: ["dot", "ring"] },
+  { at: 48.3, bg: "red", wipe: "glitch", float: ["x", "plus"] },
+  { at: 49.49, bg: "white", wipe: "circle", float: ["chat", "dot", "check"] },
+  { at: 52.1, bg: "purple", wipe: "slide", float: ["chat", "star", "spark"] },
+  { at: 55.0, bg: "green", wipe: "circle", float: ["plane", "check", "spark"], x: 840, y: 1380 },
+  { at: 55.69, bg: "ink", wipe: "zoom", float: ["eye", "play", "heart"] },
+  { at: 57.66, bg: "purple", wipe: "bars", float: ["chat", "check", "dot"] },
+  { at: 59.3, bg: "yellow", wipe: "circle", float: ["star", "spark", "check"], y: 1280 },
+  { at: 61.29, bg: "ink", wipe: "slide", float: ["bookmark", "spark", "plus"] },
+  { at: 63.4, bg: "yellow", wipe: "circle", float: ["bookmark", "star", "spark"] },
+];
+
+// the camera starts a new move at each of these times (word onsets, roughly every second)
+export const BEATS: number[] = [
+  0, 0.74, 1.4, 2.5, 3.5, 4.65, 5.35, 6.3, 7.52, 8.3, 9.31, 10.55, 11.2, 12.1, 13.25, 14.31, 15.3, 15.86, 16.6, 17.5,
+  18.2, 18.9, 19.58, 20.64, 21.4, 21.99, 22.8, 23.5, 24.78, 25.88, 26.6, 27.04, 27.8, 28.86, 29.7, 30.5, 31.25, 32.0,
+  32.81, 33.8, 34.79, 35.8, 36.8, 37.7, 38.4, 39.1, 39.8, 40.4, 41.15, 42.0, 43.03, 44.0, 44.6, 45.5, 46.38, 47.25,
+  48.3, 49.49, 50.56, 51.3, 52.1, 53.2, 54.0, 55.0, 55.69, 56.5, 57.66, 58.7, 59.3, 60.2, 61.29, 61.8, 62.6, 63.4, 64.4,
+];
+
+// screen shake moments
+export const IMPACTS: number[] = [2.5, 10.55, 13.25, 19.58, 24.78, 31.25, 48.3, 59.3, 63.4];
+
+export const SFX: [number, string, number][] = [
+  // hook
+  [0.0, "sfx/riser.wav", 0.35], [0.12, "sfx/pop.wav", 0.6], [0.74, "sfx/sparkle.wav", 0.45], [1.4, "sfx/swoosh-up.wav", 0.45],
+  [2.45, "sfx/scratch.wav", 0.6], [2.5, "sfx/glitch.wav", 0.45], [3.5, "sfx/thud.wav", 0.6],
+  // empty inbox
+  [4.9, "sfx/tick.wav", 0.55], [5.35, "sfx/tick.wav", 0.55], [5.8, "sfx/tick.wav", 0.55], [6.3, "sfx/cricket.wav", 0.5],
+  // brand DM
+  [7.5, "sfx/ding.wav", 0.6], [7.55, "sfx/bell.wav", 0.4], [8.3, "sfx/swoosh-up.wav", 0.45],
+  [10.55, "sfx/buzzer.wav", 0.5], [10.56, "sfx/stamp.wav", 0.6],
+  [11.6, "sfx/pop.wav", 0.55], [11.85, "sfx/pop.wav", 0.55], [12.1, "sfx/pop.wav", 0.55],
+  // the three questions
+  [13.3, "sfx/impact.mp3", 0.55], [13.3, "sfx/rumble.wav", 0.35], [14.31, "sfx/pop-low.wav", 0.45],
+  [16.6, "sfx/whoosh.wav", 0.45], [17.5, "sfx/whoosh.wav", 0.45], [18.2, "sfx/whoosh.wav", 0.45], [18.9, "sfx/sparkle.wav", 0.4],
+  [19.65, "sfx/impact.mp3", 0.55], [19.65, "sfx/rumble.wav", 0.35], [20.64, "sfx/pop-low.wav", 0.45],
+  [22.8, "sfx/pop.wav", 0.55], [23.5, "sfx/pop.wav", 0.55],
+  [24.85, "sfx/impact.mp3", 0.55], [24.85, "sfx/rumble.wav", 0.35], [25.88, "sfx/pop-low.wav", 0.45],
+  [27.04, "sfx/pop.wav", 0.5], [27.4, "sfx/pop.wav", 0.5], [27.8, "sfx/swoosh-up.wav", 0.35],
+  // awkward to normal
+  [28.86, "sfx/cricket.wav", 0.35], [29.7, "sfx/boing.wav", 0.4],
+  [31.2, "sfx/stamp.wav", 0.7], [31.3, "sfx/chime.wav", 0.5], [31.35, "sfx/sparkle.wav", 0.45],
+  // reply template
+  [32.85, "sfx/pop.wav", 0.4], [40.4, "sfx/plane.wav", 0.55], [40.45, "sfx/ding.wav", 0.45],
+  // no reply, wait
+  [41.15, "sfx/pop-low.wav", 0.4], [41.9, "sfx/sad-wah.wav", 0.5],
+  [43.03, "sfx/shutter.wav", 0.4], [43.48, "sfx/shutter.wav", 0.4], [43.93, "sfx/shutter.wav", 0.4], [44.38, "sfx/shutter.wav", 0.4],
+  [44.6, "sfx/bell.wav", 0.35],
+  // bas checking
+  [46.38, "sfx/pop-low.wav", 0.4], [47.25, "sfx/pop.wav", 0.5], [48.1, "sfx/buzzer.wav", 0.5], [48.3, "sfx/stamp.wav", 0.55], [48.3, "sfx/glitch.wav", 0.4],
+  // follow-up template
+  [49.55, "sfx/pop.wav", 0.4], [55.0, "sfx/plane.wav", 0.55], [55.05, "sfx/ding.wav", 0.45],
+  // funnel
+  [55.85, "sfx/swoosh-down.wav", 0.4], [57.8, "sfx/swoosh-down.wav", 0.4], [59.3, "sfx/impact.mp3", 0.5], [59.35, "sfx/chime.wav", 0.5], [59.4, "sfx/sparkle.wav", 0.45],
+  // save
+  [61.8, "sfx/tap.wav", 0.6], [61.85, "sfx/sparkle.wav", 0.5], [63.4, "sfx/impact.mp3", 0.4], [63.45, "sfx/chime.wav", 0.5],
+];
+// typing clicks for the two templates and the INTERESTED!!! reply
+for (let x = T.tpl1; x < T.tpl1End; x += 0.16) SFX.push([x, "sfx/click.wav", 0.16]);
+for (let x = T.tpl2; x < T.tpl2End; x += 0.16) SFX.push([x, "sfx/click.wav", 0.16]);
+for (let x = T.ask3 + 0.05; x < M.stop - 0.1; x += 0.12) SFX.push([x, "sfx/tap.wav", 0.3]);
+// keyword chips popping out of the templates
+for (const w of TX.chips1) SFX.push([T.tpl1 + ((T.tpl1End - T.tpl1) * TX.template1.toLowerCase().indexOf(w)) / TX.template1.length + 0.25, "sfx/pop.wav", 0.45]);
+for (const w of TX.chips2) SFX.push([T.tpl2 + ((T.tpl2End - T.tpl2) * TX.template2.toLowerCase().indexOf(w)) / TX.template2.length + 0.25, "sfx/pop.wav", 0.45]);
+// a whip on every background change
+for (const s of SCENES) if (s.at > 0 && s.wipe !== "cut") SFX.push([Math.max(0, s.at - 0.1), "sfx/whip.wav", 0.4]);

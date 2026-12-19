@@ -1,0 +1,734 @@
+import React from "react";
+import { AbsoluteFill, Audio, Composition, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { loadFont } from "@remotion/google-fonts/Poppins";
+import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
+import { SPEECH, T } from "./timing";
+
+/*
+ * DealDock reel "How does a brand deal actually work?" (English, Jessica take v4).
+ * Built from the reference study in ../../reference/reels-2026-11-25 (remixed, not copied):
+ *  - R4 explainer: question hook, one example, one colour block per step with a hard cut on each step word, recap collage.
+ *  - R6: one white card morphs from step to step (DM bubble > brief > rate card > contract > draft > post > invoice).
+ *  - R1 and R5: small lead-in words, big key word, words fading up from blur, huge cropped background word.
+ *  - R2: italic serif for the "what to check" line, highlighter sweeps.
+ *  - R3: bounce and colour flip sting into the logo.
+ * Calm rules from research/instagram-2026-11/reel-craft-rules.md: one change per spoken idea, text inside y 270 to 1250,
+ * about one quiet effect per section, music under the voice. Brand, chat and app screens are fictional sample data. No money amounts.
+ */
+const { fontFamily: SANS } = loadFont("normal", { weights: ["500", "600", "800", "900"], subsets: ["latin"] });
+const { fontFamily: SERIF } = loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
+
+const FPS = 30;
+const W = 1080;
+const H = 1920;
+const A = (p: string) => staticFile(`clients/dealdock/how-a-brand-deal-works/${p}`);
+const C = { ink: "#191D1B", ink2: "#2A302F", yellow: "#F9D84A", cream: "#F3EFE6", white: "#FFFFFF", grey: "#8A9196", line: "#E4DED2", green: "#22B866", blue: "#3897F0", red: "#F23D4F" };
+
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => { const p = clamp(v); return p * p * (3 - 2 * p); };
+const easeOut = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
+const backOut = (v: number) => { const p = clamp(v); const s = 1.9; return 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); };
+const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+const pop = (t: number, a: number, d = 0.38) => (t < a ? 0 : backOut((t - a) / d));
+const inn = (t: number, a: number, d = 0.3) => easeOut((t - a) / d);
+const on = (t: number, a: number, b: number) => t >= a && t < b;
+
+/** Word or line fading up from blur (R1, R5). */
+const rv = (t: number, a: number, d = 0.3): React.CSSProperties => {
+  const p = inn(t, a, d);
+  return { opacity: p, filter: `blur(${(1 - p) * 16}px)`, transform: `translateY(${(1 - p) * 26}px)` };
+};
+
+/* ------------------------------------------------------------------ sections */
+type Bg = "ink" | "yellow" | "cream";
+const THEME: Record<Bg, { bg: string; fg: string; acc: string; word: string; sub: string }> = {
+  ink: { bg: C.ink, fg: C.white, acc: C.yellow, word: "#232928", sub: "#C9CDCB" },
+  yellow: { bg: C.yellow, fg: C.ink, acc: C.ink, word: "#F1CD38", sub: "#3B3A2A" },
+  cream: { bg: C.cream, fg: C.ink, acc: C.ink, word: "#E8E1D3", sub: "#5A5F5D" },
+};
+type Sec = { id: string; at: number; bg: Bg; word: string; step?: number };
+const SECS: Sec[] = [
+  { id: "hook", at: 0, bg: "ink", word: "DEAL" },
+  { id: "s1", at: T.s1, bg: "yellow", word: "DM", step: 1 },
+  { id: "s2", at: T.s2, bg: "cream", word: "BRIEF", step: 2 },
+  { id: "s3", at: T.s3, bg: "ink", word: "RATE", step: 3 },
+  { id: "s4", at: T.s4, bg: "yellow", word: "CONTRACT", step: 4 },
+  { id: "s5", at: T.s5, bg: "cream", word: "DRAFT", step: 5 },
+  { id: "s6", at: T.s6, bg: "ink", word: "LIVE", step: 6 },
+  { id: "s7", at: T.s7, bg: "yellow", word: "INVOICE", step: 7 },
+  { id: "recap", at: T.recap, bg: "ink", word: "DEAL" },
+  { id: "dd", at: T.dd, bg: "cream", word: "IN VIEW" },
+  { id: "sting", at: T.sting, bg: "ink", word: "" },
+];
+const secAt = (t: number) => { let i = 0; while (i + 1 < SECS.length && SECS[i + 1].at <= t) i++; return i; };
+const secEnd = (i: number) => (i + 1 < SECS.length ? SECS[i + 1].at : T.end);
+
+/** Huge cropped background word that slides slowly (R1). */
+const BgWord: React.FC<{ t: number; s: Sec; i: number }> = ({ t, s, i }) => {
+  const th = THEME[s.bg];
+  const p = (t - s.at) / (secEnd(i) - s.at);
+  return (
+    <div style={{ position: "absolute", left: lerp(40, -260, p), top: 1240, fontFamily: SANS, fontWeight: 900, fontSize: 430, lineHeight: 1, color: th.word, whiteSpace: "nowrap", letterSpacing: -12 }}>
+      {s.word}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ small parts */
+const Check: React.FC<{ size?: number; bg?: string; fg?: string; p?: number }> = ({ size = 44, bg = C.green, fg = C.white, p = 1 }) => (
+  <svg width={size} height={size} viewBox="0 0 44 44" style={{ flexShrink: 0, transform: `scale(${p})` }}>
+    <circle cx={22} cy={22} r={22} fill={bg} />
+    <path d="M12 23 L19 30 L32 15" stroke={fg} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={40} strokeDashoffset={40 * (1 - clamp(p))} />
+  </svg>
+);
+const Verified: React.FC<{ size?: number }> = ({ size = 40 }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40">
+    <path d="M20 2 L24.5 6 L30.5 5.5 L32 11.5 L37.5 14.5 L35 20 L37.5 25.5 L32 28.5 L30.5 34.5 L24.5 34 L20 38 L15.5 34 L9.5 34.5 L8 28.5 L2.5 25.5 L5 20 L2.5 14.5 L8 11.5 L9.5 5.5 L15.5 6 Z" fill={C.blue} />
+    <path d="M13 20.5 L18 25.5 L27.5 15" stroke="#fff" strokeWidth={3.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+const BrandAvatar: React.FC<{ size?: number }> = ({ size = 96 }) => (
+  <div style={{ width: size, height: size, borderRadius: size / 2, background: "linear-gradient(140deg, #CFEAD8, #8FD3A8)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+    <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 40 40">
+      <path d="M8 32 C8 16 18 8 34 6 C33 22 25 32 8 32 Z" fill="#1E7F4C" />
+      <path d="M9 31 C16 24 22 18 30 11" stroke="#CFEAD8" strokeWidth={2.4} fill="none" strokeLinecap="round" />
+    </svg>
+  </div>
+);
+const Bar: React.FC<{ w: number | string; h?: number; c?: string; blur?: number }> = ({ w, h = 18, c = C.line, blur = 0 }) => (
+  <div style={{ width: w, height: h, borderRadius: h / 2, background: c, filter: blur ? `blur(${blur}px)` : undefined }} />
+);
+const Tag: React.FC<{ children: React.ReactNode; bg?: string; fg?: string; size?: number; style?: React.CSSProperties }> = ({ children, bg = C.ink, fg = C.white, size = 30, style }) => (
+  <div style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: `${size * 0.35}px ${size * 0.8}px`, borderRadius: 999, background: bg, color: fg, fontFamily: SANS, fontWeight: 700, fontSize: size, whiteSpace: "nowrap", ...style }}>
+    {children}
+  </div>
+);
+const Logo: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="56 53 192 192">
+    <defs>
+      <mask id="ddcut" x="56" y="53" width="192" height="192" maskUnits="userSpaceOnUse">
+        <path fill="#fff" d="M56 53h192v192H56z" />
+        <circle cx="211.5" cy="208.5" r="7.5" fill="#000" />
+      </mask>
+    </defs>
+    <g fill={C.ink} mask="url(#ddcut)">
+      <rect x="74" y="71" width="145" height="145" rx="40" />
+      <circle cx="211.5" cy="208.5" r="17.5" />
+    </g>
+    <path fill={C.yellow} fillRule="evenodd" d="M163.5 90h23.5v96h-23v-10.5c-5.3 8.1-12.2 12.2-21.9 12.2-18.9 0-29.8-14.3-29.8-37.8 0-23.7 11-38.3 30.1-38.3 8.7 0 15.8 3.8 21.1 11.6V90Zm-13.2 38.8c-8.9 0-14 7.6-14 21.1 0 13.4 5.1 20.5 14 20.5 8.9 0 14-7.5 14-20.8 0-13.2-5.1-20.8-14-20.8Z" clipRule="evenodd" />
+  </svg>
+);
+
+/* ------------------------------------------------------------------ step header */
+const STEP_SUB: Record<string, [number, string] | undefined> = {
+  s1: [T.check, "Check it's real"],
+  s4: [T.read, "Read the usage rights"],
+  s5: [T.edits, "Agree the edits"],
+  s6: [T.screenshot, "Screenshot on day 7"],
+  s7: [T.writing - 0.25, "Get it in writing"],
+};
+const KEY_AT: Record<string, number> = { s1: T.dm, s2: T.brief, s3: T.rate, s4: T.contract, s5: T.draft, s6: T.live, s7: T.invoice };
+
+const StepHeader: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const th = THEME[s.bg];
+  const k = KEY_AT[s.id];
+  const kp = pop(t, k, 0.42);
+  const sub = STEP_SUB[s.id];
+  return (
+    <>
+      <div style={{ position: "absolute", top: 300, left: 0, right: 0, display: "flex", justifyContent: "center", ...rv(t, s.at, 0.25) }}>
+        <Tag bg={s.bg === "ink" ? C.yellow : C.ink} fg={s.bg === "ink" ? C.ink : C.yellow} size={30}>STEP {s.step} OF 7</Tag>
+      </div>
+      <div style={{ position: "absolute", top: 368, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: s.word.length > 6 ? 150 : 178, lineHeight: 1, letterSpacing: -4, color: th.fg, opacity: clamp(kp * 3), filter: `blur(${(1 - clamp(kp)) * 14}px)`, transform: `scale(${lerp(0.7, 1, kp)})` }}>
+        {s.word}
+      </div>
+      {sub && (
+        <div style={{ position: "absolute", top: 552, left: 0, right: 0, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 62, color: th.sub, ...rv(t, sub[0]) }}>{sub[1]}</div>
+      )}
+    </>
+  );
+};
+
+/** Seven dots that fill as the deal moves on. */
+const Progress: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const th = THEME[s.bg];
+  return (
+    <div style={{ position: "absolute", top: 1212, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 22, alignItems: "center" }}>
+      {Array.from({ length: 7 }, (_, k) => {
+        const n = k + 1;
+        const cur = n === s.step;
+        const done = (s.step ?? 0) > n;
+        const g = cur ? pop(t, s.at + 0.1) : 1;
+        return <div key={k} style={{ width: cur ? 54 : 18, height: 18, borderRadius: 9, background: done || cur ? th.fg : "transparent", border: `3px solid ${th.fg}`, opacity: cur ? 1 : done ? 0.75 : 0.35, transform: `scaleX(${cur ? g : 1})` }} />;
+      })}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ the morphing card (R6) */
+type Rect = { x: number; y: number; w: number; h: number; r: number };
+const RECT: Record<string, Rect> = {
+  note: { x: 540, y: 640, w: 330, h: 112, r: 26 },
+  s1: { x: 540, y: 910, w: 820, h: 470, r: 44 },
+  s2: { x: 540, y: 925, w: 720, h: 540, r: 40 },
+  s3: { x: 540, y: 900, w: 560, h: 520, r: 40 },
+  s4: { x: 540, y: 915, w: 640, h: 500, r: 28 },
+  s5: { x: 540, y: 920, w: 300, h: 490, r: 36 },
+  s6: { x: 540, y: 925, w: 520, h: 510, r: 40 },
+  s7: { x: 540, y: 950, w: 620, h: 510, r: 22 },
+};
+const ORDER = ["note", "s1", "s2", "s3", "s4", "s5", "s6", "s7"];
+const MORPH = 0.42;
+
+const Card: React.FC<{ t: number; s: Sec; children: React.ReactNode; dx?: number; dy?: number; scale?: number }> = ({ t, s, children, dx = 0, dy = 0, scale = 1 }) => {
+  const to = RECT[s.id];
+  const from = RECT[ORDER[ORDER.indexOf(s.id) - 1]];
+  const p = easeOut((t - s.at) / MORPH);
+  const r: Rect = { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p), w: lerp(from.w, to.w, p), h: lerp(from.h, to.h, p), r: lerp(from.r, to.r, p) };
+  const c = ease((t - s.at - MORPH * 0.6) / 0.25);
+  return (
+    <div style={{ position: "absolute", left: r.x - r.w / 2 + dx, top: r.y - r.h / 2 + dy, width: r.w, height: r.h, borderRadius: r.r, background: C.white, boxShadow: "0 40px 80px rgba(0,0,0,0.22), 0 6px 18px rgba(0,0,0,0.10)", overflow: "hidden", transform: `scale(${scale})` }}>
+      <div style={{ position: "absolute", inset: 0, opacity: c }}>{children}</div>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ scenes */
+const Phone: React.FC<{ w: number; h: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ w, h, children, style }) => (
+  <div style={{ position: "absolute", width: w, height: h, borderRadius: w * 0.16, background: "#0E1110", padding: w * 0.04, boxShadow: "0 50px 100px rgba(0,0,0,0.45), inset 0 0 0 3px #3A403F", ...style }}>
+    <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: w * 0.12, overflow: "hidden", background: C.cream }}>{children}</div>
+  </div>
+);
+
+const Hook: React.FC<{ t: number }> = ({ t }) => {
+  const words: [string, number][] = [["How", 0], ["does", 0.34], ["a", 0.52]];
+  const out = ease((t - T.say) / 0.35);
+  const push = ease((t - T.say) / 0.9);
+  const rise = easeOut(t / 0.9);
+  const pw = lerp(300, 380, push);
+  const ph = lerp(600, 760, push);
+  const cy = lerp(1000, 905, push) + (1 - rise) * 500;
+  const tilt = lerp(-16, 0, ease(t / 2.6));
+  const noteP = pop(t, T.messages, 0.45);
+  return (
+    <>
+      <div style={{ position: "absolute", top: 300, left: 0, right: 0, textAlign: "center", opacity: 1 - out, transform: `translateY(${-60 * out}px)`, filter: `blur(${out * 10}px)` }}>
+        <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 72, color: C.white, display: "flex", gap: 22, justifyContent: "center" }}>
+          {words.map(([w, a]) => <span key={w} style={{ display: "inline-block", ...rv(t, a, 0.25) }}>{w}</span>)}
+        </div>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 148, lineHeight: 1.05, letterSpacing: -4, color: C.yellow, display: "flex", gap: 34, justifyContent: "center" }}>
+          <span style={{ display: "inline-block", ...rv(t, T.brandDeal, 0.28) }}>BRAND</span>
+          <span style={{ display: "inline-block", ...rv(t, 0.88, 0.28) }}>DEAL</span>
+        </div>
+        <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 72, color: C.white, display: "flex", gap: 22, justifyContent: "center" }}>
+          <span style={{ display: "inline-block", ...rv(t, 1.18, 0.25) }}>actually</span>
+          <span style={{ display: "inline-block", ...rv(t, T.work, 0.25) }}>work?</span>
+        </div>
+      </div>
+      <div style={{ position: "absolute", top: 300, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, opacity: t > T.say ? 1 : 0 }}>
+        <div style={rv(t, T.say + 0.05, 0.3)}><Tag bg={C.yellow} fg={C.ink}>EXAMPLE</Tag></div>
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 84, color: C.white, ...rv(t, T.skincare, 0.3) }}>A skincare brand</div>
+      </div>
+      <div style={{ position: "absolute", left: 540 - pw / 2, top: cy - ph / 2, width: pw, height: ph, perspective: 1400, opacity: rise, filter: `blur(${(1 - rise) * 12}px)` }}>
+        <Phone w={pw} h={ph} style={{ transform: `rotateY(${tilt}deg) rotateZ(${tilt * 0.25}deg)` }}>
+          <div style={{ position: "absolute", top: ph * 0.05, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: pw * 0.075, color: C.ink }}>Messages</div>
+          {[0, 1, 2, 3].map((k) => (
+            <div key={k} style={{ position: "absolute", left: pw * 0.08, right: pw * 0.08, top: ph * (0.2 + k * 0.15), display: "flex", gap: pw * 0.04, alignItems: "center", opacity: 0.55 }}>
+              <div style={{ width: pw * 0.15, height: pw * 0.15, borderRadius: pw, background: C.line }} />
+              <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}><Bar w="70%" h={12} /><Bar w="45%" h={10} /></div>
+            </div>
+          ))}
+        </Phone>
+      </div>
+      {t >= T.messages && (
+        <div style={{ position: "absolute", left: 540 - 165, top: 640 - 56 + (1 - clamp(noteP)) * -60, width: 330, height: 112, borderRadius: 26, background: C.white, boxShadow: "0 18px 40px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", gap: 14, padding: "0 18px", opacity: clamp(noteP * 2), transform: `scale(${lerp(0.85, 1, noteP)})` }}>
+          <BrandAvatar size={66} />
+          <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+            <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 24, color: C.ink }}>Glow Skin Co.</div>
+            <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 20, color: C.grey, whiteSpace: "nowrap" }}>Loved your reel! Collab?</div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+const Row: React.FC<{ t: number; a: number; label: string; value: string; hl?: boolean }> = ({ t, a, label, value, hl = true }) => {
+  const p = inn(t, a, 0.35);
+  const sweep = easeOut((t - a - 0.05) / 0.45);
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 22, opacity: p, transform: `translateX(${(1 - p) * 60}px)` }}>
+      <Check size={46} p={pop(t, a + 0.1)} />
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ position: "relative", alignSelf: "flex-start", fontFamily: SANS, fontWeight: 600, fontSize: 26, color: C.grey, textTransform: "uppercase", letterSpacing: 2 }}>{label}</div>
+        <div style={{ position: "relative", alignSelf: "flex-start", fontFamily: SANS, fontWeight: 800, fontSize: 42, color: C.ink }}>
+          {hl && <div style={{ position: "absolute", left: -8, right: -8, top: "48%", height: "46%", background: C.yellow, transformOrigin: "left", transform: `scaleX(${sweep})`, borderRadius: 6 }} />}
+          <span style={{ position: "relative" }}>{value}</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const S1: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const vb = pop(t, T.verified, 0.45);
+  return (
+    <Card t={t} s={s}>
+      <div style={{ position: "absolute", left: 44, right: 44, top: 40, display: "flex", gap: 24, alignItems: "center" }}>
+        <BrandAvatar size={110} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 46, color: C.ink }}>Glow Skin Co.</span>
+            <span style={{ display: "inline-block", transform: `scale(${vb})`, opacity: clamp(vb * 3) }}><Verified size={44} /></span>
+          </div>
+          <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 28, color: C.grey }}>Hi! Loved your reel. Open to a paid collab?</div>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 44, right: 44, top: 196, height: 2, background: C.line }} />
+      <div style={{ position: "absolute", left: 56, top: 232, display: "flex", flexDirection: "column", gap: 30 }}>
+        <Row t={t} a={T.verified} label="Account" value="Verified" />
+        <Row t={t} a={T.email} label="Email" value="collabs@company.com" />
+      </div>
+      <div style={{ position: "absolute", right: 30, top: 24, opacity: 0.8 }}><Tag bg={C.cream} fg={C.grey} size={20}>SAMPLE</Tag></div>
+    </Card>
+  );
+};
+
+const S2: React.FC<{ t: number; s: Sec }> = ({ t, s }) => (
+  <Card t={t} s={s}>
+    <div style={{ height: 110, background: C.ink, display: "flex", alignItems: "center", gap: 20, padding: "0 40px" }}>
+      <svg width={46} height={46} viewBox="0 0 46 46"><rect x={8} y={4} width={30} height={38} rx={5} fill={C.yellow} /><path d="M14 16h18M14 23h18M14 30h11" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" /></svg>
+      <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 40, color: C.white, letterSpacing: 2 }}>CAMPAIGN BRIEF</span>
+    </div>
+    <div style={{ position: "absolute", left: 50, top: 150, display: "flex", flexDirection: "column", gap: 34 }}>
+      <Row t={t} a={T.what} label="What they want" value="Morning routine reel" />
+      <Row t={t} a={T.howMany} label="How many posts" value="1 Reel + 2 Stories" />
+      <Row t={t} a={T.byWhen} label="By when" value="Live by 12 Dec" />
+    </div>
+  </Card>
+);
+
+const S3: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const side = ease((t - T.or) / 0.5);
+  const sendP = pop(t, T.sendCard, 0.35);
+  const orP = pop(t, T.or, 0.4);
+  const bub = pop(t, T.budget, 0.45);
+  const typing = on(t, T.budget, T.budget + 0.45);
+  return (
+    <>
+      <Card t={t} s={s} dx={lerp(0, -255, side)} scale={lerp(1, 0.78, side)}>
+        <div style={{ padding: "40px 44px", display: "flex", flexDirection: "column", gap: 26 }}>
+          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 44, color: C.ink }}>Rate card</div>
+          {["Reel", "Story", "Bundle"].map((r) => (
+            <div key={r} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: `2px solid ${C.line}`, paddingBottom: 18 }}>
+              <span style={{ fontFamily: SANS, fontWeight: 600, fontSize: 36, color: C.ink }}>{r}</span>
+              <Bar w={150} h={34} c="#CFC8BA" blur={5} />
+            </div>
+          ))}
+          <div style={{ alignSelf: "flex-start", transform: `scale(${t >= T.sendCard ? lerp(1.15, 1, clamp(sendP)) : 1})` }}>
+            <Tag bg={t >= T.sendCard ? C.yellow : C.ink} fg={t >= T.sendCard ? C.ink : C.white} size={32}>{t >= T.sendCard ? "Sent" : "Send"}</Tag>
+          </div>
+        </div>
+      </Card>
+      {t >= T.or && (
+        <div style={{ position: "absolute", left: 540 - 6 - 52, top: 880 - 52, width: 104, height: 104, borderRadius: 52, background: C.yellow, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 900, fontSize: 40, color: C.ink, transform: `scale(${orP})` }}>OR</div>
+      )}
+      {t >= T.budget && (
+        <div style={{ position: "absolute", left: 615, top: 760, width: 380, transformOrigin: "0% 100%", transform: `scale(${bub})` }}>
+          <div style={{ background: C.white, borderRadius: "36px 36px 36px 8px", padding: "30px 34px", boxShadow: "0 30px 60px rgba(0,0,0,0.3)", fontFamily: SANS, fontWeight: 700, fontSize: 40, lineHeight: 1.2, color: C.ink, minHeight: 80 }}>
+            {typing ? (
+              <div style={{ display: "flex", gap: 12, padding: "16px 0" }}>{[0, 1, 2].map((k) => <div key={k} style={{ width: 16, height: 16, borderRadius: 8, background: C.grey, opacity: 0.4 + 0.6 * Math.abs(Math.sin(t * 9 - k)) }} />)}</div>
+            ) : (
+              <span style={rv(t, T.budget + 0.45, 0.25)}>What's your budget for this?</span>
+            )}
+          </div>
+          <div style={{ marginTop: 10, fontFamily: SANS, fontWeight: 600, fontSize: 24, color: "#9CA3A1" }}>You, to the brand</div>
+        </div>
+      )}
+    </>
+  );
+};
+
+const S4: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const sweep = easeOut((t - T.usage) / 0.55);
+  const c1 = pop(t, T.where, 0.42);
+  const c2 = pop(t, T.howLong, 0.42);
+  return (
+    <>
+      <Card t={t} s={s}>
+        <div style={{ padding: "36px 50px", display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 38, color: C.ink, letterSpacing: 3 }}>AGREEMENT</div>
+          <Bar w="92%" /><Bar w="80%" /><Bar w="86%" />
+          <div style={{ position: "relative", alignSelf: "flex-start", margin: "6px 0" }}>
+            <div style={{ position: "absolute", left: -12, right: -12, top: 2, bottom: 2, background: C.yellow, transformOrigin: "left", transform: `scaleX(${sweep})`, borderRadius: 8 }} />
+            <span style={{ position: "relative", fontFamily: SANS, fontWeight: 800, fontSize: 46, color: C.ink }}>4. Usage rights</span>
+          </div>
+          <Bar w="88%" /><Bar w="70%" /><Bar w="82%" />
+          <div style={{ marginTop: 18, display: "flex", alignItems: "flex-end", gap: 20 }}>
+            <div style={{ width: 230, borderBottom: `3px solid ${C.ink}`, height: 40 }} />
+            <span style={{ fontFamily: SANS, fontWeight: 600, fontSize: 22, color: C.grey }}>Signature</span>
+          </div>
+        </div>
+      </Card>
+      {t >= T.where && (
+        <div style={{ position: "absolute", left: 110, top: 1120, transform: `scale(${c1}) rotate(-3deg)`, transformOrigin: "50% 50%" }}>
+          <Tag bg={C.ink} fg={C.yellow} size={36}>
+            <svg width={36} height={36} viewBox="0 0 36 36"><path d="M18 33 C10 23 6 17 6 12 a12 12 0 0 1 24 0 c0 5 -4 11 -12 21Z" fill={C.yellow} /><circle cx={18} cy={12} r={4.5} fill={C.ink} /></svg>
+            Where: Feed, Ads
+          </Tag>
+        </div>
+      )}
+      {t >= T.howLong && (
+        <div style={{ position: "absolute", left: 610, top: 1120, transform: `scale(${c2}) rotate(3deg)` }}>
+          <Tag bg={C.ink} fg={C.yellow} size={36}>
+            <svg width={36} height={36} viewBox="0 0 36 36"><rect x={4} y={7} width={28} height={25} rx={5} fill={C.yellow} /><rect x={4} y={7} width={28} height={8} rx={3} fill="#C9A92B" /><path d="M11 3v8M25 3v8" stroke={C.yellow} strokeWidth={3.5} strokeLinecap="round" /></svg>
+            How long?
+          </Tag>
+        </div>
+      )}
+    </>
+  );
+};
+
+const S5: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const brand = pop(t, T.send - 0.15, 0.4);
+  const fly = ease((t - T.send) / 0.75);
+  const stamp = pop(t, T.approve, 0.32);
+  const chip = pop(t, T.edits, 0.4);
+  const roll = clamp((t - T.editsWord + 0.2) / 0.3);
+  // paper plane path from the draft to the brand
+  const px = lerp(640, 875, fly);
+  const py = lerp(860, 740, fly) - Math.sin(Math.PI * fly) * 70;
+  return (
+    <>
+      <Card t={t} s={s}>
+        <div style={{ position: "absolute", inset: 14, borderRadius: 26, background: "linear-gradient(170deg, #FFE98F 0%, #F9D84A 45%, #E7B92B 100%)", overflow: "hidden" }}>
+          <svg width="100%" height="100%" viewBox="0 0 270 460" style={{ position: "absolute" }}>
+            <rect x={95} y={150} width={80} height={160} rx={22} fill="#FFFFFF" opacity={0.9} />
+            <rect x={107} y={122} width={56} height={40} rx={10} fill="#1E7F4C" />
+            <circle cx={135} cy={385} r={32} fill="rgba(25,29,27,0.75)" />
+            <path d="M126 369 L150 385 L126 401 Z" fill="#fff" />
+          </svg>
+          <div style={{ position: "absolute", top: 18, left: 18 }}><Tag bg="rgba(25,29,27,0.8)" fg="#fff" size={22}>Draft 1</Tag></div>
+        </div>
+        {t >= T.approve && (
+          <div style={{ position: "absolute", left: 10, right: 10, top: 190, display: "flex", justifyContent: "center", transform: `scale(${lerp(1.8, 1, clamp(stamp))}) rotate(-12deg)`, opacity: clamp(stamp * 3) }}>
+            <div style={{ border: `7px solid ${C.green}`, color: C.green, background: "rgba(255,255,255,0.92)", borderRadius: 18, padding: "8px 18px", fontFamily: SANS, fontWeight: 900, fontSize: 46, letterSpacing: 3 }}>APPROVED</div>
+          </div>
+        )}
+      </Card>
+      {t >= T.send - 0.15 && (
+        <div style={{ position: "absolute", left: 875 - 60, top: 700 - 60, transform: `scale(${brand})`, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+          <BrandAvatar size={120} />
+          <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 24, color: C.ink }}>Brand</span>
+        </div>
+      )}
+      {on(t, T.send, T.send + 0.8) && (
+        <svg width={70} height={70} viewBox="0 0 40 40" style={{ position: "absolute", left: px - 35, top: py - 35, transform: `rotate(${lerp(-20, 10, fly)}deg)`, opacity: 1 - ease((fly - 0.85) / 0.15) }}>
+          <path d="M3 19 L37 4 L27 36 L19 24 Z" fill={C.ink} /><path d="M19 24 L37 4" stroke={C.cream} strokeWidth={2} />
+        </svg>
+      )}
+      {t >= T.edits && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1128, display: "flex", justifyContent: "center", transform: `scale(${chip})` }}>
+          <Tag bg={C.ink} fg={C.white} size={38}>
+            Edits included:
+            <span style={{ display: "inline-block", width: 40, height: 50, overflow: "hidden", color: C.yellow, position: "relative" }}>
+              <span style={{ position: "absolute", left: 6, top: lerp(0, -50, roll) }}>?</span>
+              <span style={{ position: "absolute", left: 6, top: lerp(50, 0, roll) }}>2</span>
+            </span>
+          </Tag>
+        </div>
+      )}
+    </>
+  );
+};
+
+const S6: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const live = pop(t, T.live, 0.4);
+  const shot = t - T.screenshot;
+  const corners = easeOut(shot / 0.3);
+  const ins = inn(t, T.screenshot + 0.1, 0.4);
+  const days = Math.min(7, Math.max(1, Math.floor(1 + ((t - T.seven + 0.5) / 0.55) * 6)));
+  const dayP = pop(t, T.seven - 0.5, 0.4);
+  const flash = shot > 0 && shot < 0.12 ? 0.3 : 0;
+  return (
+    <>
+      <Card t={t} s={s}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "24px 28px" }}>
+          <div style={{ width: 64, height: 64, borderRadius: 32, background: "linear-gradient(140deg, #FFD9A8, #F59BB5)" }} />
+          <div style={{ flex: 1, fontFamily: SANS, fontWeight: 800, fontSize: 30, color: C.ink }}>you</div>
+          {t >= T.live && (
+            <div style={{ transform: `scale(${live})` }}>
+              <Tag bg={C.red} fg="#fff" size={26}><span style={{ width: 14, height: 14, borderRadius: 7, background: "#fff", opacity: 0.5 + 0.5 * Math.abs(Math.sin(t * 4)) }} />LIVE</Tag>
+            </div>
+          )}
+        </div>
+        <div style={{ margin: "0 28px", height: 280, borderRadius: 24, background: "linear-gradient(170deg, #FFE98F, #F2C94C)", position: "relative", overflow: "hidden" }}>
+          <svg width="100%" height="100%" viewBox="0 0 464 280" style={{ position: "absolute" }}>
+            <rect x={192} y={80} width={80} height={160} rx={22} fill="#fff" opacity={0.92} />
+            <rect x={204} y={52} width={56} height={40} rx={10} fill="#1E7F4C" />
+          </svg>
+        </div>
+        <div style={{ display: "flex", gap: 26, padding: "24px 30px" }}>
+          <svg width={44} height={44} viewBox="0 0 24 24"><path d="M12 21 C5 15 2 12 2 8 a5 5 0 0 1 10 -1 a5 5 0 0 1 10 1 c0 4 -3 7 -10 13Z" fill="none" stroke={C.ink} strokeWidth={2} /></svg>
+          <svg width={44} height={44} viewBox="0 0 24 24"><path d="M4 4 h16 v12 h-9 l-5 4 v-4 h-2 Z" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" /></svg>
+          <svg width={44} height={44} viewBox="0 0 24 24"><path d="M3 11 L21 3 L14 21 L11 13 Z" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" /></svg>
+        </div>
+      </Card>
+      {t >= T.screenshot && (
+        <>
+          <div style={{ position: "absolute", left: 300, top: 880, width: 480, height: 300, borderRadius: 30, background: C.white, boxShadow: "0 30px 70px rgba(0,0,0,0.4)", padding: "26px 32px", opacity: ins, transform: `translateY(${(1 - ins) * 120}px) rotate(3deg)` }}>
+            <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 32, color: C.ink, marginBottom: 20 }}>Insights</div>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: 26, height: 170 }}>
+              {[0.45, 0.7, 0.55, 0.9, 0.65].map((v, k) => (
+                <div key={k} style={{ flex: 1, height: `${v * 100 * easeOut((t - T.screenshot - 0.2 - k * 0.06) / 0.5)}%`, background: k === 3 ? C.yellow : "#D9D3C6", borderRadius: 10 }} />
+              ))}
+            </div>
+          </div>
+          {[0, 1, 2, 3].map((k) => {
+            const sx = k % 2 ? 1 : -1;
+            const sy = k > 1 ? 1 : -1;
+            const off = lerp(140, 0, corners);
+            const cx = 540 + sx * (270 + off);
+            const cy = 1030 + sy * (190 + off);
+            return <div key={k} style={{ position: "absolute", left: cx - 40, top: cy - 40, width: 80, height: 80, borderTop: sy < 0 ? `8px solid ${C.yellow}` : undefined, borderBottom: sy > 0 ? `8px solid ${C.yellow}` : undefined, borderLeft: sx < 0 ? `8px solid ${C.yellow}` : undefined, borderRight: sx > 0 ? `8px solid ${C.yellow}` : undefined, opacity: corners * (1 - ease((shot - 1.2) / 0.3)) }} />;
+          })}
+        </>
+      )}
+      {t >= T.seven - 0.5 && (
+        <div style={{ position: "absolute", left: 790, top: 615, transform: `scale(${dayP}) rotate(4deg)` }}>
+          <div style={{ width: 200, borderRadius: 26, overflow: "hidden", background: C.white, boxShadow: "0 24px 50px rgba(0,0,0,0.35)", textAlign: "center" }}>
+            <div style={{ background: C.red, color: "#fff", fontFamily: SANS, fontWeight: 800, fontSize: 28, padding: "8px 0" }}>DAY</div>
+            <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 104, color: C.ink, lineHeight: 1.15 }}>{days}</div>
+          </div>
+        </div>
+      )}
+      <AbsoluteFill style={{ background: "#fff", opacity: flash, pointerEvents: "none" }} />
+    </>
+  );
+};
+
+const S7: React.FC<{ t: number; s: Sec }> = ({ t, s }) => {
+  const print = easeOut((t - s.at) / 0.9);
+  const sig = clamp((t - T.writing + 0.1) / 0.7);
+  return (
+    <>
+      <div style={{ position: "absolute", left: 540 - 380, top: 664, width: 760, height: 44, borderRadius: 22, background: C.ink, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", zIndex: 2 }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 686, height: 560, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: -686, height: 1920, transform: `translateY(${lerp(-520, 0, print)}px)` }}>
+          <Card t={t} s={s}>
+            <div style={{ padding: "32px 48px 0", display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 52, color: C.ink, letterSpacing: 2 }}>INVOICE</span>
+                <Tag bg={C.cream} fg={C.grey} size={20}>SAMPLE</Tag>
+              </div>
+              <Row t={t} a={T.dealName} label="Deal name" value="Glow Skin Co. x You" />
+              <Row t={t} a={T.deliverables} label="Deliverables" value="1 Reel + 2 Stories" />
+              <Row t={t} a={T.paymentDate} label="Payment date" value="Pay by 15 Jan" />
+              <svg width={260} height={56} viewBox="0 0 300 70" style={{ marginLeft: 60, marginTop: -8 }}>
+                <path d="M6 50 C30 10 46 12 40 40 C36 60 60 52 74 30 C84 14 92 22 88 40 C86 52 104 46 118 34 C132 22 140 30 150 42 C166 56 190 30 214 34 C236 38 256 46 292 28" fill="none" stroke={C.ink} strokeWidth={4.5} strokeLinecap="round" strokeDasharray={520} strokeDashoffset={520 * (1 - sig)} />
+              </svg>
+            </div>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+};
+
+const RECAP = [
+  { w: "DM", bg: C.yellow, fg: C.ink },
+  { w: "BRIEF", bg: C.cream, fg: C.ink },
+  { w: "RATE", bg: C.ink2, fg: C.yellow },
+  { w: "CONTRACT", bg: C.yellow, fg: C.ink },
+  { w: "DRAFT", bg: C.cream, fg: C.ink },
+  { w: "LIVE", bg: C.ink2, fg: C.yellow },
+  { w: "INVOICE", bg: C.yellow, fg: C.ink },
+];
+const Recap: React.FC<{ t: number }> = ({ t }) => {
+  const settle = ease((t - T.thatsBrandDeal) / 0.6);
+  const title = T.thatsBrandDeal;
+  return (
+    <>
+      <div style={{ position: "absolute", top: 300, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 90, lineHeight: 1.05, letterSpacing: -3, color: C.white }}>
+        <span style={{ display: "inline-block", ...rv(t, title, 0.3) }}>That's a </span>
+        <span style={{ display: "inline-block", color: C.yellow, ...rv(t, T.brandDealWord, 0.3) }}>&nbsp;brand deal.</span>
+      </div>
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: `translateY(${lerp(0, 150, settle)}px) scale(${lerp(1, 0.8, settle)})`, transformOrigin: "540px 780px" }}>
+        {RECAP.map((r, k) => {
+          const a = T.recapWords[k];
+          const p = easeOut((t - a) / 0.32);
+          const lit = t >= a && (k === 6 ? t < T.thatsBrandDeal : t < T.recapWords[k + 1]);
+          const dir = k % 2 ? 1 : -1;
+          const y = 360 + k * 122;
+          return (
+            <div key={k} style={{ position: "absolute", left: 70, top: y, width: 940, height: 108, borderRadius: 20, background: r.bg, boxShadow: "0 16px 36px rgba(0,0,0,0.35)", display: "flex", alignItems: "center", gap: 28, padding: "0 36px", opacity: clamp(p * 2), transform: `translateX(${(1 - p) * dir * 1100}px) rotate(-6deg) scale(${lit ? 1.06 : 1})`, outline: lit ? `5px solid ${C.white}` : "none" }}>
+              <span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 44, color: r.fg, opacity: 0.55, width: 50 }}>{k + 1}</span>
+              <span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 64, color: r.fg, letterSpacing: 1 }}>{r.w}</span>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+};
+
+const STEPS = ["DM", "Brief", "Rate", "Contract", "Draft", "Live", "Invoice"];
+const DealDock: React.FC<{ t: number }> = ({ t }) => {
+  const rise = easeOut((t - T.dd) / 0.6);
+  const out = ease((t - T.sting) / 0.35);
+  const pw = 400;
+  const ph = 640;
+  return (
+    <>
+      <div style={{ position: "absolute", top: 296, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: 1 - out }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, ...rv(t, T.ddName, 0.3) }}>
+          <Logo size={92} />
+          <span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 92, color: C.ink, letterSpacing: -2 }}>DealDock</span>
+        </div>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 64, color: "#5A5F5D", display: "flex", gap: 16 }}>
+          <span style={rv(t, T.firstDm - 0.3)}>first DM</span>
+          <span style={rv(t, T.finalRecord - 0.5)}>to final record</span>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 540 - pw / 2, top: 560 + (1 - rise) * 600, width: pw, height: ph, opacity: rise * (1 - out), transform: `scale(${lerp(1, 0.2, out)})` }}>
+        <Phone w={pw} h={ph}>
+          <div style={{ height: 92, background: C.ink, display: "flex", alignItems: "center", gap: 12, padding: "0 22px" }}>
+            <Logo size={50} />
+            <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28, color: C.white }}>Deals</span>
+          </div>
+          <div style={{ margin: 18, background: C.white, borderRadius: 22, padding: "18px 20px", boxShadow: "0 6px 18px rgba(0,0,0,0.08)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
+              <BrandAvatar size={48} />
+              <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 24, color: C.ink }}>Glow Skin Co.</span>
+            </div>
+            {STEPS.map((st, k) => {
+              const a = lerp(T.dd + 0.5, T.finalRecord, k / 6);
+              const done = t >= a;
+              const hot = (k === 0 && on(t, T.firstDm, T.firstDm + 0.8)) || (k === 6 && t >= T.finalRecord);
+              return (
+                <div key={st} style={{ display: "flex", alignItems: "center", gap: 14, height: 50, position: "relative" }}>
+                  {k < 6 && <div style={{ position: "absolute", left: 13, top: 34, width: 4, height: 34, background: t >= lerp(T.dd + 0.5, T.finalRecord, (k + 1) / 6) ? C.ink : C.line }} />}
+                  <div style={{ width: 30, height: 30, borderRadius: 15, background: done ? C.ink : C.white, border: `4px solid ${done ? C.ink : C.line}`, transform: `scale(${done ? pop(t, a, 0.3) : 1})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    {done && <div style={{ width: 10, height: 10, borderRadius: 5, background: C.yellow }} />}
+                  </div>
+                  <span style={{ fontFamily: SANS, fontWeight: hot ? 800 : 600, fontSize: 25, color: done ? C.ink : C.grey, background: hot ? C.yellow : "transparent", padding: "2px 10px", borderRadius: 8 }}>{st}</span>
+                  {k === 6 && t >= T.finalRecord && (
+                    <span style={{ marginLeft: "auto", transform: `scale(${pop(t, T.finalRecord)})` }}><Tag bg={C.green} fg="#fff" size={18}>Recorded</Tag></span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Phone>
+      </div>
+      <div style={{ position: "absolute", top: 1218, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 600, fontSize: 24, color: C.grey, opacity: rise * (1 - out) }}>Product preview, sample data</div>
+    </>
+  );
+};
+
+/** R3 style sting: a dot bounces, each bounce flips the colour and adds a word, then it becomes the logo. */
+const Sting: React.FC<{ t: number }> = ({ t }) => {
+  const lt = t - T.sting;
+  const b1 = 0.45;
+  const b2 = 0.9;
+  const grow = 1.35;
+  const bg = lt < b1 ? C.ink : lt < b2 ? C.yellow : lt < grow ? C.ink : C.yellow;
+  // dot height: falls in, bounces twice
+  let y = 960;
+  if (lt < b1) y = lerp(300, 960, Math.pow(clamp(lt / b1), 2));
+  else if (lt < b2) y = 960 - 260 * (1 - Math.pow((lt - b1) / ((b2 - b1) / 2) - 1, 2));
+  else if (lt < grow) y = 960 - 160 * (1 - Math.pow((lt - b2) / ((grow - b2) / 2) - 1, 2));
+  const squash = (lt > b1 - 0.04 && lt < b1 + 0.06) || (lt > b2 - 0.04 && lt < b2 + 0.06) ? 1.35 : 1;
+  const g = pop(t, T.sting + grow, 0.5);
+  const word = pop(t, T.sting + grow + 0.25, 0.4);
+  const wipe = easeOut((lt - grow) / 0.45);
+  return (
+    <AbsoluteFill style={{ background: bg }}>
+      {lt >= grow && <div style={{ position: "absolute", left: 540 - 1400 * wipe, top: 960 - 1400 * wipe, width: 2800 * wipe, height: 2800 * wipe, borderRadius: "50%", background: C.cream }} />}
+      {lt < grow && (
+        <div style={{ position: "absolute", left: 540 - 46 * squash, top: y - 46 / squash - 46, width: 92 * squash, height: 92 / squash, borderRadius: 46, background: lt < b1 ? C.yellow : lt < b2 ? C.ink : C.yellow }} />
+      )}
+      {lt >= b1 && lt < grow && (
+        <div style={{ position: "absolute", top: 1010, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 96, color: lt < b2 ? C.ink : C.yellow, letterSpacing: -2 }}>
+          {lt < b2 ? "Every deal." : "In view."}
+        </div>
+      )}
+      {lt >= grow && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
+          <div style={{ transform: `scale(${g})` }}><Logo size={300} /></div>
+          <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 112, color: C.ink, letterSpacing: -3, opacity: clamp(word * 2), transform: `translateY(${(1 - word) * 30}px)` }}>DealDock</div>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------------ audio */
+const speaking = (t: number) => SPEECH.some(([a, b]) => t >= a - 0.05 && t <= b + 0.1);
+type Fx = [number, string, number];
+const SFX: Fx[] = [
+  [0.0, "sfx/swoosh-quick.mp3", 0.35],
+  [T.messages, "sfx/chime.wav", 0.4],
+  [T.verified, "sfx/click.wav", 0.55],
+  [T.s2, "sfx/transition-soft.mp3", 0.3],
+  [T.sendCard, "sfx/whoosh-fast.mp3", 0.3],
+  [T.usage, "sfx/swoosh-quick.mp3", 0.3],
+  [T.approve, "sfx/impact-cine.mp3", 0.28],
+  [T.screenshot, "sfx/click-camera.mp3", 0.5],
+  [T.s7 + 0.05, "sfx/transition-soft.mp3", 0.3],
+  [T.recap, "sfx/whoosh.wav", 0.3],
+  [T.finalRecord, "sfx/chime.wav", 0.4],
+  [T.sting, "sfx/transition-snap.mp3", 0.4],
+  [T.sting + 1.35, "sfx/chime.wav", 0.45],
+];
+
+/* ------------------------------------------------------------------ main */
+const Reel: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const i = secAt(t);
+  const s = SECS[i];
+  const th = THEME[s.bg];
+  const settle = easeOut((t - s.at) / 0.45);
+  const drift = ease((t - s.at) / (secEnd(i) - s.at));
+  const cam = s.id === "sting" ? 1 : lerp(1.05, 1, settle) + drift * 0.025;
+  return (
+    <AbsoluteFill style={{ background: th.bg, fontFamily: SANS }}>
+      <Audio src={A("voice.mp3")} />
+      <Audio src={A("music-tonight.mp3")} volume={(f) => { const tt = f / FPS; const base = speaking(tt) ? 0.055 : 0.11; const fade = 1 - ease((tt - (T.end - 0.8)) / 0.8); return base * fade * ease(tt / 0.4 + 0.3); }} />
+      {SFX.map(([at, f, v], k) => (
+        <SequenceAudio key={k} at={at} src={A(f)} vol={v * (speaking(at + 0.05) ? 0.75 : 1)} />
+      ))}
+      {s.id !== "sting" && (
+        <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+          <BgWord t={t} s={s} i={i} />
+          {s.id === "hook" && <Hook t={t} />}
+          {s.step && <StepHeader t={t} s={s} />}
+          {s.id === "s1" && <S1 t={t} s={s} />}
+          {s.id === "s2" && <S2 t={t} s={s} />}
+          {s.id === "s3" && <S3 t={t} s={s} />}
+          {s.id === "s4" && <S4 t={t} s={s} />}
+          {s.id === "s5" && <S5 t={t} s={s} />}
+          {s.id === "s6" && <S6 t={t} s={s} />}
+          {s.id === "s7" && <S7 t={t} s={s} />}
+          {s.step && <Progress t={t} s={s} />}
+          {s.id === "recap" && <Recap t={t} />}
+          {s.id === "dd" && <DealDock t={t} />}
+        </AbsoluteFill>
+      )}
+      {s.id === "sting" && <Sting t={t} />}
+      <AbsoluteFill style={{ pointerEvents: "none", background: `radial-gradient(circle at 50% 45%, transparent 55%, ${th.fg === C.white ? "rgba(0,0,0,0.35)" : "rgba(25,29,27,0.10)"} 100%)` }} />
+    </AbsoluteFill>
+  );
+};
+
+const SequenceAudio: React.FC<{ at: number; src: string; vol: number }> = ({ at, src, vol }) => (
+  <Sequence from={Math.round(at * FPS)} durationInFrames={FPS * 4} layout="none">
+    <Audio src={src} volume={vol} />
+  </Sequence>
+);
+
+export const HowABrandDealWorksComposition: React.FC = () => (
+  <Composition id="DealDockHowABrandDealWorks" component={Reel} durationInFrames={Math.round(T.end * FPS)} fps={FPS} width={W} height={H} />
+);

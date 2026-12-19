@@ -1,0 +1,40 @@
+{
+  "id": "6eca4d2a73474a19956e3dba96490634",
+  "kind": "revision",
+  "piece": "2026-12-08_3-questions-before-yes-v2",
+  "details": {
+    "requests": [
+      "Change the colours"
+    ]
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-11T22:03:09",
+  "status": "delivered",
+  "resume_warning": true,
+  "chat_busy": true,
+  "building_version": "2026-12-08_3-questions-before-yes-v3",
+  "started_at": "2026-12-12T18:05:30.6396340+05:30",
+  "delivered_piece": "2026-12-08_3-questions-before-yes-v3",
+  "delivery": {
+    "piece": "2026-12-08_3-questions-before-yes-v3",
+    "kind": "post",
+    "card_message_id": 821,
+    "url": "https://t.me/c/5915224441/2/821",
+    "album_message_ids": [
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829
+    ],
+    "status": "awaiting owner approval"
+  },
+  "completed_at": "2026-12-12T18:13:02.838501+05:30",
+  "addresses": [
+    "Change the colours"
+  ],
+  "approval": "awaiting owner approval; not published"
+}

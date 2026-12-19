@@ -1,0 +1,4 @@
+User request (21 Nov 2026): "can you make me a 10s video with this character using eleven lab api the character is speaking something" then "do it 5s".
+Deliverable: a 5-second vertical video of Dock (the DealDock mascot, src/characters) speaking one line with an ElevenLabs voice.
+Creative choices (made by Claude, per workspace rules): line "Hi, I'm Dock! Let's find the messages that actually matter."; voice ElevenLabs premade "Jessica - Playful, Bright, Warm"; Dock glides in, waves while talking, ends on a wink.
+Licence note: generated on the default ElevenLabs account, Free tier on 21 Nov 2026, so the voice is not licensed for commercial publication. Regenerate on a paid account before posting.

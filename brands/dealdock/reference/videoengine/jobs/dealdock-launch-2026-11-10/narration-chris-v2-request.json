@@ -1,0 +1,12 @@
+{
+  "modelId": "eleven_v4",
+  "voiceId": "iP95p4xoKVk53GoZ742B",
+  "text": "[relaxed, confident, conversational] Your next customer might already be in your DMs.\nSomewhere between, love this, what's the price, and, I'll reply later.\n[lightly amused] Good enquiries. Terrible hiding spots.\n[confident] Meet Deal Dock.",
+  "voiceSettings": {
+    "speed": 1.0,
+    "stability": 0.5,
+    "style": 0,
+    "use_speaker_boost": false,
+    "similarity_boost": 0.75
+  }
+}

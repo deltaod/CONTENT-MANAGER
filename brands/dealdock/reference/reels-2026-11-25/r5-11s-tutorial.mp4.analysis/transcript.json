@@ -1,0 +1,157 @@
+{
+  "model": "faster-whisper small",
+  "language": "en",
+  "languageProbability": 0.987,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.32,
+      "text": "Editing is like storytelling.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.54,
+          "word": "Editing"
+        },
+        {
+          "start": 0.54,
+          "end": 0.74,
+          "word": "is"
+        },
+        {
+          "start": 0.74,
+          "end": 0.88,
+          "word": "like"
+        },
+        {
+          "start": 0.88,
+          "end": 1.32,
+          "word": "storytelling."
+        }
+      ]
+    },
+    {
+      "start": 2.54,
+      "end": 4.22,
+      "text": "Every cut is a decision.",
+      "words": [
+        {
+          "start": 2.54,
+          "end": 2.76,
+          "word": "Every"
+        },
+        {
+          "start": 2.76,
+          "end": 3.08,
+          "word": "cut"
+        },
+        {
+          "start": 3.08,
+          "end": 3.78,
+          "word": "is"
+        },
+        {
+          "start": 3.78,
+          "end": 3.9,
+          "word": "a"
+        },
+        {
+          "start": 3.9,
+          "end": 4.22,
+          "word": "decision."
+        }
+      ]
+    },
+    {
+      "start": 4.92,
+      "end": 6.68,
+      "text": "Every frame tells a story.",
+      "words": [
+        {
+          "start": 4.92,
+          "end": 5.12,
+          "word": "Every"
+        },
+        {
+          "start": 5.12,
+          "end": 5.54,
+          "word": "frame"
+        },
+        {
+          "start": 5.54,
+          "end": 6.18,
+          "word": "tells"
+        },
+        {
+          "start": 6.18,
+          "end": 6.34,
+          "word": "a"
+        },
+        {
+          "start": 6.34,
+          "end": 6.68,
+          "word": "story."
+        }
+      ]
+    },
+    {
+      "start": 7.56,
+      "end": 8.82,
+      "text": "Editing is more than a skill.",
+      "words": [
+        {
+          "start": 7.56,
+          "end": 7.88,
+          "word": "Editing"
+        },
+        {
+          "start": 7.88,
+          "end": 8.12,
+          "word": "is"
+        },
+        {
+          "start": 8.12,
+          "end": 8.3,
+          "word": "more"
+        },
+        {
+          "start": 8.3,
+          "end": 8.48,
+          "word": "than"
+        },
+        {
+          "start": 8.48,
+          "end": 8.58,
+          "word": "a"
+        },
+        {
+          "start": 8.58,
+          "end": 8.82,
+          "word": "skill."
+        }
+      ]
+    },
+    {
+      "start": 9.48,
+      "end": 9.88,
+      "text": "It's a feeling.",
+      "words": [
+        {
+          "start": 9.48,
+          "end": 9.56,
+          "word": "It's"
+        },
+        {
+          "start": 9.56,
+          "end": 9.62,
+          "word": "a"
+        },
+        {
+          "start": 9.62,
+          "end": 9.88,
+          "word": "feeling."
+        }
+      ]
+    }
+  ]
+}

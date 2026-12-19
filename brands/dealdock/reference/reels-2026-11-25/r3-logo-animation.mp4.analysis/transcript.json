@@ -1,0 +1,6 @@
+{
+  "model": "faster-whisper small",
+  "language": "en",
+  "languageProbability": 0.333,
+  "segments": []
+}

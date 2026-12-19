@@ -1,0 +1,225 @@
+{
+  "slug": "dealdock",
+  "name": "DealDock",
+  "aliases": [
+    "dealdock",
+    "deal dock",
+    "manta scout",
+    "manta",
+    "dock"
+  ],
+  "industry": "App that keeps promising DM enquiries in view, drafts replies the owner approves, and records confirmed sales",
+  "location": "",
+  "status": "active",
+  "relationship": "Own business. A separate brand from Get Web Digital and Get5Star. Do not mix brands unless asked.",
+  "contact": {
+    "website": "Not recorded",
+    "instagram": "@dealdock.io"
+  },
+  "brand": {
+    "logo": "brand/logo/dealdock-logo.svg",
+    "logoPreview": "brand/logo/dealdock-logo-preview.png",
+    "palette": {
+      "ink": "#191D1B",
+      "orange": "#FF7A1A",
+      "white": "#FFFFFF",
+      "mascotPurple": "approx #5B2DA8",
+      "mascotCream": "approx #F1E6D8"
+    },
+    "tone": "Friendly, clever, a little funny. Faceless and brand led.",
+    "character": {
+      "name": "Manta Scout (internal name Dock)",
+      "art": "brand/characters/manta-scout/manta_scout_dealdock.png",
+      "svg": "brand/characters/manta-scout/manta_scout_dealdock.svg",
+      "description": "Plush purple manta ray with ear fins, cream face and belly, wide wings, two stubby legs, cream aviator goggles with lavender lenses, cheeky wink. PNG has a transparent background.",
+      "puppetCode": "reference/videoengine/dock-character-code/ (DockPuppet.tsx animates the real artwork: blink, talk, wink, expressions, body gestures)"
+    }
+  },
+  "voice": {
+    "launch": "ElevenLabs Eric v2, approved 10 Nov 2026. Keep it as one continuous recording.",
+    "character": "ElevenLabs Jessica (cute, playful) used for the Exposure episode on a Free tier account, so not cleared for commercial posting"
+  },
+  "productTruth": "DealDock finds promising customer conversations in the DMs, keeps them in view, drafts a reply the owner can edit, and the owner approves every send. When a sale is confirmed it keeps a clear record.",
+  "rules": [
+    "The character is never named on screen or in the voiceover.",
+    "Use the actual DealDock logo and the supplied Manta Scout artwork. Do not redraw the character differently.",
+    "Faceless and brand led. No founder identity or voice clone.",
+    "Product UI is shown as sample data or product preview and labelled that way.",
+    "No money amounts or prices unless the user asks.",
+    "Let the full continuous voice recording and its word timings drive the edit. Never split or speed change the narration to fit visuals.",
+    "Spoken examples appear one by one, in spoken order, when they are said.",
+    "Scene specific recorded SFX at the actual visual event, narration above effects and music."
+  ],
+  "runtimeAssets": "video-assets/<video-slug>/",
+  "videos": [
+    {
+      "slug": "views-dont-pay-bills",
+      "name": "Views dont pay bills",
+      "status": "archived: pre-pipeline (made before 26 Nov 2026; not used). Was: script v2 written, not produced",
+      "currentVersion": "v1",
+      "folder": "videos/views-dont-pay-bills",
+      "source": "",
+      "composition": "",
+      "runtimeAssets": "video-assets/views-dont-pay-bills/",
+      "latestExport": "",
+      "userFolder": "VIDEO/DealDock/_Archive/Views dont pay bills"
+    },
+    {
+      "slug": "brand-deal-reply",
+      "name": "Brand deal reply (3 questions + follow up)",
+      "status": "posted 2026-11-23 on Instagram (https://www.instagram.com/reels/DgE2QDKtMDe/); pre-pipeline baseline; Insights read 26 Nov.",
+      "englishExport": "videos/brand-deal-reply/exports/DealDock-Brand-Deal-Reply-EN-v2.mp4",
+      "englishComposition": "DealDockBrandDealReplyEN (edit content-en.ts)",
+      "currentVersion": "v1",
+      "folder": "videos/brand-deal-reply",
+      "source": "videos/brand-deal-reply/BrandDealReply.tsx (edit content.ts)",
+      "composition": "DealDockBrandDealReply",
+      "runtimeAssets": "video-assets/brand-deal-reply/",
+      "latestExport": "videos/brand-deal-reply/exports/DealDock-Brand-Deal-Reply-v3.mp4",
+      "userFolder": "VIDEO/DealDock/Brand deal reply (3 questions + follow up)",
+      "postedLink": "https://www.instagram.com/reels/DgE2QDKtMDe/"
+    },
+    {
+      "slug": "meet-dealdock-carousel",
+      "name": "Meet DealDock carousel",
+      "status": "archived: pre-pipeline (made before 26 Nov 2026; not used). Was: in progress",
+      "currentVersion": "v1",
+      "folder": "videos/meet-dealdock-carousel",
+      "source": "",
+      "composition": "",
+      "runtimeAssets": "video-assets/meet-dealdock-carousel/",
+      "latestExport": "",
+      "userFolder": "VIDEO/DealDock/_Archive/Meet DealDock carousel"
+    },
+    {
+      "slug": "spot-the-deal",
+      "name": "Spot the deal",
+      "status": "archived: pre-pipeline (made before 26 Nov 2026; not used). Was: in progress",
+      "currentVersion": "v1",
+      "folder": "videos/spot-the-deal",
+      "source": "",
+      "composition": "",
+      "runtimeAssets": "video-assets/spot-the-deal/",
+      "latestExport": "",
+      "userFolder": "VIDEO/DealDock/_Archive/Spot the deal"
+    },
+    {
+      "slug": "brand-said-yes",
+      "name": "Brand said yes",
+      "status": "archived: pre-pipeline (made before 26 Nov 2026; not used). Was: in progress",
+      "currentVersion": "v1",
+      "folder": "videos/brand-said-yes",
+      "source": "",
+      "composition": "",
+      "runtimeAssets": "video-assets/brand-said-yes/",
+      "latestExport": "",
+      "userFolder": "VIDEO/DealDock/_Archive/Brand said yes"
+    },
+    {
+      "slug": "brand-not-paying",
+      "name": "Brand not paying",
+      "status": "archived: pre-pipeline (made before 26 Nov 2026; not used). Was: in progress",
+      "currentVersion": "v1",
+      "folder": "videos/brand-not-paying",
+      "source": "",
+      "composition": "",
+      "runtimeAssets": "video-assets/brand-not-paying/",
+      "latestExport": "",
+      "userFolder": "VIDEO/DealDock/_Archive/Brand not paying"
+    },
+    {
+      "slug": "how-a-brand-deal-works",
+      "name": "How a brand deal works",
+      "status": "v6 for review",
+      "currentVersion": "v6",
+      "folder": "videos/how-a-brand-deal-works",
+      "source": "videos/how-a-brand-deal-works/HowABrandDealWorks.tsx",
+      "composition": "DealDockHowABrandDealWorks",
+      "runtimeAssets": "video-assets/how-a-brand-deal-works/",
+      "latestExport": "videos/how-a-brand-deal-works/exports/DealDock-How-A-Brand-Deal-Works-v6.mp4",
+      "userFolder": "VIDEO/DealDock/How a brand deal works"
+    }
+  ],
+  "otherWork": {
+    "earlierProductions": "reference/videoengine/ holds the DealDock launch video plan (dealdock-launch-2026-11-10), the Exposure character episode, a 5 s Dock hello test, and the DealDock Remotion source from the VIDEOENGINE repo. Their media files were not in the repo; originals were on E:/Codex/Projects/."
+  },
+  "content": {
+    "active": true,
+    "markets": [
+      "IN",
+      "US"
+    ],
+    "timezones": [
+      "Asia/Kolkata",
+      "America/New_York"
+    ],
+    "language": "English",
+    "platforms": {
+      "instagram": {
+        "active": true,
+        "handle": "@dealdock.io",
+        "accountType": "brand (professional, free)"
+      },
+      "linkedin": {
+        "active": true,
+        "handle": "company page to create (free; LinkedIn needs a founder's personal account to set it up, but posts go out as the page)",
+        "accountType": "company page"
+      },
+      "x": {
+        "active": true,
+        "handle": "@dealdock_io",
+        "accountType": "brand (free, no Premium)"
+      }
+    },
+    "otherPlatforms": {
+      "threads": "short text versions of X posts"
+    },
+    "sheetId": "1mv7dd5HeUYsPUn1aDGPVd4-_GFQJgmpRT-yJRkgC8RA",
+    "sheetTabs": {
+      "calendar": "Content Calendar",
+      "styles": "Video Styles",
+      "imageStyles": "Image Styles"
+    },
+    "researchVault": "D:/Documents/DeltaResearch/Delta Research/Instagram",
+    "productDocs": "D:/Documents/ChatGPT/DealDock APP/dealdock-app/DealDock_Product_PRD.md",
+    "imageStyleRotation": "94 image styles in the sheet's Image Styles tab, in sheet order; the next one is marked Next up",
+    "styleRotation": "211 styles in the sheet's Video Styles tab, in sheet order; the next one is marked Next up",
+    "mix": {
+      "_note": "8 Dec 2026, from research/reports/Autonomous content system architecture.md. Playbooks: platforms/<p>/playbook.md. Shares add to 100 per platform.",
+      "instagram": {
+        "posts_per_week": "4-5",
+        "formats_share": {"carousel": 50, "reel": 35, "single_image": 15},
+        "main_metric": "sends_per_reach_and_saves_per_reach"
+      },
+      "threads": {
+        "posts_per_week": "7-14",
+        "formats_share": {"short_opinion_or_question": 70, "derived_take": 20, "build_log": 10},
+        "main_metric": "replies_per_post"
+      },
+      "x": {
+        "posts_per_week": "7-21 plus 1 thread",
+        "formats_share": {"news_take": 40, "checklist_or_thread": 25, "build_log": 25, "data_card": 10},
+        "main_metric": "replies_reposts_dm_shares_per_view"
+      },
+      "linkedin": {
+        "posts_per_week": "2-3",
+        "formats_share": {"pdf_carousel": 60, "text_post": 30, "company_news": 10},
+        "main_metric": "dwell_reposts_comments"
+      }
+    },
+    "openDecisions": [],
+    "archivedBefore": "2026-11-26",
+    "website": "https://dealdock.io",
+    "budget": "free only: no paid tools, APIs, plans or ads until the founders say otherwise",
+    "decisions": [
+      "2026-11-26: Faceless and brand led. Manta Scout character and motion graphics carry the content. No founder name, face or voice clone.",
+      "2026-11-26: No prices in content. CTAs are 'Comment PILOT' or a free template. The price is only given in DMs when someone asks.",
+      "2026-11-26: LinkedIn is a DealDock company page, not a founder profile.",
+      "2026-11-26: Free only. Voice-over must be commercially cleared: a founder records it (unnamed, off camera) or a paid voice plan is bought later. ElevenLabs on the Free tier is not cleared for commercial posting.",
+      "2026-11-27: No Manta Scout character in any post for now (Reels, carousels, images, LinkedIn, X). Logo, type, motion graphics and drawn UI carry the brand.",
+      "2026-11-27: Brand colour is orange #FF7A1A (was yellow #F9D84A). Logo 'd' recoloured orange; old logo kept as brand/logo/dealdock-logo-yellow-pre-2026-11-27.svg.",
+      "2026-11-27: Brand colour orange only on product / product-feature posts. All other posts use the image or video style's own palette; logo stays."
+    ]
+  },
+  "videosRoot": "video-code"
+}

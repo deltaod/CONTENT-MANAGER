@@ -1,0 +1,1 @@
+Serum bottle image generated with OpenAI Codex (image generation) on 2026-12-06 at the user's request. Prompt: plain frosted white serum bottle, gold collar, white pump, no label, logo or text. serum-original.png is the raw output; serum-plain.png is the local cutout (white removed, reflection cropped). Used in v6.

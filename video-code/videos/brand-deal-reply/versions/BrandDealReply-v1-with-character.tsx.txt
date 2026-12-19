@@ -1,0 +1,482 @@
+import React from "react";
+import { AbsoluteFill, Audio, Composition, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { loadFont } from "@remotion/google-fonts/Poppins";
+import { MantaScout } from "../../character/MantaScout";
+import env from "./notes/voice-env.json";
+import { KEYS, SFX, T, TX } from "./content";
+
+/*
+ * DealDock reel: "Brand deal reply". 9:16, 30 fps. Timing follows the supplied Priya take
+ * (assets/voiceover/priya-brand-deal-v1.mp3); every beat below is a measured phrase start.
+ * The mascot is never named. Brand chat is fictional sample data. No money amounts.
+ */
+const { fontFamily } = loadFont("normal", { weights: ["600", "800", "900"], subsets: ["latin"] });
+const FPS = 30;
+const A = (p: string) => staticFile(`clients/dealdock/brand-deal-reply/${p}`);
+const C = { ink: "#191D1B", ink2: "#24292A", yellow: "#F9D84A", white: "#FFFFFF", purple: "#6B3FD1", red: "#FF4D5A", green: "#2BD47D", cream: "#FFF6E9" };
+
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => { const p = clamp(v); return p * p * (3 - 2 * p); };
+const backOut = (v: number) => { const p = clamp(v); const s = 2.2; return 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); };
+const ramp = (t: number, a: number, d: number) => ease((t - a) / d);
+const pop = (t: number, a: number, d = 0.35) => backOut((t - a) / d);
+const on = (t: number, a: number, b: number) => t >= a && t < b;
+const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+
+/* ------------------------------------------------------------------ mascot */
+const Mascot: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  let i = 0;
+  while (i + 1 < KEYS.length && KEYS[i + 1].at <= t) i++;
+  const k = KEYS[i];
+  const prev = KEYS[Math.max(0, i - 1)];
+  const lt = t - k.at;
+  const mv = backOut(lt / 0.45);
+  let x = i === 0 ? k.x : lerp(prev.x, k.x, mv);
+  let y = i === 0 ? k.y : lerp(prev.y, k.y, mv);
+  const w = i === 0 ? k.w : lerp(prev.w, k.w, mv);
+  let rot = 0, sx = 1, sy = 1;
+  // idle life
+  y += Math.sin(t * 2.2) * 10;
+  sy *= 1 + Math.sin(t * 3.1) * 0.015;
+  sx *= 1 + Math.sin(t * 6) * 0.012;
+  switch (k.act) {
+    case "enter": { const p = clamp(lt / 0.55); y += (1 - backOut(p)) * 900; sx *= lerp(0.7, 1, backOut(p)); sy *= lerp(1.3, 1, backOut(p)); rot = (1 - p) * -12; break; }
+    case "hop": { const p = clamp(lt / 0.5); y -= Math.sin(Math.PI * p) * 170; const land = clamp((lt - 0.5) / 0.18); sy *= p < 1 ? 1 + Math.sin(Math.PI * p) * 0.08 : 1 - Math.sin(Math.PI * land) * 0.12; sx *= p < 1 ? 1 : 1 + Math.sin(Math.PI * land) * 0.1; break; }
+    case "shake": x += Math.sin(t * 70) * 16 * Math.max(0.3, 1 - lt); rot = Math.sin(t * 50) * 3; break;
+    case "frantic": x += Math.sin(t * 45) * 12; y += Math.abs(Math.sin(t * 24)) * -40; rot = Math.sin(t * 30) * 7; break;
+    case "bounce": y -= Math.abs(Math.sin(t * 7.5)) * 70; sy *= 1 + Math.sin(t * 15) * 0.05; break;
+    case "shrink": { const p = ease(lt / 0.6); sx *= lerp(1, 0.78, p); sy *= lerp(1, 0.72, p); y += 120 * p; rot = Math.sin(t * 9) * 2; break; }
+    case "spin": { const p = ease(lt / 0.7); rot = p * 360; y -= Math.sin(Math.PI * clamp(lt / 0.7)) * 140; break; }
+    case "slump": { const p = ease(lt / 0.5); sy *= lerp(1, 0.86, p); y += 50 * p; rot = 4 * p; break; }
+    case "float": y += Math.sin(t * 4) * 14; rot = Math.sin(t * 2.5) * 3; break;
+    case "lean": rot = Math.sin(t * 3) * 5; break;
+  }
+  const talk = (env as number[])[frame] ?? 0;
+  return (
+    <div style={{ position: "absolute", left: x - w / 2, top: y - (w * 855) / 1155 / 2, transform: `rotate(${rot}deg) scale(${sx}, ${sy})`, transformOrigin: "50% 90%", filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.45))" }}>
+      <MantaScout expression={k.expr} talk={talk * (k.talk ?? 1)} lookX={k.lx ?? 0} lookY={k.ly ?? 0} width={w} />
+    </div>
+  );
+};
+
+/* -------------------------------------------------------------- primitives */
+const Words: React.FC<{ t: number; at: number; text: string; size?: number; color?: string; hl?: string[]; gap?: number; style?: React.CSSProperties }> = ({ t, at, text, size = 92, color = C.white, hl = [], gap = 0.07, style }) => (
+  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: `${size * 0.12}px ${size * 0.26}px`, fontFamily, fontWeight: 900, fontSize: size, lineHeight: 1.05, color, textAlign: "center", letterSpacing: -2, ...style }}>
+    {text.split(" ").map((w, i) => {
+      const p = pop(t, at + i * gap, 0.32);
+      const isHl = hl.includes(w.replace(/[?!.,]/g, ""));
+      return (
+        <span key={i} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 60}px) scale(${0.4 + 0.6 * p})`, opacity: clamp((t - at - i * gap) * 8), background: isHl ? C.yellow : "transparent", color: isHl ? C.ink : color, padding: isHl ? "0 18px" : 0, borderRadius: 16 }}>{w}</span>
+      );
+    })}
+  </div>
+);
+
+const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+  <div style={{ background: C.white, borderRadius: 40, boxShadow: "0 30px 80px rgba(0,0,0,0.45)", color: C.ink, fontFamily, ...style }}>{children}</div>
+);
+
+const Bubble: React.FC<{ from: "brand" | "me"; text: string; shown?: number; hl?: string[]; style?: React.CSSProperties; size?: number }> = ({ from, text, shown = 1, hl = [], style, size = 38 }) => {
+  const n = Math.floor(text.length * clamp(shown));
+  const vis = text.slice(0, n);
+  const parts = vis.split(/(\s+)/);
+  return (
+    <div style={{ alignSelf: from === "me" ? "flex-end" : "flex-start", maxWidth: "86%", background: from === "me" ? C.purple : "#EEF0F2", color: from === "me" ? C.white : C.ink, borderRadius: 34, borderBottomRightRadius: from === "me" ? 8 : 34, borderBottomLeftRadius: from === "brand" ? 8 : 34, padding: "24px 30px", fontSize: size, fontWeight: 600, lineHeight: 1.3, fontFamily, ...style }}>
+      {parts.map((p, i) => {
+        const isHl = hl.includes(p.replace(/[?!.,]/g, "").toLowerCase());
+        return <span key={i} style={isHl ? { background: C.yellow, color: C.ink, borderRadius: 10, padding: "0 6px" } : undefined}>{p}</span>;
+      })}
+      {shown < 1 && shown > 0 ? <span style={{ opacity: Math.floor(shown * 60) % 2 ? 1 : 0.2 }}>|</span> : null}
+    </div>
+  );
+};
+
+const ChatHeader: React.FC<{ name: string; sub?: string }> = ({ name, sub = "Sample chat" }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 22, paddingBottom: 22, borderBottom: "2px solid #E6E8EA", marginBottom: 26 }}>
+    <div style={{ width: 82, height: 82, borderRadius: 41, background: "linear-gradient(135deg,#FFB86B,#FF5E8A)", display: "grid", placeItems: "center", color: C.white, fontWeight: 900, fontSize: 40 }}>{name[0]}</div>
+    <div>
+      <div style={{ fontSize: 38, fontWeight: 800 }}>{name}</div>
+      <div style={{ fontSize: 26, color: "#8A9196", fontWeight: 600 }}>{sub}</div>
+    </div>
+  </div>
+);
+
+const NumberSlam: React.FC<{ t: number; at: number; n: string; label: string; ask: string; askAt: number }> = ({ t, at, n, label, ask, askAt }) => {
+  const p = pop(t, at, 0.3);
+  const flash = clamp(1 - (t - at) / 0.25);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: C.yellow, clipPath: `circle(${ease((t - at) / 0.35) * 150}% at 50% 40%)` }} />
+      <div style={{ position: "absolute", top: 170, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 64, color: C.ink, letterSpacing: 6, opacity: clamp((t - at) * 5) }}>NUMBER</div>
+      <div style={{ position: "absolute", top: 210, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 420, lineHeight: 1, color: C.ink, transform: `scale(${0.3 + 0.7 * p}) rotate(${(1 - p) * -14}deg)`, textShadow: `0 ${16 + flash * 30}px 0 ${C.purple}` }}>{n}</div>
+      <div style={{ position: "absolute", top: 690, width: "100%" }}>
+        <Words t={t} at={askAt} text={ask} size={100} color={C.ink} hl={[label]} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Burst: React.FC<{ t: number; at: number; color?: string; x?: number; y?: number; n?: number }> = ({ t, at, color = C.yellow, x = 540, y = 700, n = 14 }) => {
+  const p = clamp((t - at) / 0.6);
+  if (p <= 0 || p >= 1) return null;
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const a = (i / n) * Math.PI * 2;
+        const r = 80 + p * 420;
+        return <div key={i} style={{ position: "absolute", left: x + Math.cos(a) * r - 10, top: y + Math.sin(a) * r - 10, width: 20 * (1 - p) + 6, height: 60 * (1 - p) + 6, background: color, borderRadius: 10, transform: `rotate(${(a * 180) / Math.PI + 90}deg)`, opacity: 1 - p }} />;
+      })}
+    </>
+  );
+};
+
+const Icon: React.FC<{ kind: "reel" | "story" | "post" | "calendar" | "clock" | "wallet" | "eye" | "chat" | "deal" | "save"; size?: number; color?: string }> = ({ kind, size = 140, color = C.ink }) => {
+  const s = { width: size, height: size };
+  const sw = 9;
+  switch (kind) {
+    case "reel": return <svg viewBox="0 0 100 100" style={s}><rect x="10" y="10" width="80" height="80" rx="22" fill="none" stroke={color} strokeWidth={sw} /><polygon points="42,36 66,50 42,64" fill={color} /><line x1="10" y1="30" x2="90" y2="30" stroke={color} strokeWidth={sw * 0.7} /></svg>;
+    case "story": return <svg viewBox="0 0 100 100" style={s}><circle cx="50" cy="50" r="38" fill="none" stroke={color} strokeWidth={sw} strokeDasharray="20 8" /><circle cx="50" cy="50" r="22" fill={color} /></svg>;
+    case "post": return <svg viewBox="0 0 100 100" style={s}><rect x="12" y="12" width="76" height="76" rx="12" fill="none" stroke={color} strokeWidth={sw} /><circle cx="36" cy="38" r="9" fill={color} /><polyline points="16,80 42,54 58,68 70,58 86,76" fill="none" stroke={color} strokeWidth={sw * 0.8} strokeLinejoin="round" /></svg>;
+    case "calendar": return <svg viewBox="0 0 100 100" style={s}><rect x="10" y="18" width="80" height="72" rx="12" fill="none" stroke={color} strokeWidth={sw} /><line x1="10" y1="40" x2="90" y2="40" stroke={color} strokeWidth={sw} /><line x1="30" y1="8" x2="30" y2="26" stroke={color} strokeWidth={sw} strokeLinecap="round" /><line x1="70" y1="8" x2="70" y2="26" stroke={color} strokeWidth={sw} strokeLinecap="round" /></svg>;
+    case "clock": return <svg viewBox="0 0 100 100" style={s}><circle cx="50" cy="50" r="40" fill="none" stroke={color} strokeWidth={sw} /><line x1="50" y1="50" x2="50" y2="24" stroke={color} strokeWidth={sw} strokeLinecap="round" /><line x1="50" y1="50" x2="68" y2="58" stroke={color} strokeWidth={sw} strokeLinecap="round" /></svg>;
+    case "wallet": return <svg viewBox="0 0 100 100" style={s}><rect x="8" y="24" width="84" height="62" rx="14" fill="none" stroke={color} strokeWidth={sw} /><rect x="58" y="44" width="34" height="22" rx="8" fill={color} /><path d="M20 24 L66 10 L72 24" fill="none" stroke={color} strokeWidth={sw} strokeLinejoin="round" /></svg>;
+    case "eye": return <svg viewBox="0 0 100 100" style={s}><path d="M6 50 Q50 6 94 50 Q50 94 6 50 Z" fill="none" stroke={color} strokeWidth={sw} /><circle cx="50" cy="50" r="15" fill={color} /></svg>;
+    case "chat": return <svg viewBox="0 0 100 100" style={s}><path d="M12 18 H88 V68 H44 L24 86 V68 H12 Z" fill="none" stroke={color} strokeWidth={sw} strokeLinejoin="round" /><circle cx="34" cy="43" r="6" fill={color} /><circle cx="50" cy="43" r="6" fill={color} /><circle cx="66" cy="43" r="6" fill={color} /></svg>;
+    case "deal": return <svg viewBox="0 0 100 100" style={s}><path d="M8 46 L28 30 L44 40 L56 30 L92 46 L74 70 L56 80 L30 68 Z" fill={C.yellow} stroke={color} strokeWidth={sw * 0.8} strokeLinejoin="round" /><path d="M38 52 L52 64 M46 46 L60 58 M54 42 L66 52" stroke={color} strokeWidth={6} strokeLinecap="round" /></svg>;
+    case "save": return <svg viewBox="0 0 100 100" style={s}><path d="M24 8 H76 V92 L50 72 L24 92 Z" fill={C.yellow} stroke={color} strokeWidth={sw} strokeLinejoin="round" /></svg>;
+  }
+};
+
+/* ------------------------------------------------------------------ scenes */
+const Background: React.FC<{ t: number }> = ({ t }) => {
+  const grid = (t * 30) % 80;
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% ${30 + Math.sin(t / 3) * 8}%, #2E3436 0%, ${C.ink} 65%)` }}>
+      <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(249,216,74,0.16) 3px, transparent 3px)", backgroundSize: "80px 80px", backgroundPosition: `0 ${grid}px` }} />
+    </AbsoluteFill>
+  );
+};
+
+function Scenes({ t }: { t: number }) {
+  const s: React.ReactNode[] = [];
+  // 1. views pouring in
+  if (on(t, T.hook, T.refresh)) {
+    const count = Math.floor(lerp(0, 124560, ease(t / 1.9)));
+    const freeze = t >= T.brandQ;
+    const sat = freeze ? 0.15 : 1;
+    s.push(
+      <AbsoluteFill key="s1" style={{ filter: `saturate(${sat})` }}>
+        <div style={{ position: "absolute", top: 150, width: "100%", transform: `scale(${1 + (freeze ? 0 : Math.sin(t * 20) * 0.01)})` }}>
+          <Card style={{ margin: "0 110px", padding: "40px 50px", textAlign: "center", transform: `rotate(${freeze ? -3 : 0}deg) scale(${pop(t, 0.05)})` }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 24 }}><Icon kind="eye" size={90} /><div style={{ fontSize: 44, fontWeight: 800, color: "#7B8185" }}>{TX.reelViews}</div></div>
+            <div style={{ fontSize: 150, fontWeight: 900, letterSpacing: -4 }}>{count.toLocaleString("en-IN")}</div>
+          </Card>
+        </div>
+        {!freeze && Array.from({ length: 10 }, (_, i) => {
+          const ph = ((t * 0.9 + i * 0.13) % 1);
+          return <div key={i} style={{ position: "absolute", left: 140 + ((i * 97) % 800), top: 1100 - ph * 900, fontSize: 70, color: i % 2 ? C.red : C.yellow, opacity: 1 - ph, transform: `scale(${0.6 + ph})` }}>{i % 2 ? "♥" : "▲"}</div>;
+        })}
+        {freeze && (
+          <div style={{ position: "absolute", top: 560, width: "100%" }}>
+            <Words t={t} at={T.brandQ} text={TX.brandQ} size={104} hl={["brand", "deal"]} />
+          </div>
+        )}
+        {freeze && <div style={{ position: "absolute", right: 70, top: 840, fontFamily, fontWeight: 900, fontSize: 260, color: C.yellow, transform: `rotate(${Math.sin(t * 6) * 12}deg) scale(${pop(t, T.brandQ + 0.4)})` }}>?</div>}
+      </AbsoluteFill>,
+    );
+  }
+  // 2. refreshing an empty inbox
+  if (on(t, T.refresh, T.msg)) {
+    const lt = t - T.refresh;
+    const pull = Math.max(0, Math.sin(lt * 7)) * (lt < 2 ? 1 : 0.3);
+    s.push(
+      <AbsoluteFill key="s2">
+        <div style={{ position: "absolute", top: 120, width: "100%" }}><Words t={t} at={T.refresh} text={TX.refresh} size={70} hl={["refresh..."]} gap={0.12} /></div>
+        <Card style={{ position: "absolute", left: 200, right: 90, top: 380, height: 900, padding: 46, transform: `scale(${pop(t, T.refresh)})` }}>
+          <div style={{ fontSize: 46, fontWeight: 800 }}>{TX.inboxTitle}</div>
+          <div style={{ height: 160 * pull, display: "grid", placeItems: "center" }}>
+            <div style={{ width: 70, height: 70, borderRadius: 35, border: `10px solid ${C.purple}`, borderTopColor: "transparent", transform: `rotate(${t * 900}deg)`, opacity: pull > 0.1 ? 1 : 0 }} />
+          </div>
+          <div style={{ marginTop: 160, textAlign: "center", fontSize: 44, color: "#9AA0A4", fontWeight: 700, transform: `translateY(${pull * 60}px)` }}>{TX.noMessages}</div>
+          <div style={{ marginTop: 40, textAlign: "center", fontSize: 120, opacity: lt > 1.4 ? 1 : 0 }}>🦗</div>
+        </Card>
+      </AbsoluteFill>,
+    );
+  }
+  // 3. a brand messages
+  if (on(t, T.msg, T.n1)) {
+    const typing = t >= T.ask3;
+    const typed = TX.typedReply;
+    const shown = typing ? clamp((t - T.ask3) / 1.0) : 0;
+    const stop = t >= 10.55;
+    s.push(
+      <AbsoluteFill key="s3">
+        <Card style={{ position: "absolute", left: 70, right: 70, top: 150, padding: 44, transform: `translateY(${(1 - pop(t, T.msg, 0.4)) * -700}px)` }}>
+          <ChatHeader name={TX.brandName} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            <Bubble from="brand" text={TX.brandDM} />
+            {typing && <Bubble from="me" text={stop ? "" : typed.slice(0, Math.floor(typed.length * shown))} style={{ minHeight: 40, fontWeight: 900, transform: `translateX(${stop ? Math.sin(t * 80) * 14 : 0}px)` }} />}
+          </div>
+        </Card>
+        <Burst t={t} at={T.msg} x={540} y={420} />
+        {stop && t < 11.2 && (
+          <div style={{ position: "absolute", top: 430, width: "100%", textAlign: "center", fontFamily, fontWeight: 900, fontSize: 190, color: C.white, transform: `scale(${pop(t, 10.55, 0.25)}) rotate(-8deg)` }}>
+            <span style={{ background: C.red, padding: "0 40px", borderRadius: 30 }}>{TX.stop}</span>
+          </div>
+        )}
+        {t >= 11.2 && (
+          <div style={{ position: "absolute", top: 760, width: "100%" }}>
+            <Words t={t} at={11.2} text={TX.ask3} size={88} hl={["3"]} />
+            <div style={{ display: "flex", justifyContent: "center", gap: 40, marginTop: 50 }}>
+              {["1", "2", "3"].map((n, i) => (
+                <div key={n} style={{ width: 150, height: 150, borderRadius: 40, background: C.yellow, color: C.ink, fontFamily, fontWeight: 900, fontSize: 100, display: "grid", placeItems: "center", transform: `scale(${pop(t, 11.6 + i * 0.25)}) rotate(${(1 - pop(t, 11.6 + i * 0.25)) * 40}deg)` }}>{n}</div>
+              ))}
+            </div>
+          </div>
+        )}
+      </AbsoluteFill>,
+    );
+  }
+  // 4. number one: deliverables
+  if (on(t, T.n1, T.n2)) {
+    const items: [typeof T.n1, "reel" | "story" | "post", string, string][] = [[16.55, "reel", "Reels", "x ?"], [17.25, "story", "Stories", "x ?"], [18.0, "post", "Posts", "x ?"]];
+    s.push(
+      <AbsoluteFill key="s4">
+        {t < T.matlab ? <NumberSlam t={t} at={T.n1} n="01" label="deliverables" ask={TX.q1} askAt={T.deliv} /> : (
+          <AbsoluteFill>
+            <div style={{ position: "absolute", top: 130, width: "100%" }}><Words t={t} at={T.matlab} text={TX.q1More} size={92} hl={["content"]} /></div>
+            <div style={{ position: "absolute", top: 420, left: 70, right: 70, display: "flex", flexDirection: "column", gap: 34 }}>
+              {items.map(([at, ic, name], i) => (
+                <Card key={name} style={{ display: "flex", alignItems: "center", gap: 40, padding: "34px 50px", transform: `translateX(${(1 - pop(t, at, 0.4)) * (i % 2 ? 1100 : -1100)}px) rotate(${(1 - pop(t, at, 0.4)) * 8}deg)` }}>
+                  <Icon kind={ic} size={130} color={C.purple} />
+                  <div style={{ fontSize: 80, fontWeight: 900, flex: 1 }}>{name}</div>
+                  <div style={{ fontSize: 60, fontWeight: 900, background: C.yellow, borderRadius: 24, padding: "8px 26px" }}>?</div>
+                </Card>
+              ))}
+            </div>
+          </AbsoluteFill>
+        )}
+      </AbsoluteFill>,
+    );
+  }
+  // 5. number two: timeline
+  if (on(t, T.n2, T.n3)) {
+    s.push(
+      <AbsoluteFill key="s5">
+        {t < T.kab ? <NumberSlam t={t} at={T.n2} n="02" label="Timeline" ask={TX.q2} askAt={T.timeline} /> : (
+          <AbsoluteFill>
+            <div style={{ position: "absolute", top: 130, width: "100%" }}><Words t={t} at={T.kab} text={TX.q2More} size={84} hl={["banana,", "post"]} /></div>
+            <Card style={{ position: "absolute", left: 90, right: 90, top: 520, padding: "60px 50px", transform: `scale(${pop(t, T.kab)})` }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <Icon kind="calendar" size={120} color={C.purple} />
+                <Icon kind="clock" size={120} color={C.purple} />
+              </div>
+              <div style={{ position: "relative", height: 16, background: "#E6E8EA", borderRadius: 8, margin: "70px 10px 30px" }}>
+                <div style={{ width: `${ramp(t, T.kab + 0.2, 2) * 100}%`, height: "100%", background: C.purple, borderRadius: 8 }} />
+                {[["Create", 0.35, 22.6], ["Post", 0.9, 23.5]].map(([label, pos, at]) => (
+                  <div key={label as string} style={{ position: "absolute", left: `${(pos as number) * 100}%`, top: -70, transform: `translateX(-50%) scale(${pop(t, at as number)})`, textAlign: "center" }}>
+                    <div style={{ background: C.yellow, borderRadius: 20, padding: "10px 24px", fontSize: 40, fontWeight: 900 }}>{label as string}</div>
+                    <div style={{ width: 30, height: 30, borderRadius: 15, background: C.ink, margin: "30px auto 0" }} />
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </AbsoluteFill>
+        )}
+      </AbsoluteFill>,
+    );
+  }
+  // 6. number three: budget and payment date
+  if (on(t, T.n3, T.awk)) {
+    s.push(
+      <AbsoluteFill key="s6">
+        {t < T.payment ? <NumberSlam t={t} at={T.n3} n="03" label="budget" ask={TX.q3} askAt={T.budget} /> : (
+          <AbsoluteFill>
+            <div style={{ position: "absolute", top: 130, width: "100%" }}><Words t={t} at={T.payment} text={TX.q3More} size={96} hl={["Payment"]} /></div>
+            <div style={{ position: "absolute", top: 440, width: "100%", display: "flex", justifyContent: "center", gap: 50 }}>
+              <Card style={{ padding: 50, transform: `scale(${pop(t, T.payment)}) rotate(-5deg)` }}><Icon kind="wallet" size={220} color={C.purple} /><div style={{ textAlign: "center", fontSize: 46, fontWeight: 900 }}>Budget ✓</div></Card>
+              <Card style={{ padding: 50, transform: `scale(${pop(t, T.payment + 0.35)}) rotate(5deg)` }}><Icon kind="calendar" size={220} color={C.purple} /><div style={{ textAlign: "center", fontSize: 46, fontWeight: 900 }}>Date ?</div></Card>
+            </div>
+          </AbsoluteFill>
+        )}
+      </AbsoluteFill>,
+    );
+  }
+  // 7. awkward but normal
+  if (on(t, T.awk, T.aise)) {
+    const normal = t >= T.normal;
+    s.push(
+      <AbsoluteFill key="s7">
+        <AbsoluteFill style={{ background: normal ? "transparent" : `rgba(255,120,150,${0.18 + Math.sin(t * 4) * 0.05})` }} />
+        <div style={{ position: "absolute", top: 220, width: "100%", transform: normal ? "none" : `rotate(${Math.sin(t * 5) * 2}deg)` }}>
+          {!normal ? <Words t={t} at={T.awk} text={TX.awkward} size={100} hl={["awkward?"]} /> : (
+            <div style={{ textAlign: "center", fontFamily, fontWeight: 900, fontSize: 130, color: C.ink, transform: `scale(${pop(t, T.normal, 0.3)}) rotate(-6deg)` }}>
+              <span style={{ background: C.green, padding: "10px 46px", borderRadius: 40, boxShadow: "0 20px 0 #18924F" }}>{TX.normal}</span>
+            </div>
+          )}
+        </div>
+        {normal && <Burst t={t} at={T.normal} color={C.green} y={330} n={18} />}
+      </AbsoluteFill>,
+    );
+  }
+  // 8. reply template
+  if (on(t, T.aise, T.noReply)) {
+    const shown = ramp(t, T.tpl1, T.tpl1End - T.tpl1) ;
+    const sent = t >= T.tpl1End;
+    s.push(
+      <AbsoluteFill key="s8">
+        <div style={{ position: "absolute", top: 110, width: "100%" }}><Words t={t} at={T.aise} text={TX.replyTitle} size={96} hl={["reply"]} /></div>
+        <Card style={{ position: "absolute", left: 60, right: 60, top: 330, padding: 44, transform: `scale(${pop(t, T.aise + 0.3)})` }}>
+          <ChatHeader name={TX.brandName} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <Bubble from="brand" text={TX.brandShort} size={34} />
+            {t >= T.tpl1 - 0.1 && <Bubble from="me" size={40} shown={sent ? 1 : linearShown(t, T.tpl1, T.tpl1End)} hl={["deliverables", "timeline", "budget"]} text={TX.template1} style={{ transform: sent ? `translateY(${-Math.sin(Math.PI * clamp((t - T.tpl1End) / 0.3)) * 30}px)` : "none" }} />}
+          </div>
+          <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 26 }}>
+            <div style={{ background: sent ? C.green : C.purple, color: C.white, fontWeight: 900, fontSize: 40, borderRadius: 30, padding: "16px 44px", transform: `scale(${sent ? 1 + Math.sin(Math.PI * clamp((t - T.tpl1End) / 0.3)) * 0.2 : 1})` }}>{sent ? "Sent ✓" : "Send"}</div>
+          </div>
+        </Card>
+        {shown < 0 ? null : null}
+      </AbsoluteFill>,
+    );
+  }
+  // 9. no reply, wait 3 to 4 days, polite follow up
+  if (on(t, T.noReply, T.aurHaan)) {
+    const flipping = t >= T.days;
+    const day = flipping ? Math.min(4, 1 + Math.floor((t - T.days) / 0.45)) : 0;
+    s.push(
+      <AbsoluteFill key="s9">
+        {!flipping ? (
+          <AbsoluteFill>
+            <Card style={{ position: "absolute", left: 90, right: 90, top: 230, padding: 44, transform: `scale(${pop(t, T.noReply)})` }}>
+              <ChatHeader name={TX.brandName} />
+              <Bubble from="me" text={TX.sentShort} size={34} />
+              <div style={{ textAlign: "right", fontSize: 30, color: "#8A9196", marginTop: 12, fontWeight: 700 }}>Seen</div>
+              <div style={{ textAlign: "center", fontSize: 54, fontWeight: 900, color: "#B5BABD", marginTop: 40, letterSpacing: 8 }}>. . .</div>
+            </Card>
+            <div style={{ position: "absolute", top: 880, width: "100%" }}><Words t={t} at={T.noReply + 0.3} text={TX.noReply} size={96} hl={["nahi"]} /></div>
+          </AbsoluteFill>
+        ) : (
+          <AbsoluteFill>
+            <div style={{ position: "absolute", top: 140, width: "100%" }}><Words t={t} at={T.days} text={TX.days} size={110} hl={["3", "4"]} /></div>
+            <Card style={{ position: "absolute", left: 220, width: 440, top: 400, padding: 40, textAlign: "center", transform: `rotateX(${((t - T.days) % 0.45) < 0.12 && day < 4 ? 70 : 0}deg)` }}>
+              <div style={{ background: C.red, color: C.white, borderRadius: 24, fontSize: 42, fontWeight: 900, padding: 10 }}>DAY</div>
+              <div style={{ fontSize: 240, fontWeight: 900, lineHeight: 1.1 }}>{day}</div>
+            </Card>
+            <div style={{ position: "absolute", top: 900, width: "100%" }}><Words t={t} at={44.6} text={TX.followUp} size={84} hl={["follow-up"]} /></div>
+          </AbsoluteFill>
+        )}
+      </AbsoluteFill>,
+    );
+  }
+  // 10. never send "bas checking"
+  if (on(t, T.aurHaan, T.aiseLikho)) {
+    const bad = t >= T.basChecking;
+    s.push(
+      <AbsoluteFill key="s10">
+        <div style={{ position: "absolute", top: 150, width: "100%" }}><Words t={t} at={T.aurHaan} text={TX.aurHaan} size={110} /></div>
+        {bad && (
+          <AbsoluteFill>
+            <div style={{ position: "absolute", top: 430, left: 140, right: 140, transform: `scale(${pop(t, T.basChecking)}) translateX(${t < 48.3 ? 0 : Math.sin(t * 60) * 10}px)` }}>
+              <Bubble from="me" text={TX.badMsg} size={80} style={{ maxWidth: "100%", textAlign: "center" }} />
+            </div>
+            <svg style={{ position: "absolute", left: 120, top: 380, width: 840, height: 300 }} viewBox="0 0 840 300">
+              <line x1="20" y1="280" x2={20 + 800 * ramp(t, 48.1, 0.25)} y2={280 - 260 * ramp(t, 48.1, 0.25)} stroke={C.red} strokeWidth={30} strokeLinecap="round" />
+              <line x1="20" y1="20" x2={20 + 800 * ramp(t, 48.35, 0.25)} y2={20 + 260 * ramp(t, 48.35, 0.25)} stroke={C.red} strokeWidth={30} strokeLinecap="round" />
+            </svg>
+            <div style={{ position: "absolute", top: 760, width: "100%" }}><Words t={t} at={48.3} text={TX.dont} size={130} color={C.red} /></div>
+          </AbsoluteFill>
+        )}
+      </AbsoluteFill>,
+    );
+  }
+  // 11. follow up template
+  if (on(t, T.aiseLikho, T.views)) {
+    const sent = t >= T.tpl2End;
+    s.push(
+      <AbsoluteFill key="s11">
+        <div style={{ position: "absolute", top: 110, width: "100%" }}><Words t={t} at={T.aiseLikho} text={TX.followTitle} size={100} hl={["likho"]} /></div>
+        <Card style={{ position: "absolute", left: 60, right: 60, top: 330, padding: 44, transform: `scale(${pop(t, T.aiseLikho + 0.2)})` }}>
+          <ChatHeader name={TX.brandName} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <Bubble from="me" text={TX.sentShort} size={30} style={{ opacity: 0.6 }} />
+            <div style={{ textAlign: "center", fontSize: 28, color: "#8A9196", fontWeight: 700 }}>{TX.daysLater}</div>
+            {t >= T.tpl2 - 0.1 && <Bubble from="me" size={42} shown={sent ? 1 : linearShown(t, T.tpl2, T.tpl2End)} hl={["following", "details"]} text={TX.template2} />}
+          </div>
+          <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 26 }}>
+            <div style={{ background: sent ? C.green : C.purple, color: C.white, fontWeight: 900, fontSize: 40, borderRadius: 30, padding: "16px 44px" }}>{sent ? "Sent ✓" : "Send"}</div>
+          </div>
+        </Card>
+      </AbsoluteFill>,
+    );
+  }
+  // 12. views bring attention, clear conversations bring the deal
+  if (on(t, T.views, T.save)) {
+    const steps: ["eye" | "chat" | "deal", string, number][] = [["eye", TX.step1, T.views + 0.2], ["chat", TX.step2, T.clear + 0.3], ["deal", TX.step3, 59.4]];
+    s.push(
+      <AbsoluteFill key="s12">
+        <div style={{ position: "absolute", top: 120, left: 80, right: 80, display: "flex", flexDirection: "column", gap: 40 }}>
+          {steps.map(([ic, label, at], i) => (
+            <div key={label} style={{ display: "flex", alignItems: "center", gap: 36, transform: `translateX(${(1 - pop(t, at, 0.4)) * -1100}px)`, opacity: i === 0 && t > T.clear ? 0.45 : 1 }}>
+              <div style={{ width: 190, height: 190, borderRadius: 60, background: i === 2 ? C.yellow : C.white, display: "grid", placeItems: "center", boxShadow: "0 20px 50px rgba(0,0,0,0.4)" }}><Icon kind={ic} size={130} color={C.ink} /></div>
+              <div style={{ fontFamily, fontWeight: 900, fontSize: 70, color: i === 2 ? C.yellow : C.white, lineHeight: 1.05 }}>{label}</div>
+            </div>
+          ))}
+          <svg style={{ position: "absolute", left: 85, top: 190, width: 30, height: 460 }} viewBox="0 0 30 460">
+            <line x1="15" y1="0" x2="15" y2={460 * ramp(t, T.clear, 2)} stroke={C.yellow} strokeWidth={10} strokeDasharray="20 16" />
+          </svg>
+        </div>
+        <Burst t={t} at={59.4} x={190} y={660} n={16} />
+      </AbsoluteFill>,
+    );
+  }
+  // 13. save it
+  if (t >= T.save) {
+    const p = pop(t, T.save, 0.4);
+    s.push(
+      <AbsoluteFill key="s13">
+        <div style={{ position: "absolute", top: 120, width: "100%" }}><Words t={t} at={T.save} text={TX.save} size={130} hl={["Save"]} /></div>
+        <div style={{ position: "absolute", top: 360, width: "100%", display: "grid", placeItems: "center", transform: `scale(${p * (1 + Math.sin(t * 6) * 0.04)}) rotate(${Math.sin(t * 3) * 6}deg)` }}><Icon kind="save" size={300} /></div>
+        <div style={{ position: "absolute", top: 720, width: "100%" }}><Words t={t} at={62.6} text={TX.saveSub} size={70} hl={["brand"]} /></div>
+        <div style={{ position: "absolute", bottom: 60, width: "100%", display: "flex", justifyContent: "center", alignItems: "center", gap: 22, opacity: clamp((t - 63.4) * 3) }}>
+          <div style={{ background: C.white, borderRadius: 34, padding: 8, display: "grid", placeItems: "center" }}><Img src={staticFile("clients/dealdock/character/dealdock-logo.svg")} style={{ width: 110, height: 110 }} /></div>
+          <div style={{ fontFamily, fontWeight: 900, fontSize: 64, color: C.white }}>{TX.brandSign}</div>
+        </div>
+        <Burst t={t} at={T.save + 0.1} x={540} y={520} n={18} />
+      </AbsoluteFill>,
+    );
+  }
+  return <>{s}</>;
+}
+const linearShown = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+
+/* --------------------------------------------------------------------- sfx */
+/* ---------------------------------------------------------------- composer */
+export const BrandDealReply: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const e = (env as number[])[frame] ?? 0;
+  const shake = [T.n1, T.n2, T.n3, T.normal, 48.3, 59.4].reduce((acc, at) => acc + Math.max(0, 1 - (t - at) / 0.3) * (t >= at ? 1 : 0), 0);
+  const camera = `translate(${Math.sin(t * 90) * 14 * shake}px, ${Math.cos(t * 80) * 10 * shake}px) scale(${1.0 + 0.012 * Math.sin(t * 0.7)})`;
+  return (
+    <AbsoluteFill style={{ background: C.ink, fontFamily, overflow: "hidden" }}>
+      <Background t={t} />
+      <AbsoluteFill style={{ transform: camera }}>
+        <Scenes t={t} />
+        <Mascot t={t} frame={frame} />
+      </AbsoluteFill>
+      <Audio src={A("voice.mp3")} />
+      <Audio src={A("music.wav")} volume={(f) => 0.22 * (1 - 0.55 * (((env as number[])[f] ?? 0)))} />
+      {SFX.map(([at, file, vol], i) => (
+        <Sequence key={i} from={Math.round(at * FPS)} durationInFrames={90} layout="none">
+          <Audio src={A(file)} volume={vol} />
+        </Sequence>
+      ))}
+      {e < 0 ? null : null}
+    </AbsoluteFill>
+  );
+};
+
+export const BrandDealReplyComposition = () => (
+  <Composition id="DealDockBrandDealReply" component={BrandDealReply} durationInFrames={Math.round(T.end * FPS)} fps={FPS} width={1080} height={1920} />
+);

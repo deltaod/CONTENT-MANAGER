@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealDock Carousel Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#191D1B; --yellow:#F9D84A; --purple:#7B5CFA; --white:#fff; --red:#E5484D; --green:#2FB36A;
+    --page:#F2F1EC; --text:#191D1B; --muted:#5d625f; --card:#fff; --line:#dcdad2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#101211; --text:#ECEDEA; --muted:#a2a7a4; --card:#1c1f1e; --line:#2d312f; } }
+  :root[data-theme="dark"] { --page:#101211; --text:#ECEDEA; --muted:#a2a7a4; --card:#1c1f1e; --line:#2d312f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font-family:Inter, system-ui, sans-serif; line-height:1.5; }
+  main { max-width:1240px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:28px; font-weight:900; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 20px; max-width:760px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; position:sticky; top:0; background:var(--page); padding:10px 0; z-index:5; }
+  nav button { font:inherit; font-weight:700; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--text); padding:8px 14px; border-radius:99px; cursor:pointer; }
+  nav button[aria-pressed="true"] { background:var(--ink); color:var(--yellow); border-color:var(--ink); }
+  .concept { display:none; }
+  .concept.on { display:block; }
+  .head { display:grid; grid-template-columns:1fr; gap:6px; margin-bottom:18px; }
+  .head h2 { margin:0; font-size:22px; font-weight:900; }
+  .tag { display:inline-block; font-size:12px; font-weight:800; background:var(--yellow); color:var(--ink); padding:2px 10px; border-radius:99px; margin-right:6px; }
+  .why { color:var(--muted); font-size:14px; margin:0; max-width:820px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+  figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+  figure { margin:0; }
+  .slide { position:relative; aspect-ratio:4/5; border-radius:12px; overflow:hidden; padding:12% 8% 10%; display:flex; flex-direction:column; justify-content:center; gap:2.2cqw; container-type:inline-size; box-shadow:0 6px 20px rgba(0,0,0,.12); }
+  .slide .ct { position:absolute; top:4.5%; left:8%; right:8%; display:flex; justify-content:space-between; font-size:3.4cqw; font-weight:700; opacity:.65; }
+  .slide .ft { position:absolute; bottom:4.5%; left:8%; right:8%; display:flex; justify-content:space-between; font-size:3.4cqw; font-weight:700; opacity:.7; }
+  .ink{background:var(--ink);color:#fff} .yel{background:var(--yellow);color:var(--ink)} .pur{background:var(--purple);color:#fff} .wht{background:#fff;color:var(--ink)} .red{background:var(--red);color:#fff}
+  .xl{font-size:12cqw;font-weight:900;line-height:1;letter-spacing:-.02em;margin:0}
+  .l{font-size:9cqw;font-weight:900;line-height:1.04;letter-spacing:-.01em;margin:0}
+  .m{font-size:6.4cqw;font-weight:800;line-height:1.12;margin:0}
+  .s{font-size:4.6cqw;font-weight:600;line-height:1.3;margin:0}
+  .xs{font-size:3.4cqw;opacity:.75;margin:0}
+  .hy{color:var(--yellow)} .hp{color:var(--purple)} .hr{color:var(--red)}
+  .yel .hy, .wht .hy { background:var(--ink); color:var(--yellow); padding:0 1.5cqw; border-radius:1.5cqw; }
+  .lbl{align-self:flex-start;font-size:2.9cqw;font-weight:800;padding:.6cqw 2cqw;border-radius:99px;background:rgba(127,127,127,.2)}
+  .dm{background:#fff;color:var(--ink);border-radius:3.5cqw;padding:3cqw 3.5cqw;font-size:4.2cqw;font-weight:600;line-height:1.3;border:1px solid #e6e6e6}
+  .dm b{display:block;font-size:3.2cqw;opacity:.55;margin-bottom:.8cqw}
+  .dm.hot{outline:1.2cqw solid var(--yellow)}
+  .dm.bad{outline:1.2cqw solid var(--red)}
+  .pair{display:grid;grid-template-columns:1fr;gap:1.2cqw;padding:2.2cqw 0;border-top:1px solid rgba(127,127,127,.3)}
+  .pair .say{font-size:5cqw;font-weight:800}
+  .pair .mean{font-size:4cqw;font-weight:600;opacity:.85}
+  .time{display:flex;gap:3cqw;align-items:baseline}
+  .time .t{font-size:4cqw;font-weight:900;min-width:20cqw;opacity:.7}
+  .time .e{font-size:5cqw;font-weight:700;line-height:1.2}
+  .row{display:flex;gap:3cqw;align-items:flex-start;padding:2cqw 0;border-top:1px solid rgba(127,127,127,.3)}
+  .row .n{font-size:7cqw;font-weight:900;line-height:1;min-width:10cqw}
+  .row .tx{font-size:4.4cqw;font-weight:700;line-height:1.25}
+  .key{background:var(--yellow);color:var(--ink);padding:0 2cqw;border-radius:1.5cqw}
+  .notes{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px}
+  .card h3{margin:0 0 8px;font-size:15px}
+  .card pre{white-space:pre-wrap;font-family:inherit;margin:0}
+  .rec{background:var(--card);border:2px solid var(--yellow);border-radius:12px;padding:16px 18px;margin-bottom:24px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <h1>DealDock carousel concepts</h1>
+  <p class="sub">Four different angles, 6 slides each, 1080 x 1350. Each one opens a question on slide 1 and only answers it near the end, so people swipe to find out. DealDock appears as the answer, not as the opener.</p>
+
+  <div class="rec"><b>My pick for the next post: A (Spot the deal).</b> It's a game, so people swipe to check their guess, comment their answer and send it to friends. The research found no Instagram account doing a "which DM is real?" quiz yet. Post C a few days later; it's the easiest one to share.</div>
+
+  <nav id="tabs"></nav>
+  <div id="concepts"></div>
+</main>
+
+<script>
+const LOGO = '<svg viewBox="56 53 192 192" style="width:13cqw;height:13cqw"><g fill="#191d1b"><rect x="74" y="71" width="145" height="145" rx="40"/></g><path fill="#f9d84a" fill-rule="evenodd" d="M163.5 90h23.5v96h-23v-10.5c-5.3 8.1-12.2 12.2-21.9 12.2-18.9 0-29.8-14.3-29.8-37.8 0-23.7 11-38.3 30.1-38.3 8.7 0 15.8 3.8 21.1 11.6V90Zm-13.2 38.8c-8.9 0-14 7.6-14 21.1 0 13.4 5.1 20.5 14 20.5 8.9 0 14-7.5 14-20.8 0-13.2-5.1-20.8-14-20.8Z"/></svg>';
+const dm = (from, text, cls='') => `<div class="dm ${cls}"><b>${from}</b>${text}</div>`;
+
+const CONCEPTS = [
+{
+  id:'A', name:'Spot the deal', tag:'Quiz',
+  why:'A game people play. Slide 1 asks a question they want to answer, slides 2 and 3 make them guess, and the answer on slide 4 surprises them: the flashy one is the scam and the boring one is the paid deal. Comments come in as guesses ("I said 3!"). Pattern: curiosity gap plus the reveal from the reference carousels.',
+  slides:[
+    ['ink', `<p class="l">1 of these 4 DMs is a <span class="hy">paid brand deal.</span></p><p class="l">1 is a scam.</p><p class="s" style="margin-top:3cqw">Can you tell which?</p>`, 'Swipe to guess →', 'Cover: a challenge, not a statement.'],
+    ['wht', `<span class="lbl">Sample chat</span>${dm('DM 1','CONGRATS 🎉 You are selected as our Brand Ambassador! Just pay shipping to claim your kit')}${dm('DM 2','hey love ur reels!! follow back? 🥺')}<p class="m" style="margin-top:2cqw">Keep your guess in mind.</p>`, '', 'Two options. The flashy one looks like the deal.'],
+    ['wht', `<span class="lbl">Sample chat</span>${dm('DM 3','Collab? 👀 DM us for details. Must have 10K+ followers, payment after the post goes viral')}${dm('DM 4','Hi, I manage partnerships for a skincare brand. Are you open to a paid reel next month?')}<p class="m" style="margin-top:2cqw">Locked in? Swipe.</p>`, '', 'The real one is the quietest message.'],
+    ['yel', `<p class="xl">DM 4.</p><p class="m">The boring one.</p><p class="s" style="margin-top:3cqw">And DM 1, the exciting one?</p><p class="m">That's the scam.</p>`, '', 'Reveal. The twist is the reason people send it.'],
+    ['ink', `<p class="m">How to tell, every time:</p><div class="row"><div class="n hy">01</div><div class="tx">Real brands ask about your plans. Scams ask you to pay.</div></div><div class="row"><div class="n hy">02</div><div class="tx">Real deals sound calm. Scams sound like you won a prize.</div></div><div class="row"><div class="n hy">03</div><div class="tx">Real brands mention work: a reel, a date, a budget.</div></div>`, 'Save for later 🔖', 'Save-worthy value, after the payoff.'],
+    ['pur', `${LOGO}<p class="m">The real one usually sits under 40 "follow back?" messages.</p><p class="s">We're building <b>DealDock</b> to pull it to the top, draft a reply, and wait for your OK before anything is sent.</p><p class="m">Comment <span class="key">PILOT</span> to try it.</p><p class="xs">Send this to the friend who'd have picked DM 1.</p>`, '6/6', 'Brand plus CTA, with a send prompt that teases a friend.']
+  ],
+  caption:`Only 1 of these DMs is a real paid brand deal. Most creators pick the wrong one. 👀
+
+Comment your guess before you swipe to the answer.
+
+We're building DealDock to find the real ones in your inbox. Comment PILOT to join the private pilot.
+
+#dealdock #branddeals #creatortips #instagramscams`
+},
+{
+  id:'B', name:'The deal you never saw', tag:'Story',
+  why:'A short story told in time stamps. Slide 1 says something already happened without saying what, so people swipe to read the ending. Pattern: timeline story; the reader plays the creator, so nobody is a fake real person.',
+  slides:[
+    ['ink', `<p class="l">Last week, a brand tried to pay you.</p><p class="m hy" style="margin-top:3cqw">You never saw the message.</p>`, 'Here\'s what happened →', 'Cover: something already went wrong, and you were in it.'],
+    ['wht', `<span class="lbl">Sample story</span><div class="time"><span class="t">MON 9:14</span><span class="e">A brand sends you a collab request.</span></div><div class="time"><span class="t">MON 9:20</span><span class="e">Your reel starts doing well. 200 new DMs arrive.</span></div><p class="m" style="margin-top:3cqw">Their message slides to the bottom.</p>`, '', 'Good news is what buried it. A small irony.'],
+    ['wht', `<div class="time"><span class="t">WED</span><span class="e">They follow up. "Still interested?"</span></div><div class="time"><span class="t">WED</span><span class="e">Also buried.</span></div><div class="time"><span class="t">FRI</span><span class="e">They book another creator.</span></div>`, '', 'Builds the tension one beat at a time.'],
+    ['red', `<p class="l">The worst part?</p><p class="m" style="margin-top:3cqw">You'll never know it happened.</p><p class="s">No notification for a deal you missed.</p>`, '', 'Emotional peak, the line people send.'],
+    ['yel', `${LOGO}<p class="m">That's why we're building <b>DealDock.</b></p><div class="row"><div class="n">01</div><div class="tx">It spots the brand message in the pile.</div></div><div class="row"><div class="n">02</div><div class="tx">Drafts a reply you can edit.</div></div><div class="row"><div class="n">03</div><div class="tx">Sends only when you tap approve.</div></div>`, 'Save for later 🔖', 'Product as the answer to the story.'],
+    ['ink', `<p class="m">How many deals are sitting in your requests right now?</p><p class="s" style="margin-top:2cqw">Go check. We'll wait.</p><p class="m" style="margin-top:4cqw">Then comment <span class="key">PILOT</span> and one of us will DM you.</p><p class="xs">A real person, not an auto-reply.</p>`, '6/6', 'Sends them off to check, then gives them a reason to comment.']
+  ],
+  caption:`Last week a brand tried to pay you. You never saw the message. 📩
+
+Go check your message requests after reading this.
+
+We're building DealDock so the brand DM never sinks. Comment PILOT to join the private pilot.
+
+#dealdock #branddeals #creatortips #instagramdms`
+},
+{
+  id:'C', name:'Brand DM translator', tag:'Funny',
+  why:'"What they say vs what they mean" is light, relatable and easy to send to a creator friend. Each slide gives a small "ha, true" moment, so people keep swiping. Pattern: the "X vs Y" contrast from the references, made funny. The research lists DM-translation comedy as an angle nobody owns yet.',
+  slides:[
+    ['yel', `<p class="xl">Brand DMs,</p><p class="xl">translated.</p><p class="s" style="margin-top:3cqw">What they say vs what they actually mean.</p>`, 'Swipe →', 'Cover: a promise of an inside joke.'],
+    ['ink', `<div class="pair"><span class="say">"Love your vibe! 😍"</span><span class="mean hy">We're about to ask for something free.</span></div><div class="pair"><span class="say">"We'll send you our product!"</span><span class="mean hy">That is the payment.</span></div>`, '', 'The free-labour pain creators feel.'],
+    ['ink', `<div class="pair"><span class="say">"Quick question 👀"</span><span class="mean hy">This could actually be a paid deal. Don't ignore it.</span></div><div class="pair"><span class="say">"What are your rates?"</span><span class="mean hy">They have a budget. Reply today.</span></div>`, '', 'Twist: some boring DMs are the money.'],
+    ['ink', `<div class="pair"><span class="say">"Just following up 🙂"</span><span class="mean hy">Last chance before we pick someone else.</span></div><div class="pair"><span class="say">"We've decided to go another way."</span><span class="mean hr">You replied too late.</span></div>`, '', 'The sting that sets up the product.'],
+    ['wht', `${LOGO}<p class="m">We're building <b>DealDock</b> to read these for you.</p><p class="s">It spots the "quick question" that's really a deal, drafts a reply you can edit, and sends only when you approve.</p>`, 'Save for later 🔖', 'Product as the translator.'],
+    ['pur', `<p class="m">Which one have you received this week? 👇</p><p class="s" style="margin-top:2cqw">Send this to a creator who still replies "sure, send it over!"</p><p class="m" style="margin-top:4cqw">Comment <span class="key">PILOT</span> to try DealDock early.</p>`, '6/6', 'Easy comment prompt plus send prompt.']
+  ],
+  caption:`Brand DMs, translated. 😅 "Quick question" might be the only paid deal in your inbox.
+
+Which one did you get this week? Tell us below.
+
+We're building DealDock to spot the real ones. Comment PILOT for the private pilot.
+
+#dealdock #branddeals #creatorlife #influencertips`
+},
+{
+  id:'D', name:'Stop replying fast', tag:'Contrarian',
+  why:'Slide 1 goes against advice every creator has heard ("reply fast"), which makes them stop and want the catch. The payoff is a simple rule they can save. Pattern: contrarian hook plus numbered steps, like "Views don\'t pay bills".',
+  slides:[
+    ['red', `<p class="xl">Stop replying to every DM fast.</p><p class="m" style="margin-top:3cqw">It's costing you deals.</p>`, 'Let me explain →', 'Cover: breaks a rule they believe.'],
+    ['ink', `<p class="m">Most creators reply top to bottom.</p><p class="s">Newest first. Fans, friends, "follow back?"</p><p class="m hy" style="margin-top:3cqw">By the time they reach the brand, it's Thursday.</p>`, '', 'The habit everyone recognises.'],
+    ['wht', `<p class="l">Your inbox isn't sorted by what matters.</p><p class="s" style="margin-top:2cqw">It's sorted by what's newest.</p>`, '', 'The insight, kept short.'],
+    ['yel', `<p class="m">Reply to these first:</p><div class="row"><div class="n">01</div><div class="tx">Anyone asking for your rates or media kit.</div></div><div class="row"><div class="n">02</div><div class="tx">Messages that mention a reel, a date or a budget.</div></div><div class="row"><div class="n">03</div><div class="tx">Follow ups. Someone waiting twice is serious.</div></div>`, 'Save for later 🔖', 'Save-worthy rule.'],
+    ['ink', `${LOGO}<p class="m">Or let <b class="hy">DealDock</b> sort it.</p><p class="s">We're building it to move business messages to the top, draft the reply, and wait for your approval before anything goes out.</p>`, '', 'Product as the shortcut.'],
+    ['pur', `<p class="m">Reply fast to the right DMs.</p><p class="m hy">Not all of them.</p><p class="m" style="margin-top:4cqw">Comment <span class="key">PILOT</span> and one of us will DM you.</p><p class="xs">Send this to the friend who answers every "hiii" first.</p>`, '6/6', 'Restates the rule, then the CTA.']
+  ],
+  caption:`Stop replying to every DM fast. Reply to the right ones first. 📩
+
+Save this for the next time your inbox explodes.
+
+We're building DealDock to sort brand messages to the top. Comment PILOT for the private pilot.
+
+#dealdock #branddeals #creatortips #instagramtips`
+}
+];
+
+const tabs = document.getElementById('tabs'), box = document.getElementById('concepts');
+CONCEPTS.forEach((c,i) => {
+  const b = document.createElement('button'); b.textContent = `${c.id}. ${c.name}`; b.setAttribute('aria-pressed', i===0); b.onclick = () => show(i); tabs.appendChild(b);
+  const sec = document.createElement('section'); sec.className = 'concept' + (i===0?' on':'');
+  sec.innerHTML = `<div class="head"><h2><span class="tag">${c.tag}</span>${c.id}. ${c.name}</h2><p class="why">${c.why}</p></div>
+  <div class="grid">${c.slides.map((s,k)=>`<figure><div class="slide ${s[0]}"><div class="ct"><span>DealDock</span><span>${k+1}/6</span></div>${s[1]}<div class="ft"><span>${k===0?s[2]:''}</span><span>${k>0?s[2]:''}</span></div></div><figcaption>${s[3]}</figcaption></figure>`).join('')}</div>
+  <div class="notes"><div class="card"><h3>Caption</h3><pre>${c.caption}</pre></div></div>`;
+  box.appendChild(sec);
+});
+function show(i){ [...box.children].forEach((s,k)=>s.classList.toggle('on',k===i)); [...tabs.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); }
+</script>
+</body>
+</html>

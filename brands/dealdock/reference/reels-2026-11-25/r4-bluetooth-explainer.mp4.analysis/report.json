@@ -1,0 +1,869 @@
+{
+  "file": "C:\\Users\\Nahush Patel\\Desktop\\VIDEO EDITOR\\motion-studio\\src\\clients\\dealdock\\reference\\reels-2026-11-25\\r4-bluetooth-explainer.mp4",
+  "flags": [
+    {
+      "level": "info",
+      "text": "No cut in the first 3 s. Fine only if the frame itself keeps changing."
+    },
+    {
+      "level": "warn",
+      "text": "True peak -0.75 dBTP is above -1 dBTP."
+    }
+  ],
+  "technical": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24.02,
+    "duration": 50.66,
+    "videoCodec": "h264",
+    "pixFmt": "yuv420p",
+    "audioCodec": "aac"
+  },
+  "pacing": {
+    "shots": 8,
+    "cuts": [
+      7.54,
+      13.32,
+      24.52,
+      37.05,
+      40.97,
+      42.84,
+      44.38
+    ],
+    "averageShotSeconds": 6.32,
+    "longestShot": {
+      "start": 24.52,
+      "seconds": 12.53
+    },
+    "cutsPerTenSeconds": 1.38
+  },
+  "motion": {
+    "firstMotionSeconds": 0.04,
+    "energyPerSecond": [
+      8.0,
+      4.89,
+      2.59,
+      1.57,
+      1.38,
+      1.48,
+      1.33,
+      6.15,
+      2.5,
+      7.07,
+      1.76,
+      0.69,
+      0.66,
+      7.89,
+      1.34,
+      1.54,
+      0.73,
+      0.57,
+      3.07,
+      2.1,
+      5.88,
+      3.05,
+      0.69,
+      0.56,
+      4.76,
+      2.22,
+      0.97,
+      3.78,
+      5.72,
+      4.31,
+      5.22,
+      6.29,
+      4.65,
+      2.63,
+      2.81,
+      4.6,
+      4.49,
+      5.93,
+      0.84,
+      3.97,
+      2.97,
+      6.22,
+      2.15,
+      0.97,
+      4.03,
+      1.54,
+      1.83,
+      8.3,
+      7.45,
+      5.14,
+      8.6
+    ],
+    "staticStretches": []
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 7.54,
+      "frame": "shot-01-000.0s.jpg",
+      "text": "Devices Talk | toeach other",
+      "faces": [],
+      "brightness": 0.44,
+      "sharpness": 178.6,
+      "palette": [
+        "#456AF6",
+        "#A8A9F5",
+        "#0B0B2C"
+      ]
+    },
+    {
+      "shot": 2,
+      "start": 7.54,
+      "end": 13.32,
+      "frame": "shot-02-007.5s.jpg",
+      "text": "",
+      "faces": [],
+      "brightness": 0.74,
+      "sharpness": 47.6,
+      "palette": [
+        "#D7A5F1",
+        "#D6B0E9",
+        "#F6D8FB"
+      ]
+    },
+    {
+      "shot": 3,
+      "start": 13.32,
+      "end": 24.52,
+      "frame": "shot-03-013.3s.jpg",
+      "text": "",
+      "faces": [],
+      "brightness": 0.33,
+      "sharpness": 55.5,
+      "palette": [
+        "#D3162A",
+        "#F2F2F2",
+        "#0D0519"
+      ]
+    },
+    {
+      "shot": 4,
+      "start": 24.52,
+      "end": 37.05,
+      "frame": "shot-04-024.5s.jpg",
+      "text": "88808 80888",
+      "faces": [],
+      "brightness": 0.46,
+      "sharpness": 122.3,
+      "palette": [
+        "#446AF6",
+        "#E6EFF9",
+        "#AEC7F6"
+      ]
+    },
+    {
+      "shot": 5,
+      "start": 37.05,
+      "end": 40.97,
+      "frame": "shot-05-037.1s.jpg",
+      "text": "Hola! | Hola!",
+      "faces": [],
+      "brightness": 0.63,
+      "sharpness": 14.0,
+      "palette": [
+        "#D7A5F2",
+        "#446AF6",
+        "#BFA3FD"
+      ]
+    },
+    {
+      "shot": 6,
+      "start": 40.97,
+      "end": 42.84,
+      "frame": "shot-06-041.0s.jpg",
+      "text": "",
+      "faces": [],
+      "brightness": 0.25,
+      "sharpness": 14.4,
+      "palette": [
+        "#D4162B",
+        "#010101",
+        "#03041B"
+      ]
+    },
+    {
+      "shot": 7,
+      "start": 42.84,
+      "end": 44.38,
+      "frame": "shot-07-042.8s.jpg",
+      "text": "",
+      "faces": [],
+      "brightness": 0.35,
+      "sharpness": 20.2,
+      "palette": [
+        "#446AF6",
+        "#010102",
+        "#03041B"
+      ]
+    },
+    {
+      "shot": 8,
+      "start": 44.38,
+      "end": 50.58,
+      "frame": "shot-08-044.4s.jpg",
+      "text": "2.4GHz",
+      "faces": [],
+      "brightness": 0.25,
+      "sharpness": 62.1,
+      "palette": [
+        "#02030E",
+        "#4469F5",
+        "#D2172B"
+      ]
+    }
+  ],
+  "defects": {
+    "black": [],
+    "freeze": []
+  },
+  "loudness": {
+    "integratedLUFS": -14.36,
+    "truePeakDbTP": -0.75,
+    "rangeLU": 2.1
+  },
+  "music": {
+    "tempoBPM": 117.2,
+    "beats": 98,
+    "beatTimes": [
+      0.13,
+      0.64,
+      1.15,
+      1.66,
+      2.21,
+      2.75,
+      3.33,
+      3.84,
+      4.35,
+      4.9,
+      5.41,
+      5.89,
+      6.4,
+      6.94,
+      7.49,
+      8.03,
+      8.54,
+      9.06,
+      9.6,
+      10.11,
+      10.62,
+      11.14,
+      11.68,
+      12.22,
+      12.77,
+      13.25,
+      13.76,
+      14.27,
+      14.78,
+      15.33,
+      15.84,
+      16.38,
+      16.9,
+      17.41,
+      17.92,
+      18.43,
+      18.91,
+      19.49,
+      20.03,
+      20.54,
+      21.09,
+      21.6,
+      22.11,
+      22.62,
+      23.14,
+      23.65,
+      24.19,
+      24.7,
+      25.15,
+      25.7,
+      26.18,
+      26.62,
+      27.07,
+      27.55,
+      28.1,
+      28.64,
+      29.15,
+      29.66,
+      30.18,
+      30.72,
+      31.23,
+      31.74,
+      32.29,
+      32.8,
+      33.31,
+      33.86,
+      34.37,
+      34.88,
+      35.39,
+      35.9,
+      36.45,
+      36.96,
+      37.5,
+      38.02,
+      38.53,
+      38.98,
+      39.46,
+      39.9,
+      40.38,
+      40.9,
+      41.41,
+      41.92,
+      42.5,
+      43.01,
+      43.52,
+      44.03,
+      44.54,
+      45.06,
+      45.6,
+      46.11,
+      46.62,
+      47.14,
+      47.68,
+      48.19,
+      48.7,
+      49.25,
+      49.76,
+      50.27
+    ],
+    "strongOnsets": [
+      0.13,
+      0.16,
+      0.32,
+      0.35,
+      0.48,
+      0.51,
+      0.64,
+      0.8,
+      0.83,
+      0.96,
+      0.99,
+      1.47,
+      1.5,
+      1.63,
+      1.66,
+      1.86,
+      2.02,
+      2.05,
+      2.21,
+      2.4,
+      2.75,
+      2.78,
+      2.82,
+      2.98,
+      3.2,
+      3.33,
+      3.36,
+      3.55,
+      3.58,
+      3.68,
+      3.81,
+      3.84,
+      4.1,
+      4.32,
+      4.35,
+      4.51,
+      4.54,
+      4.77,
+      4.9,
+      4.99,
+      5.02,
+      5.15,
+      5.38,
+      5.41,
+      5.66,
+      5.82,
+      5.86,
+      6.18,
+      6.21,
+      6.3,
+      6.4,
+      6.46,
+      6.5,
+      6.66,
+      6.69,
+      6.72,
+      6.85,
+      6.98,
+      7.2,
+      7.23,
+      7.39,
+      7.49,
+      7.52,
+      7.74,
+      7.81,
+      7.84,
+      8.03,
+      8.06,
+      8.26,
+      8.29,
+      8.42,
+      8.45,
+      8.54,
+      8.7,
+      8.74,
+      8.86,
+      8.9,
+      9.02,
+      9.06,
+      9.22,
+      9.31,
+      9.34,
+      9.6,
+      9.73,
+      9.76,
+      9.89,
+      10.11,
+      10.14,
+      10.27,
+      10.46,
+      10.5,
+      10.62,
+      10.66,
+      10.85,
+      10.88,
+      10.98,
+      11.01,
+      11.14,
+      11.17,
+      11.33,
+      11.36,
+      11.49,
+      11.65,
+      11.68,
+      11.81,
+      11.84,
+      11.97,
+      12.0,
+      12.19,
+      12.22,
+      12.26,
+      12.45,
+      12.54,
+      12.58,
+      12.77,
+      12.96,
+      13.09,
+      13.22,
+      13.25,
+      13.47,
+      13.5,
+      13.63,
+      13.76,
+      13.79,
+      13.98,
+      14.02,
+      14.14,
+      14.18,
+      14.27,
+      14.3,
+      14.46,
+      14.5,
+      14.72,
+      14.75,
+      14.82,
+      14.98,
+      15.3,
+      15.33,
+      15.52,
+      15.55,
+      15.58,
+      15.74,
+      15.84,
+      15.87,
+      16.06,
+      16.1,
+      16.32,
+      16.42,
+      16.58,
+      16.61,
+      16.77,
+      16.9,
+      17.12,
+      17.15,
+      17.31,
+      17.41,
+      17.44,
+      17.57,
+      17.6,
+      17.66,
+      17.82,
+      17.86,
+      18.14,
+      18.18,
+      18.46,
+      18.69,
+      18.72,
+      18.85,
+      18.88,
+      18.91,
+      19.07,
+      19.1,
+      19.23,
+      19.46,
+      19.49,
+      19.74,
+      19.78,
+      19.81,
+      20.0,
+      20.03,
+      20.22,
+      20.26,
+      20.45,
+      20.54,
+      20.58,
+      20.77,
+      20.8,
+      20.9,
+      21.15,
+      21.31,
+      21.44,
+      21.57,
+      21.6,
+      21.63,
+      21.76,
+      21.79,
+      21.98,
+      22.11,
+      22.24,
+      22.37
+    ],
+    "levelPerSecondDb": [
+      -31.5,
+      -24.6,
+      -17.0,
+      -19.9,
+      -18.2,
+      -17.6,
+      -16.4,
+      -21.2,
+      -15.8,
+      -20.0,
+      -15.8,
+      -20.0,
+      -15.7,
+      -19.3,
+      -15.6,
+      -17.2,
+      -17.1,
+      -17.1,
+      -22.8,
+      -15.5,
+      -18.4,
+      -17.9,
+      -18.7,
+      -17.9,
+      -21.9,
+      -15.1,
+      -21.6,
+      -15.0,
+      -16.4,
+      -18.2,
+      -18.4,
+      -19.7,
+      -16.6,
+      -18.0,
+      -15.6,
+      -18.7,
+      -23.1,
+      -16.3,
+      -17.2,
+      -15.9,
+      -21.6,
+      -16.5,
+      -14.8,
+      -17.5,
+      -16.7,
+      -20.4,
+      -21.6,
+      -17.4,
+      -18.9,
+      -21.2,
+      -27.5
+    ],
+    "silences": [],
+    "cutToNearestBeatMs": [
+      52,
+      72,
+      184,
+      90,
+      74,
+      168,
+      164
+    ],
+    "cutsOnBeat": 3
+  },
+  "speech": {
+    "firstWordSeconds": 0.0,
+    "words": 157,
+    "wordsPerSecond": 3.15,
+    "spokenShare": 0.81,
+    "first3Seconds": "How does Bluetooth work? Bluetooth lets your devices talk to each",
+    "lastLine": "Quick, secure, and seamless. That's how Bluetooth works.",
+    "text": "How does Bluetooth work? Bluetooth lets your devices talk to each other, your phone, headphones, smartwatches, all using short-range radio waves. Let's say you're pairing headphones to your phone. First, your phone sends out a Bluetooth signal, searching for nearby devices. Your headphones, already set to pairing mode, respond with their own signal and a unique identifier code. Once they recognize each other, they exchange a special encryption key to create a secure, private connection. Then, they start something called frequency hopping, where they rapidly switch between 79 different radio channels set aside for Bluetooth, and oscillate between them 1600 times per second to avoid interference with other Bluetooth devices. It's kind of like two people speaking Spanish in a room where everyone else is speaking French. And there's no need to worry about Wi-Fi device interference since Bluetooth is on its own frequency, 2.4 GHz. Quick, secure, and seamless. That's how Bluetooth works."
+  },
+  "voiceEmotion": [
+    {
+      "start": 0.0,
+      "end": 1.08,
+      "text": "How does Bluetooth work?",
+      "label": "neutral",
+      "score": 0.89,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 1.5,
+      "end": 7.32,
+      "text": "Bluetooth lets your devices talk to each other, your phone, headphones, smartwatches, all using short-range radio waves.",
+      "label": "neutral",
+      "score": 0.73,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 7.72,
+      "end": 9.44,
+      "text": "Let's say you're pairing headphones to your phone.",
+      "label": "neutral",
+      "score": 0.64,
+      "second": "angry/intense"
+    },
+    {
+      "start": 9.66,
+      "end": 12.92,
+      "text": "First, your phone sends out a Bluetooth signal, searching for nearby devices.",
+      "label": "happy/energetic",
+      "score": 0.76,
+      "second": "neutral"
+    },
+    {
+      "start": 13.4,
+      "end": 18.2,
+      "text": "Your headphones, already set to pairing mode, respond with their own signal and a unique identifier code.",
+      "label": "happy/energetic",
+      "score": 0.76,
+      "second": "neutral"
+    },
+    {
+      "start": 18.68,
+      "end": 24.02,
+      "text": "Once they recognize each other, they exchange a special encryption key to create a secure, private connection.",
+      "label": "happy/energetic",
+      "score": 0.69,
+      "second": "neutral"
+    },
+    {
+      "start": 24.02,
+      "end": 30.82,
+      "text": "Then, they start something called frequency hopping, where they rapidly switch between 79 different radio channels set aside for Bluetooth,",
+      "label": "neutral",
+      "score": 0.48,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 31.44,
+      "end": 36.48,
+      "text": "and oscillate between them 1600 times per second to avoid interference with other Bluetooth devices.",
+      "label": "neutral",
+      "score": 0.65,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 37.08,
+      "end": 40.56,
+      "text": "It's kind of like two people speaking Spanish in a room where everyone else is speaking French.",
+      "label": "neutral",
+      "score": 0.5,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 41.08,
+      "end": 46.48,
+      "text": "And there's no need to worry about Wi-Fi device interference since Bluetooth is on its own frequency, 2.4 GHz.",
+      "label": "happy/energetic",
+      "score": 0.77,
+      "second": "neutral"
+    },
+    {
+      "start": 46.98,
+      "end": 49.82,
+      "text": "Quick, secure, and seamless. That's how Bluetooth works.",
+      "label": "neutral",
+      "score": 0.88,
+      "second": "happy/energetic"
+    }
+  ],
+  "soundCharacter": [
+    {
+      "start": 0.0,
+      "top": [
+        [
+          "Indian or Bollywood style music",
+          0.43
+        ],
+        [
+          "upbeat energetic music",
+          0.25
+        ],
+        [
+          "a person speaking over loud music",
+          0.16
+        ]
+      ]
+    },
+    {
+      "start": 5.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.48
+        ],
+        [
+          "upbeat energetic music",
+          0.18
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.15
+        ]
+      ]
+    },
+    {
+      "start": 10.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.51
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.22
+        ],
+        [
+          "lo-fi chill music",
+          0.12
+        ]
+      ]
+    },
+    {
+      "start": 15.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.65
+        ],
+        [
+          "upbeat energetic music",
+          0.14
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.11
+        ]
+      ]
+    },
+    {
+      "start": 20.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.34
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.28
+        ],
+        [
+          "lo-fi chill music",
+          0.18
+        ]
+      ]
+    },
+    {
+      "start": 25.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.44
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.25
+        ],
+        [
+          "lo-fi chill music",
+          0.17
+        ]
+      ]
+    },
+    {
+      "start": 30.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.62
+        ],
+        [
+          "upbeat energetic music",
+          0.14
+        ],
+        [
+          "lo-fi chill music",
+          0.11
+        ]
+      ]
+    },
+    {
+      "start": 35.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.53
+        ],
+        [
+          "lo-fi chill music",
+          0.16
+        ],
+        [
+          "upbeat energetic music",
+          0.13
+        ]
+      ]
+    },
+    {
+      "start": 40.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.52
+        ],
+        [
+          "lo-fi chill music",
+          0.15
+        ],
+        [
+          "upbeat energetic music",
+          0.14
+        ]
+      ]
+    },
+    {
+      "start": 45.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.44
+        ],
+        [
+          "lo-fi chill music",
+          0.21
+        ],
+        [
+          "upbeat energetic music",
+          0.19
+        ]
+      ]
+    }
+  ]
+}

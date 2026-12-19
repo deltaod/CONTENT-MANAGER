@@ -1,0 +1,52 @@
+{
+  "id": "d2fa88a102304c42a77fea0834ed59a1",
+  "kind": "cover pick",
+  "piece": "2026-12-05_readable-screen-tutorial",
+  "details": {
+    "option": "4",
+    "selected": {
+      "n": 4,
+      "style_no": 10,
+      "style_name": "Neo brutalism / violet cursor",
+      "hook": "Record the step. Your whole desktop can wait.",
+      "why": "A clear screen-tutorial problem and practical phone-viewing payoff.",
+      "generation_backend": "codex-imagegen",
+      "asset": "cover-04.png",
+      "style_notes": {
+        "reference": "C:/Users/Nahush Patel/.claude/skills/huashu-design/assets/style-specimens/web/02-neo-brutalism.jpg",
+        "fresh_direction": true,
+        "automatic_favourite_reuse": false
+      }
+    }
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-05T18:41:17",
+  "status": "delivered",
+  "saved_style_record": "C:\\Users\\Nahush Patel\\Desktop\\DEALDOCK CONTENT MANAGER\\brands\\dealdock\\brand\\style-library\\2026-12-05_readable-screen-tutorial-option-4-8535ca10.json",
+  "resume_warning": true,
+  "chat_busy": true,
+  "build_piece": "2026-12-05_readable-screen-tutorial-v2",
+  "build_started_at": "2026-12-05T18:43:33",
+  "build_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "completed_at": "2026-12-05T18:55:00",
+  "final_piece": "2026-12-05_readable-screen-tutorial-v2",
+  "delivery_receipt": {
+    "piece": "2026-12-05_readable-screen-tutorial-v2",
+    "kind": "post",
+    "card_message_id": 317,
+    "url": "https://t.me/c/5915224441/2/317",
+    "album_message_ids": [
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325
+    ],
+    "status": "awaiting owner approval"
+  },
+  "owner_review": "pending",
+  "social_published": false
+}

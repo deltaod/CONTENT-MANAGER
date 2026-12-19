@@ -1,0 +1,125 @@
+/*
+ * EDIT THIS FILE to change the DealDock "Brand deal reply" reel. Remotion Studio reloads on save.
+ *   - TX: every word shown on screen and in the sample chat
+ *   - T: when each beat starts, in seconds of the Priya voiceover (keep them in order)
+ *   - KEYS: what the mascot does from each time: expression, position, size, action, where it looks
+ *   - SFX: sound effects [time in s, file in public/clients/dealdock/brand-deal-reply/, volume 0..1]
+ * Expressions: happy wink laugh excited starry love shocked confused sad crying angry determined smug
+ *              nervous awkward proud thinking bored sleepy
+ * Actions: enter hop shake frantic bounce shrink spin slump float lean none
+ * Canvas is 1080 x 1920. Rules: never name the mascot, no money amounts, no em or en dashes.
+ */
+import type { Expression } from "../../character/MantaScout";
+
+export const TX = {
+  brandQ: "Par brand deal kaise aayegi?",
+  refresh: "Inbox refresh... refresh... refresh",
+  noMessages: "No new messages",
+  inboxTitle: "Messages",
+  reelViews: "Reel views",
+  brandName: "GlowCo Brand",
+  brandDM: "Hi! We loved your reels. Want to collab with us?",
+  typedReply: "INTERESTED!!!",
+  stop: "RUKO!",
+  ask3: "Pehle yeh 3 cheezein poochho",
+  q1: "Deliverables kya hain?",
+  q1More: "Kitna content chahiye?",
+  q2: "Timeline kya hai?",
+  q2More: "Kab tak banana, kab post karna?",
+  q3: "Budget kitna hai?",
+  q3More: "Payment kab milegi?",
+  awkward: "Budget poochhna... awkward?",
+  normal: "BILKUL NORMAL",
+  replyTitle: "Aise reply karo",
+  brandShort: "Want to collab with us?",
+  template1: "Hi! Thanks for reaching out. Could you please share the deliverables, timeline, and budget for this collaboration?",
+  sentShort: "Could you please share the deliverables, timeline, and budget?",
+  noReply: "Reply nahi aaya?",
+  days: "3 se 4 din baad",
+  followUp: "Polite follow-up bhejo",
+  aurHaan: "Aur haan...",
+  badMsg: "bas checking 👀",
+  dont: "Mat bhejna!",
+  followTitle: "Aise likho",
+  daysLater: "3 days later",
+  template2: "Hi! Just following up on the collaboration. Let me know if you'd like to discuss the details.",
+  step1: "Views = Attention",
+  step2: "Clear conversations",
+  step3: "Deal ke kareeb",
+  save: "Save kar lo",
+  saveSub: "agli brand enquiry ke liye",
+  brandSign: "DealDock",
+};
+
+// measured phrase starts (s)
+export const T = {
+  hook: 0, brandQ: 2.5, refresh: 4.65, msg: 7.52, ask3: 9.31, n1: 13.25, deliv: 14.31, matlab: 15.86,
+  n2: 19.58, timeline: 20.64, kab: 21.99, n3: 24.78, budget: 25.88, payment: 27.04, awk: 28.86, normal: 31.25,
+  aise: 32.81, tpl1: 34.79, tpl1End: 40.4, noReply: 41.15, days: 43.03, aurHaan: 46.38, basChecking: 47.25,
+  aiseLikho: 49.49, tpl2: 50.56, tpl2End: 55.0, views: 55.69, clear: 57.66, save: 61.29, end: 65.5,
+};
+
+
+export type Act = "enter" | "hop" | "shake" | "frantic" | "bounce" | "shrink" | "spin" | "slump" | "float" | "lean" | "none";
+export type Key = { at: number; expr: Expression; x: number; y: number; w: number; act?: Act; lx?: number; ly?: number; talk?: number };
+export const KEYS: Key[] = [
+  { at: 0, expr: "starry", x: 540, y: 1430, w: 900, act: "enter", ly: -1 },
+  { at: 2.05, expr: "confused", x: 540, y: 1450, w: 860, act: "lean", lx: 0.6, ly: -0.6 },
+  { at: 4.6, expr: "nervous", x: 330, y: 1560, w: 640, act: "frantic", lx: 1, ly: -1 },
+  { at: 6.3, expr: "bored", x: 330, y: 1600, w: 620, act: "slump" },
+  { at: 7.52, expr: "shocked", x: 540, y: 1500, w: 760, act: "hop", ly: -1 },
+  { at: 8.15, expr: "love", x: 540, y: 1500, w: 760, act: "bounce", ly: -1 },
+  { at: 9.31, expr: "excited", x: 330, y: 1600, w: 600, act: "frantic", lx: 1, ly: -1 },
+  { at: 10.55, expr: "shocked", x: 330, y: 1600, w: 600, act: "shake" },
+  { at: 11.2, expr: "determined", x: 540, y: 1500, w: 780, act: "lean" },
+  { at: 13.2, expr: "determined", x: 760, y: 1580, w: 640, act: "hop", lx: -1, ly: -1 },
+  { at: 15.86, expr: "thinking", x: 760, y: 1600, w: 620, act: "float", lx: -1, ly: -1 },
+  { at: 19.55, expr: "determined", x: 320, y: 1580, w: 640, act: "hop", lx: 1, ly: -1 },
+  { at: 21.99, expr: "thinking", x: 320, y: 1600, w: 620, act: "float", lx: 1, ly: -0.6 },
+  { at: 24.75, expr: "determined", x: 760, y: 1580, w: 640, act: "hop", lx: -1, ly: -1 },
+  { at: 27.04, expr: "thinking", x: 760, y: 1600, w: 620, act: "float", lx: -1, ly: -1 },
+  { at: 28.86, expr: "awkward", x: 540, y: 1430, w: 860, act: "shrink" },
+  { at: 31.25, expr: "proud", x: 540, y: 1400, w: 900, act: "hop" },
+  { at: 32.81, expr: "happy", x: 260, y: 1660, w: 500, act: "lean", lx: 1, ly: -1 },
+  { at: 40.45, expr: "wink", x: 260, y: 1660, w: 500, act: "hop" },
+  { at: 41.15, expr: "sad", x: 540, y: 1500, w: 760, act: "slump", ly: -1 },
+  { at: 42.0, expr: "crying", x: 540, y: 1500, w: 760, act: "shake" },
+  { at: 43.03, expr: "determined", x: 820, y: 1640, w: 520, act: "hop", lx: -1, ly: -1 },
+  { at: 45.2, expr: "happy", x: 820, y: 1640, w: 520, act: "float", lx: -1, ly: -1 },
+  { at: 46.38, expr: "smug", x: 540, y: 1450, w: 820, act: "lean" },
+  { at: 47.25, expr: "angry", x: 540, y: 1450, w: 820, act: "shake" },
+  { at: 49.49, expr: "wink", x: 260, y: 1660, w: 500, act: "hop", lx: 1, ly: -1 },
+  { at: 50.56, expr: "happy", x: 260, y: 1660, w: 500, act: "float", lx: 1, ly: -1 },
+  { at: 55.2, expr: "proud", x: 260, y: 1660, w: 500, act: "hop" },
+  { at: 55.69, expr: "thinking", x: 540, y: 1560, w: 640, act: "float", ly: -1 },
+  { at: 57.66, expr: "excited", x: 540, y: 1560, w: 640, act: "bounce", ly: -1 },
+  { at: 59.6, expr: "love", x: 540, y: 1560, w: 640, act: "hop" },
+  { at: 61.29, expr: "laugh", x: 540, y: 1480, w: 860, act: "spin" },
+  { at: 63.0, expr: "wink", x: 540, y: 1480, w: 860, act: "bounce" },
+];
+
+
+export const SFX: [number, string, number][] = [
+  [0.0, "sfx/riser.wav", 0.35], [0.12, "sfx/pop.wav", 0.6], [0.5, "sfx/boing.wav", 0.5],
+  [2.45, "sfx/scratch.wav", 0.55], [2.9, "sfx/pop-low.wav", 0.5],
+  [4.65, "sfx/whoosh.wav", 0.5], [4.9, "sfx/tick.wav", 0.5], [5.35, "sfx/tick.wav", 0.5], [5.8, "sfx/tick.wav", 0.5], [6.1, "sfx/cricket.wav", 0.45],
+  [7.5, "sfx/ding.wav", 0.6], [7.55, "sfx/whoosh.wav", 0.45], [8.15, "sfx/boing.wav", 0.4],
+  [9.4, "sfx/click.wav", 0.4], [9.6, "sfx/click.wav", 0.4], [9.8, "sfx/click.wav", 0.4], [10.0, "sfx/click.wav", 0.4], [10.2, "sfx/click.wav", 0.4],
+  [10.55, "sfx/buzzer.wav", 0.45], [11.6, "sfx/pop.wav", 0.5], [11.85, "sfx/pop.wav", 0.5], [12.1, "sfx/pop.wav", 0.5],
+  [13.2, "sfx/whoosh.wav", 0.55], [13.3, "sfx/impact.mp3", 0.55], [14.31, "sfx/pop-low.wav", 0.4],
+  [16.55, "sfx/whoosh.wav", 0.4], [17.25, "sfx/whoosh.wav", 0.4], [18.0, "sfx/whoosh.wav", 0.4],
+  [19.55, "sfx/whoosh.wav", 0.55], [19.65, "sfx/impact.mp3", 0.55], [21.99, "sfx/pop.wav", 0.5], [22.6, "sfx/pop.wav", 0.5], [23.5, "sfx/pop.wav", 0.5],
+  [24.75, "sfx/whoosh.wav", 0.55], [24.85, "sfx/impact.mp3", 0.55], [27.04, "sfx/pop.wav", 0.5], [27.4, "sfx/pop.wav", 0.5],
+  [28.86, "sfx/cricket.wav", 0.35], [31.2, "sfx/stamp.wav", 0.7], [31.3, "sfx/chime.wav", 0.5],
+  [32.8, "sfx/whoosh.wav", 0.45], [40.4, "sfx/whoosh.wav", 0.55], [40.5, "sfx/ding.wav", 0.45],
+  [41.15, "sfx/pop-low.wav", 0.4], [41.9, "sfx/sad-wah.wav", 0.5],
+  [43.03, "sfx/shutter.wav", 0.4], [43.48, "sfx/shutter.wav", 0.4], [43.93, "sfx/shutter.wav", 0.4], [44.6, "sfx/pop.wav", 0.4],
+  [46.38, "sfx/pop-low.wav", 0.4], [47.25, "sfx/pop.wav", 0.5], [48.1, "sfx/buzzer.wav", 0.5], [48.3, "sfx/stamp.wav", 0.5],
+  [49.49, "sfx/whoosh.wav", 0.45], [55.0, "sfx/whoosh.wav", 0.5], [55.1, "sfx/ding.wav", 0.45],
+  [55.85, "sfx/whoosh.wav", 0.4], [57.9, "sfx/whoosh.wav", 0.4], [59.4, "sfx/impact.mp3", 0.5], [59.45, "sfx/chime.wav", 0.5],
+  [61.25, "sfx/riser.wav", 0.3], [61.35, "sfx/boing.wav", 0.45], [61.4, "sfx/pop.wav", 0.5], [63.4, "sfx/chime.wav", 0.5],
+];
+// typing clicks for the two templates
+for (let x = T.tpl1; x < T.tpl1End; x += 0.16) SFX.push([x, "sfx/click.wav", 0.16]);
+for (let x = T.tpl2; x < T.tpl2End; x += 0.16) SFX.push([x, "sfx/click.wav", 0.16]);
+

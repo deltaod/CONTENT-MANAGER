@@ -1,0 +1,314 @@
+{
+  "file": "C:\\Users\\Nahush Patel\\Desktop\\VIDEO EDITOR\\motion-studio\\src\\clients\\dealdock\\reference\\reels-2026-11-25\\r5-11s-tutorial.mp4",
+  "flags": [
+    {
+      "level": "info",
+      "text": "No cut in the first 3 s. Fine only if the frame itself keeps changing."
+    },
+    {
+      "level": "warn",
+      "text": "True peak -0.43 dBTP is above -1 dBTP."
+    }
+  ],
+  "technical": {
+    "width": 720,
+    "height": 1280,
+    "fps": 13.0,
+    "duration": 11.21,
+    "videoCodec": "h264",
+    "pixFmt": "yuv420p",
+    "audioCodec": "aac"
+  },
+  "pacing": {
+    "shots": 3,
+    "cuts": [
+      4.85,
+      6.15
+    ],
+    "averageShotSeconds": 3.72,
+    "longestShot": {
+      "start": 6.15,
+      "seconds": 5.0
+    },
+    "cutsPerTenSeconds": 1.78
+  },
+  "motion": {
+    "firstMotionSeconds": 0.08,
+    "energyPerSecond": [
+      5.98,
+      8.5,
+      14.02,
+      9.93,
+      9.31,
+      9.71,
+      12.11,
+      28.57,
+      10.94,
+      3.89,
+      1.96,
+      0.98
+    ],
+    "staticStretches": []
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 4.85,
+      "frame": "shot-01-000.0s.jpg",
+      "text": "",
+      "faces": [],
+      "brightness": 0.89,
+      "sharpness": 0.6,
+      "palette": [
+        "#E7E3DA",
+        "#E2DED4",
+        "#D4D0C8"
+      ]
+    },
+    {
+      "shot": 2,
+      "start": 4.85,
+      "end": 6.15,
+      "frame": "shot-02-004.8s.jpg",
+      "text": "Every | frame",
+      "faces": [],
+      "brightness": 0.7,
+      "sharpness": 1042.6,
+      "palette": [
+        "#E5E1D8",
+        "#2C2A29",
+        "#68605B"
+      ]
+    },
+    {
+      "shot": 3,
+      "start": 6.15,
+      "end": 11.15,
+      "frame": "shot-03-006.2s.jpg",
+      "text": "Editing | is more than a | skill",
+      "faces": [],
+      "brightness": 0.53,
+      "sharpness": 2136.8,
+      "palette": [
+        "#E4E0D8",
+        "#0C0C0C",
+        "#A4A2A1"
+      ]
+    }
+  ],
+  "defects": {
+    "black": [],
+    "freeze": []
+  },
+  "loudness": {
+    "integratedLUFS": -14.36,
+    "truePeakDbTP": -0.43,
+    "rangeLU": 2.3
+  },
+  "music": {
+    "tempoBPM": 144.2,
+    "beats": 24,
+    "beatTimes": [
+      0.16,
+      0.58,
+      0.99,
+      1.38,
+      1.79,
+      2.18,
+      2.59,
+      2.94,
+      3.33,
+      3.71,
+      4.13,
+      4.54,
+      4.96,
+      5.38,
+      5.82,
+      6.24,
+      6.66,
+      7.07,
+      7.49,
+      7.9,
+      8.32,
+      8.7,
+      9.09,
+      9.47
+    ],
+    "strongOnsets": [
+      0.13,
+      0.16,
+      0.29,
+      0.32,
+      0.48,
+      0.86,
+      0.99,
+      1.12,
+      1.38,
+      1.41,
+      1.76,
+      2.02,
+      2.56,
+      2.59,
+      2.78,
+      2.94,
+      3.33,
+      3.49,
+      3.52,
+      3.55,
+      3.71,
+      3.74,
+      4.0,
+      4.13,
+      4.42,
+      4.7,
+      4.96,
+      4.99,
+      5.22,
+      5.34,
+      5.38,
+      6.08,
+      6.24,
+      6.5,
+      6.53,
+      7.07,
+      7.1,
+      7.36,
+      7.39,
+      7.68,
+      7.71,
+      7.9,
+      8.0,
+      8.13,
+      8.16,
+      8.32,
+      8.35,
+      8.48,
+      8.51,
+      8.74,
+      8.77,
+      9.18,
+      9.22,
+      9.47,
+      9.5,
+      9.6,
+      9.76
+    ],
+    "levelPerSecondDb": [
+      -26.0,
+      -18.5,
+      -16.9,
+      -18.9,
+      -20.5,
+      -16.6,
+      -16.7,
+      -17.7,
+      -18.4,
+      -18.4,
+      -22.5,
+      -21.5
+    ],
+    "silences": [],
+    "cutToNearestBeatMs": [
+      110,
+      90
+    ],
+    "cutsOnBeat": 0
+  },
+  "speech": {
+    "firstWordSeconds": 0.0,
+    "words": 23,
+    "wordsPerSecond": 2.33,
+    "spokenShare": 0.57,
+    "first3Seconds": "Editing is like storytelling. Every cut",
+    "lastLine": "It's a feeling.",
+    "text": "Editing is like storytelling. Every cut is a decision. Every frame tells a story. Editing is more than a skill. It's a feeling."
+  },
+  "voiceEmotion": [
+    {
+      "start": 0.0,
+      "end": 1.32,
+      "text": "Editing is like storytelling.",
+      "label": "neutral",
+      "score": 0.6,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 2.54,
+      "end": 4.22,
+      "text": "Every cut is a decision.",
+      "label": "neutral",
+      "score": 0.48,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 4.92,
+      "end": 6.68,
+      "text": "Every frame tells a story.",
+      "label": "happy/energetic",
+      "score": 0.74,
+      "second": "sad/low"
+    },
+    {
+      "start": 7.56,
+      "end": 8.82,
+      "text": "Editing is more than a skill.",
+      "label": "sad/low",
+      "score": 0.87,
+      "second": "neutral"
+    }
+  ],
+  "soundCharacter": [
+    {
+      "start": 0.0,
+      "top": [
+        [
+          "Indian or Bollywood style music",
+          0.35
+        ],
+        [
+          "lo-fi chill music",
+          0.27
+        ],
+        [
+          "upbeat energetic music",
+          0.12
+        ]
+      ]
+    },
+    {
+      "start": 5.0,
+      "top": [
+        [
+          "lo-fi chill music",
+          0.61
+        ],
+        [
+          "upbeat energetic music",
+          0.12
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.1
+        ]
+      ]
+    },
+    {
+      "start": 10.0,
+      "top": [
+        [
+          "whoosh transition sound effect",
+          0.69
+        ],
+        [
+          "impact or hit sound effect",
+          0.1
+        ],
+        [
+          "click or tap sound effect",
+          0.06
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "8cde8b3d4486492194a0a459dfcd0fb9",
+  "kind": "cover pick",
+  "piece": "2026-12-04_buyer-dms-imagegen",
+  "details": {
+    "option": "1",
+    "selected": {
+      "n": 1,
+      "style_no": 91,
+      "style_name": "Orange Punch / torn-paper print",
+      "hook": "Price sent. No reply. Send this next.",
+      "why": "A specific pain, bold type and a practical follow-up payoff.",
+      "generation_backend": "codex-imagegen",
+      "asset": "cover-01.png"
+    }
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-04T22:30:57",
+  "status": "delivered",
+  "saved_style_record": "C:\\Users\\Nahush Patel\\Desktop\\DEALDOCK CONTENT MANAGER\\brands\\dealdock\\brand\\style-library\\2026-12-04_buyer-dms-imagegen-option-1-436003f2.json",
+  "resume_warning": true,
+  "chat_busy": true,
+  "build_piece": "2026-12-04_buyer-dms-imagegen-v2",
+  "build_started_at": "2026-12-04T22:33:30",
+  "build_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "completed_at": "2026-12-04T22:48:08",
+  "final_piece": "2026-12-04_buyer-dms-imagegen-v2",
+  "delivery_receipt": {
+    "piece": "2026-12-04_buyer-dms-imagegen-v2",
+    "kind": "post",
+    "card_message_id": 296,
+    "url": "https://t.me/c/5915224441/2/296",
+    "album_message_ids": [
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303
+    ],
+    "status": "awaiting owner approval"
+  },
+  "owner_review": "pending",
+  "social_published": false
+}

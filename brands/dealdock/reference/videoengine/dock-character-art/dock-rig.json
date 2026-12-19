@@ -1,0 +1,36 @@
+{
+  "source": "src/characters/reference/dock-reference.webp",
+  "width": 1254,
+  "height": 940,
+  "feetY": 882,
+  "topY": 85,
+  "centerX": 627,
+  "face": {
+    "eyeLeft": {
+      "x": 518,
+      "y": 420,
+      "rx": 37,
+      "ry": 52
+    },
+    "eyeRight": {
+      "x": 763,
+      "y": 427,
+      "rx": 37,
+      "ry": 52
+    },
+    "mouth": {
+      "x": 652,
+      "y": 446,
+      "w": 102,
+      "depth": 70
+    }
+  },
+  "wingPivotLeft": {
+    "x": 336,
+    "y": 668
+  },
+  "wingPivotRight": {
+    "x": 918,
+    "y": 668
+  }
+}

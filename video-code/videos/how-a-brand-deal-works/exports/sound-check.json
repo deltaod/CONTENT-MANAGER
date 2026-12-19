@@ -1,0 +1,64 @@
+{
+  "video": "C:\\Users\\Nahush Patel\\Desktop\\VIDEO EDITOR\\motion-studio\\src\\clients\\dealdock\\videos\\how-a-brand-deal-works\\exports\\DealDock-How-A-Brand-Deal-Works-v6.mp4",
+  "platform": "instagram",
+  "duration_s": 54.1,
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "Integrated loudness",
+      "value": "-14.9 LUFS",
+      "status": "PASS",
+      "target": "-14.0 +/-1 LUFS",
+      "hard": true
+    },
+    {
+      "check": "True peak",
+      "value": "-4.7 dBTP",
+      "status": "PASS",
+      "target": "<= -1.0 dBTP",
+      "hard": true
+    },
+    {
+      "check": "Clipping",
+      "value": "0 samples at full scale",
+      "status": "PASS",
+      "target": "0",
+      "hard": true
+    },
+    {
+      "check": "Loudness range",
+      "value": "2.1 LU",
+      "status": "WARN",
+      "target": "4-9 LU (speech)",
+      "hard": false
+    },
+    {
+      "check": "First sound",
+      "value": "0.10 s",
+      "status": "PASS",
+      "target": "<= 0.3 s",
+      "hard": true
+    },
+    {
+      "check": "Dead air inside",
+      "value": "none",
+      "status": "PASS",
+      "target": "no silence > 0.6 s",
+      "hard": true
+    },
+    {
+      "check": "Ending fade",
+      "value": "0.3 dB drop in last 0.3 s",
+      "status": "WARN",
+      "target": "fades or ends on a beat",
+      "hard": false
+    },
+    {
+      "check": "Voice over music",
+      "value": "not measured (no stems)",
+      "status": "WARN",
+      "target": "pass --vo and --music, or split with Demucs",
+      "hard": false
+    }
+  ]
+}

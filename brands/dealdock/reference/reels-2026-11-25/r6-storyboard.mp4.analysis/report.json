@@ -1,0 +1,265 @@
+{
+  "file": "C:\\Users\\Nahush Patel\\Desktop\\VIDEO EDITOR\\motion-studio\\src\\clients\\dealdock\\reference\\reels-2026-11-25\\r6-storyboard.mp4",
+  "flags": [
+    {
+      "level": "warn",
+      "text": "True peak -0.57 dBTP is above -1 dBTP."
+    }
+  ],
+  "technical": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "duration": 7.96,
+    "videoCodec": "h264",
+    "pixFmt": "yuv420p",
+    "audioCodec": "aac"
+  },
+  "pacing": {
+    "shots": 3,
+    "cuts": [
+      0.67,
+      1.67
+    ],
+    "averageShotSeconds": 2.61,
+    "longestShot": {
+      "start": 1.67,
+      "seconds": 6.17
+    },
+    "cutsPerTenSeconds": 2.51
+  },
+  "motion": {
+    "firstMotionSeconds": 0.23,
+    "energyPerSecond": [
+      10.75,
+      9.02,
+      0.46,
+      7.99,
+      8.31,
+      0.32,
+      0.52,
+      0.01
+    ],
+    "staticStretches": []
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 0.67,
+      "frame": "shot-01-000.0s.jpg",
+      "text": "A Storyboard | is your vide's blu prnt!",
+      "faces": [],
+      "brightness": 0.99,
+      "sharpness": 174.1,
+      "palette": [
+        "#FDFDFD",
+        "#9E90B4",
+        "#DDD2EB"
+      ]
+    },
+    {
+      "shot": 2,
+      "start": 0.67,
+      "end": 1.67,
+      "frame": "shot-02-000.7s.jpg",
+      "text": "Blueprint | AStoryboard | is yourvideosblueprint! | 2 | 3",
+      "faces": [],
+      "brightness": 0.22,
+      "sharpness": 381.6,
+      "palette": [
+        "#141316",
+        "#F6F4F9",
+        "#5E22E9"
+      ]
+    },
+    {
+      "shot": 3,
+      "start": 1.67,
+      "end": 7.83,
+      "frame": "shot-03-001.7s.jpg",
+      "text": "Transitions",
+      "faces": [],
+      "brightness": 0.06,
+      "sharpness": 19.5,
+      "palette": [
+        "#0E0E0E",
+        "#171022",
+        "#310667"
+      ]
+    }
+  ],
+  "defects": {
+    "black": [],
+    "freeze": []
+  },
+  "loudness": {
+    "integratedLUFS": -14.36,
+    "truePeakDbTP": -0.57,
+    "rangeLU": 1.5
+  },
+  "music": {
+    "tempoBPM": 104.2,
+    "beats": 12,
+    "beatTimes": [
+      0.16,
+      0.8,
+      1.47,
+      2.05,
+      2.62,
+      3.26,
+      3.9,
+      4.58,
+      5.15,
+      5.66,
+      6.21,
+      6.75
+    ],
+    "strongOnsets": [
+      0.1,
+      0.16,
+      0.35,
+      0.38,
+      0.48,
+      0.67,
+      0.9,
+      1.06,
+      1.09,
+      1.31,
+      1.44,
+      1.47,
+      1.5,
+      1.66,
+      1.7,
+      1.73,
+      1.92,
+      2.02,
+      2.05,
+      2.21,
+      2.24,
+      2.4,
+      2.43,
+      2.59,
+      2.94,
+      2.98,
+      3.23,
+      3.26,
+      3.52,
+      3.65,
+      3.9,
+      4.1,
+      4.13,
+      4.26,
+      4.32,
+      4.58,
+      4.93,
+      4.96,
+      5.15,
+      5.18,
+      5.34,
+      5.38,
+      5.5,
+      5.66,
+      5.7,
+      5.89,
+      5.92,
+      6.43,
+      6.56,
+      6.59,
+      6.75,
+      6.88,
+      7.04,
+      7.17,
+      7.26,
+      7.3,
+      7.68
+    ],
+    "levelPerSecondDb": [
+      -17.5,
+      -21.0,
+      -16.3,
+      -20.0,
+      -20.5,
+      -17.6,
+      -17.8,
+      -24.0
+    ],
+    "silences": [],
+    "cutToNearestBeatMs": [
+      130,
+      198
+    ],
+    "cutsOnBeat": 0
+  },
+  "speech": {
+    "firstWordSeconds": 0.0,
+    "words": 23,
+    "wordsPerSecond": 3.12,
+    "spokenShare": 0.76,
+    "first3Seconds": "A storyboard is your video's blueprint. It maps scenes,",
+    "lastLine": "helping you stay organized and bring your vision to life.",
+    "text": "A storyboard is your video's blueprint. It maps scenes, camera angles, and transitions, helping you stay organized and bring your vision to life."
+  },
+  "voiceEmotion": [
+    {
+      "start": 0.0,
+      "end": 1.66,
+      "text": "A storyboard is your video's blueprint.",
+      "label": "angry/intense",
+      "score": 0.47,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 2.0,
+      "end": 4.68,
+      "text": "It maps scenes, camera angles, and transitions,",
+      "label": "neutral",
+      "score": 0.77,
+      "second": "angry/intense"
+    },
+    {
+      "start": 5.1,
+      "end": 7.36,
+      "text": "helping you stay organized and bring your vision to life.",
+      "label": "neutral",
+      "score": 0.53,
+      "second": "happy/energetic"
+    }
+  ],
+  "soundCharacter": [
+    {
+      "start": 0.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.5
+        ],
+        [
+          "upbeat energetic music",
+          0.15
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.12
+        ]
+      ]
+    },
+    {
+      "start": 5.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.54
+        ],
+        [
+          "lo-fi chill music",
+          0.13
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.11
+        ]
+      ]
+    }
+  ]
+}

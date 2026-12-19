@@ -1,0 +1,6 @@
+Rendered deliverables for this job are stored outside the studio, in the DealDock app project:
+  E:\Codex\Projects\DealDockApp\output\video\dealdock-launch-2026-11-10\deliverables\
+    dealdock-launch-v2-smooth-uncut.mp4   (composition DealDockLaunch20261110)
+    dealdock-launch-advanced-v1.mp4       (composition DealDockAdvanced20261110)
+Measured QA and source READMEs are in that folder. See WORK-CHECKPOINT.txt and LATEST.json.
+Not cleared for commercial publication: the narration was generated on the ElevenLabs Free tier.

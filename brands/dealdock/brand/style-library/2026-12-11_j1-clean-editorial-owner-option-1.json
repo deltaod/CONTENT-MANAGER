@@ -1,0 +1,109 @@
+{
+  "id": "2026-12-11_j1-clean-editorial-owner-option-1",
+  "name": "Clean editorial / off-white cobalt checklist",
+  "selected_for_source_piece": "2026-12-08_3-questions-before-yes",
+  "option": 1,
+  "selected_hook": "3 questions before you say yes to a brand.",
+  "saved_at": "2026-12-11T18:11:37.329247+05:30",
+  "original_prompt": null,
+  "original_prompt_status": "Unavailable: historical cover was code-rendered; covers.html exists. Do not invent an ImageGen original prompt.",
+  "original_reference": "C:\\Users\\Nahush Patel\\Desktop\\DEALDOCK CONTENT MANAGER\\brands\\dealdock\\brand\\style-library\\2026-12-11_j1-clean-editorial-owner-option-1-original-cover.png",
+  "final_reference": "C:\\Users\\Nahush Patel\\Desktop\\DEALDOCK CONTENT MANAGER\\brands\\dealdock\\brand\\style-library\\2026-12-11_j1-clean-editorial-owner-option-1-final-cover.png",
+  "exact_new_imagegen_jobs": "C:\\Users\\Nahush Patel\\Desktop\\DEALDOCK CONTENT MANAGER\\brands\\dealdock\\brand\\style-library\\2026-12-11_j1-clean-editorial-owner-option-1-prompts.json",
+  "prompt_history": [
+    {
+      "key": "j1-1",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 1 of this single consistent eight-slide carousel. Exact headline: '3 questions before you say yes to a brand.'. Exact body, preserving meaning and spelling: 'Where, and until when?\nWhat fee, which day?\nWhich claims?'. Recreate approved cover layout, headline huge with only 'yes' in cobalt. Below the headline, three hairline-separated checklist rows with the body questions and three empty checkboxes. Full contrast for readable row3. Remove ALL option number1, Coveroption, Mockuponly and style/footer labels. ",
+      "references": [
+        "C:/Users/Nahush Patel/Desktop/DEALDOCK CONTENT MANAGER/VIDEO/DealDock/_Content/1b Cover Picks/2026-12-08_3-questions-before-yes/cover-01.png"
+      ]
+    },
+    {
+      "key": "j1-2",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-37574c8e-8701-49a7-b644-508c47e15075.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 2 of this single consistent eight-slide carousel. Exact headline: 'Get the brief before you quote.'. Exact body, preserving meaning and spelling: 'A brand asks for your rates. Ask where the content will run, how payment works and which claims they want.'. Include one clean illustrative panel visibly labelled 'Example' containing EXACT words 'Hi! What are your rates?'. Visual: a beautifully proportioned simple unbranded phone message panel, label Example outside/above; no real app logos or made-up profile names. \nUse the attached FINAL clean cover for exact canvas, paper tone, typography, cobalt and rule weights. Match this cover, not a new visual style.",
+      "references": [
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png"
+      ]
+    },
+    {
+      "key": "j1-3",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-0a6f5b47-042a-42c3-8f59-a4db7439ea14.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 3 of this single consistent eight-slide carousel. Exact headline: 'Match the brand to your audience.'. Exact body, preserving meaning and spelling: 'In finance campaigns, where a product can be marketed can affect which creators a brand can hire. Ask which audience countries the campaign covers.'. Plain readable informational footer: 'Oleg Bevz, via Net Influencer · 7 Dec 2026'. Visual: large simple outline of a world with two highlighted generic regions as a schematic, labelled 'Example'; NO map labels, false market data or eligibility numbers. Body and source are primary. \nUse the attached FINAL clean cover for exact canvas, paper tone, typography, cobalt and rule weights. Match this cover, not a new visual style.",
+      "references": [
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png"
+      ]
+    },
+    {
+      "key": "j1-4",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-d9f7e920-3da0-4975-8173-b395b49d97f4.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 4 of this single consistent eight-slide carousel. Exact headline: 'Where can they use it, and until when?'. Exact body, preserving meaning and spelling: 'Ask for the platforms, ad use and an end date in writing.'. Include one clean illustrative panel visibly labelled 'Example' containing EXACT words 'Brand’s Instagram page only. No ads. 1–30 June 2027.'. Plain readable informational footer: 'Example terms, not a contract template'. A typographic terms slip below the question. Example label must sit directly above the fictional terms; no charts. \nUse the attached FINAL clean cover for exact canvas, paper tone, typography, cobalt and rule weights. Match this cover, not a new visual style.",
+      "references": [
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png"
+      ]
+    },
+    {
+      "key": "j1-5",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-acf654b8-1567-44c4-bef9-655beccb1e01.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 5 of this single consistent eight-slide carousel. Exact headline: 'How are you paid, and on which date?'. Exact body, preserving meaning and spelling: 'Ask whether payment is a fixed fee, commission or product exchange. Get the amount, what starts the payment clock and the due date in writing.'. A restrained four-row visual note with only these small labels: 'Payment type', 'Amount', 'Payment clock', 'Due date'. No numbers, amounts or extra claims. \nUse the attached FINAL clean cover for exact canvas, paper tone, typography, cobalt and rule weights. Match this cover, not a new visual style.",
+      "references": [
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png"
+      ]
+    },
+    {
+      "key": "j1-6",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-b650d854-d76a-4236-9e48-0f41c58a5f48.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 6 of this single consistent eight-slide carousel. Exact headline: 'Which claims can you stand behind?'. Exact body, preserving meaning and spelling: 'Ask for the exact claims and their evidence. For finance products, rules differ by country. Check with a qualified adviser when needed.'. Plain readable informational footer: 'Not legal or financial advice'. A small outlined brief-page diagram with the sole word 'Evidence?' and an 'Example' label. No fake claims or appbrand. \nUse the attached FINAL clean cover for exact canvas, paper tone, typography, cobalt and rule weights. Match this cover, not a new visual style.",
+      "references": [
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png"
+      ]
+    },
+    {
+      "key": "j1-7",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-cedf2cab-d32e-4c9e-9a19-cd853fcbe388.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 7 of this single consistent eight-slide carousel. Exact headline: 'Copy this before you send rates.'. Exact body, preserving meaning and spelling: 'Thanks for reaching out. Before I quote, please share:\nWhere you will use the content and the end date.\nThe fee type and payment date.\nThe product claims you want included.'. This is the reusable reply slide. Put the body in ONE very spacious flat white message panel labelled 'Example'. Use large type, intentional line breaks. Do not put a phone frame around the long message. No second CTA. \nUse the attached FINAL clean cover for exact canvas, paper tone, typography, cobalt and rule weights. Match this cover, not a new visual style.",
+      "references": [
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png"
+      ]
+    },
+    {
+      "key": "j1-8",
+      "path": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-ac6c7996-e258-46ba-91e3-5bd5188da362.png",
+      "prompt": "Use case: ads-marketing. Create an exceptionally well-designed finished portrait 4:5 bitmap, target 1080x1350, strict width-to-height ratio 0.8. Edge-to-edge poster, not a photo of a poster. Clear exact English words with large phone-readable text and generous safe margins. No DealDock in any case, wordmarks, logos, substitute branding, people, faces, mascots, prices or invented results. No yellow or orange. Do not copy demo Chinese, source specimen statistics, names, timestamps or imagery. Only the exact supplied words plus explicitly requested labels. Use the attached selected cover as exact CANVAS SHAPE and design-system authority: strict4:5 width/height0.8 target1080x1350, warm off-white paper #f7f5f0, near-black Helvetica/Arial-like geometric grotesk, saturated cobalt #245FD0, thin black horizontal rules, ample flat whitespace and precise left alignment. Keep ALL important words 70px or more inside edges, body comfortably large. Do not introduce serif, handwriting, textures, cards-with-shadows, new colours or generic decorative icons. No footer 'Clean editorial', no 'Swipe', no branding. The cover's circled1/optionlabels/Mockuponly are historic selection markers and MUST NOT appear. A small descriptive label 'Brand deal checklist' is allowed. Generate final postable SLIDE 8 of this single consistent eight-slide carousel. Exact headline: 'Send this to the friend who says yes to every brand DM.'. Exact body, preserving meaning and spelling: 'Not legal or financial advice.'. A type-led strong closing slide, the headline very large and 'yes' in cobalt. No illustration needed, use the ruled layout and generous whitespace. \nUse the attached FINAL clean cover for exact canvas, paper tone, typography, cobalt and rule weights. Match this cover, not a new visual style.",
+      "references": [
+        "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-c4c85002-be2b-48d1-8b28-c6fae0e18ecd.png"
+      ]
+    }
+  ],
+  "style_notes": {
+    "palette": [
+      "warm off-white",
+      "near-black",
+      "cobalt blue"
+    ],
+    "type": "Heavy Helvetica/Arial-like grotesk, sentence case",
+    "composition": "Left-aligned headline, thin rules, spaced checklist rows and labelled flat example panels",
+    "texture": "Flat off-white paper, no material/photo effect"
+  },
+  "reuse_policy": "Dormant indefinitely for other posts. Reuse only on explicit user request. Retain within this source carousel.",
+  "automatic_favourite_reuse": false,
+  "published": false,
+  "completed_carousel": {
+    "piece": "2026-12-08_3-questions-before-yes-v2",
+    "kind": "post",
+    "card_message_id": 779,
+    "url": "https://t.me/c/5915224441/2/779",
+    "album_message_ids": [
+      780,
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787
+    ],
+    "status": "awaiting owner approval"
+  }
+}

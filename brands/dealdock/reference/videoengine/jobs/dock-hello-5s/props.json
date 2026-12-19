@@ -1,0 +1,14 @@
+{
+  "profile": "landscape",
+  "fps": 30,
+  "transitionSeconds": 0.35,
+  "brand": {
+    "background": "#141414",
+    "foreground": "#ffffff",
+    "accent": "#bcbcbc",
+    "fontFamily": "Arial, sans-serif"
+  },
+  "scenes": [],
+  "audio": [],
+  "captions": []
+}

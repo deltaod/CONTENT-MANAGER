@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-06T04:36:12.045Z",
+  "file": "C:\\Users\\Nahush Patel\\Desktop\\VIDEO EDITOR\\motion-studio\\src\\clients\\dealdock\\videos\\how-a-brand-deal-works\\exports\\DealDock-How-A-Brand-Deal-Works-v6.mp4",
+  "decode": "passed",
+  "metadata": "not compared",
+  "video": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "frames": "1620",
+    "duration": "54.100000"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": "48000",
+    "integratedLUFS": "-15.02",
+    "truePeakDbTP": "-4.69",
+    "loudnessRangeLU": "2.60"
+  },
+  "humanVisualReview": "required outside this script",
+  "listeningReview": "not performed by this script",
+  "note": "Sparse diagnostic clicks do not have a programme loudness target. For production, review loudness against the selected delivery target, readability, transitions, captions and event-level A/V sync."
+}

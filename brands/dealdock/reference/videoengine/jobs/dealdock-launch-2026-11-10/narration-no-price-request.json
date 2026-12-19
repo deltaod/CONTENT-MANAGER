@@ -1,0 +1,14 @@
+{
+  "voiceId": "cjVigY5qzO86Huf0OWal",
+  "text": "[warm, steady, conversational] Somewhere between, love this, how do I join, and, I'll reply later. [lightly amused] Good enquiries. Terrible hiding spots.",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "speed": 1,
+    "use_speaker_boost": false
+  },
+  "previous_text": "Your next customer might already be in your DMs.",
+  "next_text": "Meet Deal Dock."
+}

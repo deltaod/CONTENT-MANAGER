@@ -1,0 +1,10 @@
+# Daily Instagram review, 16 December 2026
+
+Read-only Instagram Graph API check at 18:03 IST of @dealdock.io. Profile: 6 followers, 6 media. The most recent post is https://www.instagram.com/p/Dg7wtMlJX4I/, posted 14 Dec at 15:20 UTC; at this check its lifetime reach was 4, saves 0 and shares 0, roughly 45 hours after posting. This is an initial lifetime snapshot, not a matched 24-hour or 7-day comparison. The post is about a brand asking to reuse a Reel; no exact local caption/source match was found. It remains unlinked and no draft was marked posted. Raw response saved under analytics/raw/2026-12-16_instagram_api_profile-and-insights.json. No account edits.
+
+The bio currently says “3 questions, reply templates, follow-ups” and “Pilot open.” Strategy says payment follow-up nudges are not live, India is the open pilot market, and US participation is selected validation only. Account review recommendations: (1) qualify or remove “follow-ups” at an owner-approved bio edit, (2) clarify pilot market eligibility, and (3) keep craft posts varied from the newest usage-rights topic while tracking saves/shares with elapsed time. Pins/highlights and mobile link path were not inspected. Six followers and a single early reach snapshot cannot establish content performance.
+
+Production reconciliation: two prior cover-choice sets remain awaiting owner selection (2026-12-11_brand-post-4-checks-v2 and 2026-12-13_clean-caption-export-v4). No new cover batch should be created while those choices remain pending. The new camera-confidence carousel was scripted as exactly five slides per the owner’s direct brief; no artwork or Telegram delivery was made. The earlier REG design-route choice is also unanswered. The image generation stage remains blocked pending that owner choice and the older cover-selection queue. No tasks, chats, polls or schedules were added or changed.
+
+The Content Calendar and Research & SEO tabs were not updated because no Google Sheets connector is available in this run. No sheet write was attempted.
+

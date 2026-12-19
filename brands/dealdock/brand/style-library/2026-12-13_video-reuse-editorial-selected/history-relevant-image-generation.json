@@ -1,0 +1,17 @@
+{
+  "tool": "built-in ImageGen",
+  "mode": "relevant image replacement",
+  "owner_request": "USE ANY RELAVENT IMAGE",
+  "prompt": "Edit the attached editorial cover. Owner says USE ANY RELEVANT IMAGE after the mug replacement. Preserve the same refined editorial typography, exact headline 'They want to reuse your video.' and exact subheading '4 questions before you agree.', same upper layout, black on cool off-white, generous negative space, portrait1122x1402/4:5. Replace ALL red mug photographs, repeated crop cards and branching red connector lines with ONE large compelling relevant editorial photograph in the lower half: an overhead three-quarter view of a faceless creator's VIDEO EDITING WORKSPACE, with a professional unbranded mirrorless camera and lens resting beside an open laptop. Laptop screen shows a generic video-editing timeline and a preview of a simple faceless tabletop filming setup (camera filming a small unbranded object); clearly a video project, not a social media feed or product advertisement. No human figure, face, hands or portrait anywhere. No logos/wordmarks on camera or laptop; use generic hardware, no recognizable app branding, no readable UI words, fake stats or numbers. Art-directed natural window side light, charcoal desk, a restrained deep red cable accent, calm sophisticated photographic editorial treatment, realistic tactile detail and a subtle halftone-print texture. This should immediately communicate creator video production. Single image, not three duplicated mockup frames, not wave film strips, not ceramic mug, not polished3D pedestals. Keep the small exact 'Example' label near the photograph to mark the fictional setup. The ONLY readable text anywhere must be the unchanged headline, unchanged subheading and Example. No DealDock in any case, brand names, substitute branding, prices, option/page labels, watermarks, yellow/orange accents, neon, glow or generic gradients. Keep all text fully visible and readable. Deliver the whole edited cover with the new relevant image.",
+  "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-dd1b7dc1-362d-40eb-9525-e3e1a976a846.png",
+  "edit_target": "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_video-reuse-voice-draft/cover-editorial-image-v4.png",
+  "saved": "cover-editorial-creator-workspace-v5.png",
+  "stage": "cover draft; not approved or published",
+  "change": "Replaced mug collage with a fictional creator video-editing workspace, camera and laptop timeline. Editorial headline/layout retained.",
+  "visual_check": "Headline, subheading and Example label readable; no visible wordmarks/faces or clipping observed. No OCR/font-size or device crop measurement.",
+  "future_publication": "Photoreal AI-generated scene; assess applicable AI disclosure setting before publication.",
+  "liked": false,
+  "approved": false,
+  "published": false,
+  "reuse": "Other-post reuse only on explicit user request."
+}

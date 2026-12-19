@@ -1,0 +1,14 @@
+// Instagram hashtags for the winners library (Hashtag Search top posts). Max 30 unique per 7 days.
+// One per line, no #. Edit freely; lines starting with // are skipped.
+creatoreconomy
+brandcollaboration
+brandcollabs
+ugccreator
+ugccontent
+influencermarketing
+contentcreatortips
+creatortips
+instagramtips
+influencerindia
+contentcreatorindia
+brandpartnership

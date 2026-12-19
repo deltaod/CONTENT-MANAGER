@@ -1,0 +1,33 @@
+{
+  "id": "3acfefbca93549a9843958bb769b2494",
+  "kind": "revision",
+  "piece": "2026-12-13_clean-caption-export",
+  "details": {
+    "requests": [
+      "Try a different style"
+    ]
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-13T19:59:28",
+  "status": "delivered",
+  "resume_warning": true,
+  "chat_busy": true,
+  "build_piece": "2026-12-13_clean-caption-export-v2",
+  "started_at": "2026-12-13T20:01:33.9103126+05:30",
+  "delivered_piece": "2026-12-13_clean-caption-export-v2",
+  "delivery": {
+    "piece": "2026-12-13_clean-caption-export-v2",
+    "kind": "post",
+    "card_message_id": 861,
+    "url": "https://t.me/c/5915224441/2/861",
+    "album_message_ids": [
+      862
+    ],
+    "status": "awaiting owner approval"
+  },
+  "completed_at": "2026-12-13T20:04:24.346084+05:30",
+  "addresses": [
+    "Try a different style"
+  ],
+  "approval": "awaiting owner approval; not published"
+}

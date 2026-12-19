@@ -1,0 +1,72 @@
+{
+  "method": "Local normalized waveform cross-correlation of 13 original-narration windows against the delivered advanced mix",
+  "windows": [
+    {
+      "sourceSecond": 0.6,
+      "offsetMs": 25.0,
+      "correlation": 0.9702
+    },
+    {
+      "sourceSecond": 3.7,
+      "offsetMs": 25.0,
+      "correlation": 0.9897
+    },
+    {
+      "sourceSecond": 5.6,
+      "offsetMs": 25.0,
+      "correlation": 0.9388
+    },
+    {
+      "sourceSecond": 8.5,
+      "offsetMs": 25.0,
+      "correlation": 0.9691
+    },
+    {
+      "sourceSecond": 11.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9872
+    },
+    {
+      "sourceSecond": 12.9,
+      "offsetMs": 25.0,
+      "correlation": 0.9799
+    },
+    {
+      "sourceSecond": 15.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9483
+    },
+    {
+      "sourceSecond": 17.7,
+      "offsetMs": 25.0,
+      "correlation": 0.9773
+    },
+    {
+      "sourceSecond": 19.7,
+      "offsetMs": 25.0,
+      "correlation": 0.953
+    },
+    {
+      "sourceSecond": 22.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9607
+    },
+    {
+      "sourceSecond": 24.1,
+      "offsetMs": 25.0,
+      "correlation": 0.9371
+    },
+    {
+      "sourceSecond": 26.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9594
+    },
+    {
+      "sourceSecond": 27.6,
+      "offsetMs": 25.0,
+      "correlation": 0.9681
+    }
+  ],
+  "passed": true,
+  "maxAbsOffsetMs": 25.0
+}

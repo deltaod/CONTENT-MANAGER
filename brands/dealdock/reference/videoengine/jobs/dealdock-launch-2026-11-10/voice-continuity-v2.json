@@ -1,0 +1,72 @@
+{
+  "method": "Local normalized waveform cross-correlation against original uncut narration in 13 speech windows; music and effects remain in delivered mix",
+  "windows": [
+    {
+      "sourceSecond": 0.6,
+      "offsetMs": 25.0,
+      "correlation": 0.9694
+    },
+    {
+      "sourceSecond": 3.7,
+      "offsetMs": 25.0,
+      "correlation": 0.9886
+    },
+    {
+      "sourceSecond": 5.6,
+      "offsetMs": 25.0,
+      "correlation": 0.9378
+    },
+    {
+      "sourceSecond": 8.5,
+      "offsetMs": 25.0,
+      "correlation": 0.9682
+    },
+    {
+      "sourceSecond": 11.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9864
+    },
+    {
+      "sourceSecond": 12.9,
+      "offsetMs": 25.0,
+      "correlation": 0.9794
+    },
+    {
+      "sourceSecond": 15.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9468
+    },
+    {
+      "sourceSecond": 17.7,
+      "offsetMs": 25.0,
+      "correlation": 0.9758
+    },
+    {
+      "sourceSecond": 19.7,
+      "offsetMs": 25.0,
+      "correlation": 0.952
+    },
+    {
+      "sourceSecond": 22.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9596
+    },
+    {
+      "sourceSecond": 24.1,
+      "offsetMs": 25.0,
+      "correlation": 0.9361
+    },
+    {
+      "sourceSecond": 26.4,
+      "offsetMs": 25.0,
+      "correlation": 0.9584
+    },
+    {
+      "sourceSecond": 27.6,
+      "offsetMs": 25.0,
+      "correlation": 0.9673
+    }
+  ],
+  "passed": true,
+  "maxAbsOffsetMs": 25.0
+}

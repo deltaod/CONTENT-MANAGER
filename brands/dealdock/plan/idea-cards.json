@@ -1,0 +1,802 @@
+{
+ "K1": {
+  "hook": "\"30 days of usage is not forever\": usage rights are a second fee",
+  "what": "A swipe post that explains usage rights as a separate fee. It gives three questions to ask a brand: which platforms, how long, and paid ads or organic.",
+  "why": "For creators who give away usage rights for free and want a simple checklist to save and send.",
+  "proof": "Storyboard18 (1 Sep 2026) quotes three agency voices on pricing usage rights separately; four creator questions in our research ask about this surcharge.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 12
+ },
+ "K2": {
+  "hook": "Does one free registration really make a brand pay in weeks?",
+  "what": "A myth-busting swipe post that checks the claim that registering once forces brands to pay fast. Every slide shows its source, and it ends with \"ask a CA, not legal advice\".",
+  "why": "For creators chasing unpaid invoices who would send it to a friend in the same spot.",
+  "proof": "Press reports of a popular creator's claim and one Feb 2026 article; the actual law text is not yet checked, so this post is on hold.",
+  "flag": "Verify: fetch the law text first, drop if it cannot be confirmed",
+  "promo": false,
+  "format": "Carousel",
+  "score": 11
+ },
+ "K3": {
+  "hook": "Clause of the week: \"Usage rights start when you are paid.\"",
+  "what": "A single image or short swipe post that shows one fair contract line from the voluntary industry standard. It also mentions the 21-day pause and interest on late pay, so creators can ask for it.",
+  "why": "For creators about to sign a contract who want a line they can copy and save.",
+  "proof": "Storyboard18 (3 Mar 2026) reported the voluntary influencer contract standard from the industry body IIGC; one creator question in our research asked for a standard contract.",
+  "flag": "",
+  "promo": false,
+  "format": "Single image or carousel",
+  "score": 12
+ },
+ "K4": {
+  "hook": "Brand says net-90? Say this instead.",
+  "what": "A swipe post with a ready reply script for when a brand offers 90-day payment. It suggests asking for a milestone split or part payment upfront.",
+  "why": "For creators who get paid at day 90 and want exact words to use.",
+  "proof": "The Creators Index article (opened) covers payment terms, and four creator questions in our research ask how to get paid on time. The 50% upfront idea is one voice, labelled.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 11
+ },
+ "K5": {
+  "hook": "The deal was agreed in a DM and the pay date is nowhere.",
+  "what": "A swipe post that shows the problem of deals scattered across chats with no written terms, then shows DealDock as the fix. It only uses claims that are live today.",
+  "why": "For creators who track brand deals in Notes or chats and would send it to a friend who does.",
+  "proof": "Four creator questions in our research ask how to get a brand to pay; The Creators Index (opened) describes the same payment problem.",
+  "flag": "Promo post: read the product document before writing",
+  "promo": true,
+  "format": "Carousel",
+  "score": 10
+ },
+ "K6": {
+  "hook": "The brand wrote the script. Who answers for the claim?",
+  "what": "A swipe post telling creators to stop repeating claims they would not make themselves. In the voluntary template the brand answers for its claims, so ask for the claim in writing.",
+  "why": "For creators who read out a brand's script and want a safe way to push back.",
+  "proof": "Storyboard18 (3 Mar 2026) reported the voluntary contract template; a Net Influencer piece with 34 industry insiders also warns about repeating claims.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 12
+ },
+ "K7": {
+  "hook": "Did you promise 100K views in writing?",
+  "what": "A swipe post that tells creators they need not guarantee views or sales unless they agreed in writing. It lists words to look for in a contract: guaranteed, minimum and KPI.",
+  "why": "For creators who were told their pay depends on views and want to check their contract.",
+  "proof": "Storyboard18 (3 Mar 2026) reported the voluntary contract template; a Net Influencer piece with industry insiders calls brands hiding campaign targets a red flag.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 12
+ },
+ "K8": {
+  "hook": "Nobody in India is in charge of when a brand pays you.",
+  "what": "A swipe post explaining that mid-size creators (50K to 500K followers) wait longest for pay, and that no body regulates payment dates. So the date in your contract is the only rule you have.",
+  "why": "For creators still waiting on an old payment who would send it on.",
+  "proof": "The 60 to 90 day wait comes from one founder in The Creators Index (single source, labelled); four creator questions ask how to get a brand to pay.",
+  "flag": "Verify: the 60-90 day figure has one source",
+  "promo": false,
+  "format": "Carousel",
+  "score": 10
+ },
+ "K9": {
+  "hook": "2026 in creator deals: 4 things that changed for Indian creators.",
+  "what": "A year-end recap swipe post with four sourced changes, each slide showing its source. Planned for 28 to 30 Dec. It covers the contract standard, ad-rule findings, usage pricing and AI ad labels.",
+  "why": "For creators heading into January brand calls who want a quick year summary to save.",
+  "proof": "Storyboard18 (3 Mar and 1 Sep 2026); an ad-standards body report that 1,609 influencer ads were checked and 97.3% needed changes (Storyboard18, 7 Dec 2026).",
+  "flag": "Verify the exact start date of the AI ad label rule",
+  "promo": false,
+  "format": "Carousel",
+  "score": 12
+ },
+ "K10": {
+  "hook": "Net-60. From when?",
+  "what": "A how-to swipe post showing that the payment clock can start at posting, approval or invoice. It tells creators to ask which event starts it and to get a date, not just \"net-60\".",
+  "why": "For creators whose payment clock never seems to start.",
+  "proof": "Storyboard18 (3 Mar 2026) says only \"undisputed\" invoices are paid on time under the voluntary template; The Creators Index lists terms from net-30 to net-90.",
+  "flag": "Verify: editorial read, add \"ask a CA or lawyer\"",
+  "promo": false,
+  "format": "Carousel",
+  "score": 11
+ },
+ "K11": {
+  "hook": "The 21-day clock starts with a written notice.",
+  "what": "A swipe post with a copy-and-paste message creators can send when a payment date passes. It explains that the contract's 21-day pause only counts after a written notice.",
+  "why": "For creators with an overdue payment who want the exact message to send.",
+  "proof": "Four creator questions in our research ask how to get a brand to pay; Storyboard18 (3 Mar 2026) reported the voluntary contract template with the 21-day pause.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 10
+ },
+ "K12": {
+  "hook": "Usage is not whitelisting. They are two different asks.",
+  "what": "A swipe post explaining that letting a brand run ads from your handle (whitelisting) is a separate fee from usage rights. It gives three questions to ask before saying yes.",
+  "why": "For creators who agreed to ads from their own handle and want to price it properly.",
+  "proof": "Storyboard18 (1 Sep 2026) quotes agency voices, including that paid usage is now negotiated in about 35 to 45% of campaigns; four creator questions ask about this.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 11
+ },
+ "K13": {
+  "hook": "Ask for one redline. How the brand answers is the real contract.",
+  "what": "A swipe post telling creators to ask for just one change to a draft contract and watch how the brand reacts. A brand that refuses every change is a warning sign, not a rule.",
+  "why": "For creators who sign the first draft without changing anything.",
+  "proof": "Storyboard18 (3 Mar 2026) reported the voluntary contract template; a Net Influencer piece with industry insiders calls refusing changes a red flag; one creator question asked for a standard contract.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 11
+ },
+ "K14": {
+  "hook": "Your sponsored posts earn nothing in Instagram's new carousel bonuses.",
+  "what": "A news swipe post or reel saying sponsored, boosted and Collab posts earn nothing in Instagram's invite-only carousel bonus test. Country lists conflict, so nothing goes out until Instagram confirms it.",
+  "why": "For creators who mostly post sponsored carousels and wonder if they can earn bonuses.",
+  "proof": "Two articles (24 and 30 Sep 2026, both from company-run sites) and two creator questions; Instagram's own help page has not confirmed it yet.",
+  "flag": "On hold: confirm on Instagram's official help page or drop",
+  "promo": false,
+  "format": "Carousel or Reel",
+  "score": 11
+ },
+ "K15": {
+  "hook": "Your Reel got an AI label you did not earn. What can you do?",
+  "what": "A swipe post for creators whose real content was labelled as AI. It says what Instagram itself says: labels can be wrong, and posts recover when relabelled or a review is won.",
+  "why": "For creators who edited with AI tools and got flagged unfairly.",
+  "proof": "Instagram's own creators blog (2 Dec 2026) and Social Media Today (2 Dec 2026); two creator questions in our research raised this.",
+  "flag": "Verify the steps inside the Instagram app",
+  "promo": false,
+  "format": "Carousel",
+  "score": 10
+ },
+ "K16": {
+  "hook": "After you post, send the one-page results note.",
+  "what": "A swipe post with a simple template for a short results note sent after posting: reach, what the audience did, and one thing to repeat. No made-up numbers.",
+  "why": "For creators who post and then go quiet, and want a second deal.",
+  "proof": "A Net Influencer piece with 34 industry insiders says brands notice creators who share results without being asked.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 11
+ },
+ "K17": {
+  "hook": "Running late? Send this 3-line heads-up, not silence.",
+  "what": "A swipe post with a three-line message for when a draft is late: what slipped, the new date, and what you need. It explains why silence looks like a no-show.",
+  "why": "For creators who go quiet when a draft runs late and want words to use.",
+  "proof": "A Net Influencer piece with 34 industry insiders says agency teams run 4 to 5 campaigns with up to 100 creators each, so silence reads as ghosting.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 11
+ },
+ "K18": {
+  "hook": "The brand cancelled after you shot it. What does your contract say?",
+  "what": "A swipe post on cancellation fees. It says the voluntary contract template includes fees if a brand withdraws, and tells creators to ask about the kill fee, what they keep, and who owns the footage.",
+  "why": "For creators who shot a video that the brand then cancelled.",
+  "proof": "Storyboard18 (3 Mar 2026) reported the voluntary template includes cancellation fees; the amounts are not published, so none are quoted.",
+  "flag": "Verify: a second source has only been seen in search results",
+  "promo": false,
+  "format": "Carousel",
+  "score": 10
+ },
+ "K19": {
+  "hook": "Check the link before you post.",
+  "what": "A swipe post with a four-point checklist for posting day: the link, the code, the tag and the caption line. It covers common mistakes like linking to a homepage instead of the product page.",
+  "why": "For creators who want a posting-day checklist to save.",
+  "proof": "A Net Influencer piece with 34 industry insiders says brands see creators treating sales campaigns as awareness and links landing on homepages.",
+  "flag": "",
+  "promo": false,
+  "format": "Carousel",
+  "score": 10
+ },
+ "K20": {
+  "hook": "Most Indian brand deals are agreed in DMs. Does that count?",
+  "what": "A myth-bust swipe post saying drafting guides treat deals made over messages as contracts under Indian law. It tells creators what to confirm in one message: deliverables, dates and pay date.",
+  "why": "For creators who close deals in DMs and want to know where they stand.",
+  "proof": "Two Indian law-firm style guides seen only in search results (not opened), plus The Creators Index. Needs the sources opened and checked.",
+  "flag": "Verify: open the sources first; say \"ask a lawyer\"",
+  "promo": false,
+  "format": "Carousel",
+  "score": 10
+ },
+ "TH1": {
+  "hook": "Threads now lets anyone propose a community. Which would you vote for?",
+  "what": "A short text post with a question. It tells brand-deal creators that Threads lets anyone propose a community, and asks which community they would vote for.",
+  "why": "For creators who take brand deals and like to weigh in on platform news.",
+  "proof": "TechCrunch reported on 1 Dec 2026 that Threads lets users propose communities; we opened the article.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 11
+ },
+ "TH2": {
+  "hook": "Brand said yes, then went quiet. How many days before you follow up?",
+  "what": "A short text post that names a common pain, a brand going quiet after a yes, and asks followers to reply with how many days they wait before following up.",
+  "why": "For creators who hate chasing brands and want to compare notes.",
+  "proof": "One vendor report (EMARKETER with Traackr) on payment delays; single source and no Threads question logged yet.",
+  "flag": "Verify: single vendor source",
+  "promo": false,
+  "format": "Question post",
+  "score": 10
+ },
+ "TH3": {
+  "hook": "Do you tag Paid partnership on Threads, or only on Instagram?",
+  "what": "A quick poll-style post asking creators whether they use the Paid partnership label on Threads or only on Instagram.",
+  "why": "For creators unsure about ad-label rules who want to see what others do.",
+  "proof": "A Meta help page exists but we have only read its title, and vendor articles disagree. Needs checking before posting.",
+  "flag": "Verify the rule on Meta's official page",
+  "promo": false,
+  "format": "Poll question",
+  "score": 10
+ },
+ "TH4": {
+  "hook": "Nobody outside Meta has published the reply weights. Stop quoting multipliers.",
+  "what": "A short hot-take text post (under 500 characters) saying that the multipliers people quote for Threads replies are guesses, because only Meta knows them.",
+  "why": "For creators tired of made-up algorithm numbers, who might share it.",
+  "proof": "A ranking article from a vendor site, bulkpublish.com (5 Sep 2026), which we opened; single vendor source.",
+  "flag": "Verify: vendor source",
+  "promo": false,
+  "format": "Short text post",
+  "score": 10
+ },
+ "TH5": {
+  "hook": "3 searches that find brands asking for creators on Threads",
+  "what": "A plain-text checklist of three searches creators can type into Threads to find brands asking for creators. We must test the searches ourselves while logged in first.",
+  "why": "For creators who want to find brand deals and would save a ready list.",
+  "proof": "A SocialBee roundup (company-run, single source) says advanced search filters have shipped; we opened it.",
+  "flag": "Verify: test the searches while logged in first",
+  "promo": false,
+  "format": "Checklist post",
+  "score": 11
+ },
+ "TH6": {
+  "hook": "Brand sent free product and wants a scripted video by Friday. Gift or job?",
+  "what": "A short text post with a question about free product paired with a scripted video demand. It asks creators whether that is a gift or a job.",
+  "why": "For creators who get \"free product\" offers that come with real work attached.",
+  "proof": "The Nod (7 Aug 2026) reported barter being called free labour, with smaller creators offered barter; we opened it. No Threads question logged yet.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 13
+ },
+ "TH7": {
+  "hook": "First brand deal, contract has no pay date. Ask them to add one?",
+  "what": "A short text post asking new creators whether they would ask a brand to add a pay date to a contract that has none, or just assume it is fine.",
+  "why": "For newer creators facing their first contract who want to hear what others do.",
+  "proof": "Storyboard18 (3 Mar 2026) reported the contract standard with written scope and payment timelines; The Creators Index lists payment terms from net-30 to net-90.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 12
+ },
+ "TH8": {
+  "hook": "New brand, no history together. Ask for half upfront?",
+  "what": "A poll-style post asking creators whether they ask a new brand for 50% upfront or worry it will scare the brand off.",
+  "why": "For creators working with a brand for the first time who want a price-the-risk answer.",
+  "proof": "The Creators Index (opened) says documented payment history can support asking 50% upfront; single source. Indian creator guides say 50/50 is common, but that is not a survey.",
+  "flag": "Verify: single source",
+  "promo": false,
+  "format": "Poll question",
+  "score": 12
+ },
+ "TH9": {
+  "hook": "You sold an organic post. The brand runs it as an ad. Allowed?",
+  "what": "A short text post asking whether a creator's contract stops a brand from turning an organic post into an ad. It prompts creators to check their own contract.",
+  "why": "For creators whose posts were later used as ads without a new fee.",
+  "proof": "Storyboard18 (3 Mar 2026) reported that reuse should stay within the agreed scope and duration, after fees are paid; creator guides describe ad-reuse disputes.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 12
+ },
+ "TH10": {
+  "hook": "Brand says no budget but wants the video. Smaller scope or hold your rate?",
+  "what": "A poll-style post asking creators whether they shrink the work or hold their rate when a brand says there is no budget.",
+  "why": "For creators facing lowball offers who want to see how others answer.",
+  "proof": "The Nod (7 Aug 2026), opened, reported that creators undercut each other and accept lowball offers; counter-or-hold advice comes from creator guides.",
+  "flag": "",
+  "promo": false,
+  "format": "Poll question",
+  "score": 12
+ },
+ "TH11": {
+  "hook": "Is \"subject to brand approval\" a way to delay your payment?",
+  "what": "A weekly Reply Hour post that answers a creator question in full: whether \"subject to brand approval\" can delay payment, and what to ask the brand to add.",
+  "why": "For creators who spot vague approval wording in contracts.",
+  "proof": "The Creators Index (opened) quotes critics who call \"subject to brand approval\" an open-ended delay. We still need a real creator question before posting.",
+  "flag": "Needs a real creator question first",
+  "promo": false,
+  "format": "Answer post",
+  "score": 12
+ },
+ "TH12": {
+  "hook": "Can a brand cancel after you have already shot the video?",
+  "what": "A weekly Reply Hour post that answers in full what a contract should say if a brand cancels after you have shot the video.",
+  "why": "For creators who fear losing paid work after filming.",
+  "proof": "Storyboard18 (3 Mar 2026) reported the contract standard has cancellation fees if the brand withdraws without your fault; amounts are not reported, so none are quoted.",
+  "flag": "Needs a real creator question first",
+  "promo": false,
+  "format": "Answer post",
+  "score": 13
+ },
+ "TH13": {
+  "hook": "Net 60. Net 60 from which date? Ask this before you sign.",
+  "what": "A weekly Reply Hour post that explains the payment clock can start on different dates, and tells creators to ask which one before signing.",
+  "why": "For creators who agreed to net-60 without asking when the clock starts.",
+  "proof": "The Creators Index (opened) says a January post can be paid in April on net-30 to net-90 terms. Similar to Instagram K4 but on the clock start date.",
+  "flag": "Verify: close to an Instagram idea, keep the clock-start angle",
+  "promo": false,
+  "format": "Answer post",
+  "score": 12
+ },
+ "TH14": {
+  "hook": "Before you clear your chats, screenshot 3 things from every deal.",
+  "what": "A plain-text checklist for year-end: screenshot the pay date, the usage scope and the approval message from every deal before clearing chats.",
+  "why": "For creators tidying up for the new year who need proof if a payment is disputed.",
+  "proof": "The Nod (7 Aug 2026), opened, reported creators chasing months-old payments, with some writing them off. The checklist itself is our own advice.",
+  "flag": "",
+  "promo": false,
+  "format": "Checklist post",
+  "score": 12
+ },
+ "TH15": {
+  "hook": "We build DealDock for the DM where a brand deal starts.",
+  "what": "A short founder-style post saying DealDock drafts replies and you approve each one. It ends with a soft question: which part takes longest, the first reply, the rate answer or the follow-up?",
+  "why": "For creators who lose time on brand DMs and might want a tool.",
+  "proof": "Our own list of true product claims: it drafts, never sends by itself, and works with Instagram DMs and email.",
+  "flag": "Promo post: read the product document first, no link",
+  "promo": true,
+  "format": "Question post",
+  "score": 11
+ },
+ "TH16": {
+  "hook": "Do you post your rate publicly? Does it help or hurt?",
+  "what": "A poll-style post asking creators if a public rate helps every creator or just gives brands a number to push down.",
+  "why": "For creators who debate whether to share their prices.",
+  "proof": "The Nod (7 Aug 2026), opened, reported that creators undercut each other and stay silent about bad brands.",
+  "flag": "",
+  "promo": false,
+  "format": "Poll question",
+  "score": 12
+ },
+ "TH17": {
+  "hook": "Brand paid 6 months late. Naming them publicly: justified or risky?",
+  "what": "A poll-style post asking whether naming a late-paying brand publicly is justified or a career risk. It asks the question only and names no real brand.",
+  "why": "For creators who have been paid late and want to debate calling it out.",
+  "proof": "The Nod (7 Aug 2026) reported payment came after a threat to name brands; The Creators Index says public callouts risk exclusion from agency lists. Both opened.",
+  "flag": "Never name a real brand",
+  "promo": false,
+  "format": "Poll question",
+  "score": 12
+ },
+ "TH18": {
+  "hook": "Would any brand sign a voluntary contract standard for a creator under 50K?",
+  "what": "A short hot-take post (under 500 characters): a voluntary contract standard will be signed first by brands that already pay on time. Would any brand sign it for a small creator?",
+  "why": "For creators who doubt a voluntary standard will help small accounts.",
+  "proof": "Storyboard18 (3 Mar 2026) says the standard is voluntary and adoption is early; The Creators Index says no body has authority over brand-creator contracts.",
+  "flag": "",
+  "promo": false,
+  "format": "Short text post",
+  "score": 12
+ },
+ "TH19": {
+  "hook": "Brand budgets reset in January. Pitch now, or wait for 1 Jan?",
+  "what": "A poll-style post asking creators whether to pitch brands now or wait until January, when budgets reset. It fits the next two weeks.",
+  "why": "For creators planning their year-end outreach.",
+  "proof": "Two vendor guides (Lookfluence and Collabios), seen only in search snippets, say budgets reset in January and Q4 rates are higher.",
+  "flag": "Verify: vendor snippets only, not opened",
+  "promo": false,
+  "format": "Poll question",
+  "score": 12
+ },
+ "TH20": {
+  "hook": "Should Indian creators have a guild that sets standard contracts?",
+  "what": "A short post with a question about a creator guild or trade union that sets standard contracts, asking who would actually join.",
+  "why": "For creators who want collective power but doubt anyone would organise.",
+  "proof": "The Nod (7 Aug 2026), opened, quotes creators calling for a guild or union and saying creators do not stand up for each other.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 13
+ },
+ "X1": {
+  "hook": "IAB will define a \"view\" by July 2027. Until then, your contract decides.",
+  "what": "A short news post: IAB won't set a standard value for creator posts but will define a \"view\" by July 2027. Until then, your pay rests on what your contract says.",
+  "why": "For creators who want to know which number their pay rests on.",
+  "proof": "Digiday reported this on 2 Dec 2026; we opened the article.",
+  "flag": "",
+  "promo": false,
+  "format": "News post",
+  "score": 12
+ },
+ "X2": {
+  "hook": "Brands put 44% of creator spend into paid ads. Your post is an ad.",
+  "what": "A data card saying brands now put 44% of creator spend ($52B of $116B) into paid media, more than sponsored posts (28%). It tells creators their post is increasingly an ad the brand runs.",
+  "why": "For creators who want to understand how brands use their posts and price accordingly.",
+  "proof": "Ad Age's Creator Brief, using Madison and Wall figures, 19 Nov 2026: 44% of creator spend goes to paid media; we opened it.",
+  "flag": "",
+  "promo": false,
+  "format": "Data card",
+  "score": 12
+ },
+ "X3": {
+  "hook": "Myth: a brand deal means you post it. Fact: they pay you.",
+  "what": "A short myth-versus-fact post saying that \"creator as production studio\" is the fastest-growing spend line, around 20% a year: brands pay creators to make content, then post it themselves.",
+  "why": "For creators who want to know that being paid to produce is a growing category.",
+  "proof": "Ad Age's Creator Brief, using Madison and Wall figures, 19 Nov 2026, says this spend line is growing about 20% a year; we opened it.",
+  "flag": "",
+  "promo": false,
+  "format": "Text post",
+  "score": 11
+ },
+ "X4": {
+  "hook": "The two clauses nobody prices: revisions and exclusivity",
+  "what": "A 5-post thread where each post covers one clause: rounds of edits, category lock and how long it lasts. Each post stands alone.",
+  "why": "For creators who price the post but forget the terms around it.",
+  "proof": "A creator account (@CHAINISLE_MCN) said terms matter as much as rate (counts not verified); four creator questions in our sample ask about usage and terms.",
+  "flag": "Verify the clause facts",
+  "promo": false,
+  "format": "Thread",
+  "score": 11
+ },
+ "X5": {
+  "hook": "\"Long-term partnership\" in a brief is a mood, not a scope.",
+  "what": "A one-line post telling creators that \"long-term partnership\" means nothing until the brief says how many posts, which dates and what end date.",
+  "why": "For creators who get vague partnership promises and want a way to ask for specifics.",
+  "proof": "A one-liner pattern from a creator account (@Aazarshad), engagement counts not verified, plus creator questions about usage.",
+  "flag": "Verify: lowest score in the pool, counts unverified",
+  "promo": false,
+  "format": "One-line post",
+  "score": 9
+ },
+ "X6": {
+  "hook": "\"Digital media\" in a usage clause includes paid ads. Ask for channels.",
+  "what": "A short post explaining that a usage clause saying only \"digital media\" can include paid ads. It tells creators to ask for each channel listed, with an end date. It uses a labelled example.",
+  "why": "For creators who sign vague usage clauses and want one line to ask for.",
+  "proof": "A one-clause, one-cost post pattern from a creator account (@Unreal_Dreamer, counts not verified), plus four creator questions about usage length.",
+  "flag": "Verify the definitions",
+  "promo": false,
+  "format": "Text post",
+  "score": 10
+ },
+ "X7": {
+  "hook": "63% of brand-creator relationships ended after one collaboration.",
+  "what": "A one-line data post: in one US dataset, 63% of brand-creator relationships ended after a single collaboration. So price the post you are quoting as the only one.",
+  "why": "For creators who plan on repeat work and should price as if there is none.",
+  "proof": "Influencer Marketing Factory's Brand Deals Report 2026, reported by Hello Partner on 13 May 2026; the sample size is not stated, so say \"one dataset\".",
+  "flag": "",
+  "promo": false,
+  "format": "Data post",
+  "score": 12
+ },
+ "X8": {
+  "hook": "\"Subject to our standard terms\" with a link? The link is the contract.",
+  "what": "A short post telling creators that when a brief points to a terms link, the link is the contract, so open it before saying yes. It uses a labelled example.",
+  "why": "For creators who accept briefs without reading linked terms.",
+  "proof": "Two creator accounts (@CHAINISLE_MCN and @TechWithTimm) posted that terms and fine print matter; engagement counts not verified.",
+  "flag": "Verify",
+  "promo": false,
+  "format": "Text post",
+  "score": 10
+ },
+ "X9": {
+  "hook": "Only 51% of marketers say they have full clarity into creator payments.",
+  "what": "A quote card saying only 51% of marketers have full clarity into influencer payments, and telling creators to ask their brand contact who approves theirs.",
+  "why": "For creators who wait on payments and want to know who to ask.",
+  "proof": "ANA's Influencer Marketing Agency Compensation report: 106 US-style marketers surveyed from 1 Oct to 1 Dec 2025, reported by Marketing Dive on 6 Mar 2026.",
+  "flag": "",
+  "promo": false,
+  "format": "Quote card",
+  "score": 11
+ },
+ "X10": {
+  "hook": "Brand spend on creators rose 171%. Median payment stayed flat. Where did it go?",
+  "what": "A short question post: average brand spend on creator programs rose 171% in a year, median payment per campaign was \"stagnant\", and the top 10% of creators took 62% of payments. No dollar amounts.",
+  "why": "For creators who feel budgets are growing but their pay is not.",
+  "proof": "CreatorIQ's State of Creator Compensation release (21 Jan 2026) and its 2025-26 survey (BusinessWire, 1 Oct 2025); two reports, so both are labelled.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 11
+ },
+ "X11": {
+  "hook": "\"Net 30\" from what? Publication, approval or invoice?",
+  "what": "A short reply-style post explaining that \"net 30\" can start on publication, approval or invoice, so ask which one and get it in writing. It uses a labelled example.",
+  "why": "For creators waiting on payment who do not know when the clock started.",
+  "proof": "Our logged creator questions: two asked \"pay on delivery or 30-90 days?\" and two asked about months-late pay, plus a creator account (@kaysan).",
+  "flag": "Verify",
+  "promo": false,
+  "format": "Text post",
+  "score": 10
+ },
+ "X12": {
+  "hook": "Brand offers \"performance pay\"? Ask what the fixed fee underneath is.",
+  "what": "A reply template: before agreeing to performance pay, ask for the fixed fee underneath, what counts as a sale, and how long the attribution window runs.",
+  "why": "For creators offered commission-style deals who want exact questions to ask.",
+  "proof": "Modash survey of 50+ marketers (8 Dec 2025, company's own data, check before using): 61% used performance pay in 2025; over 23% said creators accept only with a flat fee.",
+  "flag": "Vendor data, check before using",
+  "promo": false,
+  "format": "Reply template",
+  "score": 11
+ },
+ "X13": {
+  "hook": "15 Dec is an advance-tax date in India. Unpaid deals may count.",
+  "what": "A short post telling creators that 15 Dec is an advance-tax date in India and to ask their CA whether unpaid brand money counts this quarter. It says clearly it is not tax advice.",
+  "why": "For Indian creators with unpaid brand deals near the tax deadline.",
+  "proof": "Our moments calendar for the date (still needs a check with a CA) and two creator questions asking about tax on money not yet received.",
+  "flag": "Verify the date and rule with a CA before posting",
+  "promo": false,
+  "format": "News post",
+  "score": 10
+ },
+ "X14": {
+  "hook": "One post, then silence. The wrap-up note that gets you a second deal.",
+  "what": "A 4-post thread on sending a wrap-up note after a campaign: results in plain numbers, what you would do next, and one line about next quarter's budget. Each post stands alone.",
+  "why": "For creators who want repeat deals instead of one-offs.",
+  "proof": "Hello Partner (13 May 2026): 63% of relationships were one-off; Modash survey (8 Dec 2025, company's own data): 54% ran more long-term deals in 2025.",
+  "flag": "Part vendor data, check before using",
+  "promo": false,
+  "format": "Thread",
+  "score": 10
+ },
+ "X15": {
+  "hook": "\"Whitelisting\" means ads run from your handle. Ask three things.",
+  "what": "A short post explaining whitelisting as ads running from your handle, and the three questions to ask: how long, which spend cap, and who can pause it. It uses a labelled example.",
+  "why": "For creators asked to allow ads from their own account.",
+  "proof": "The usage and whitelisting question showed up 4 times in our logged creator questions, though not every week.",
+  "flag": "Verify the definition",
+  "promo": false,
+  "format": "Text post",
+  "score": 10
+ },
+ "X16": {
+  "hook": "Hot take: lead your rate card with engagement rate, not followers.",
+  "what": "A hot-take data post: 90% of marketers judge creator content on engagement rate, 87% on impressions and 86% on reach. So lead your rate card with engagement. It says the sample is small.",
+  "why": "For creators building a rate card who want to know what brands look at.",
+  "proof": "An ANA survey of 106 marketers (Oct to Dec 2025), reported by Marketing Dive on 6 Mar 2026; we opened it.",
+  "flag": "Small sample, say so",
+  "promo": false,
+  "format": "Data post",
+  "score": 11
+ },
+ "X17": {
+  "hook": "Before you raise your January rates, list every unpaid 2026 deal.",
+  "what": "A checklist post telling creators to list each unpaid 2026 deal with the date it was due before raising rates. It notes gifting campaigns end 25 Dec, so some money lands in January.",
+  "why": "For creators doing year-end cleanup who want to know what they are owed.",
+  "proof": "Our moments calendar (year-end rows) and four creator questions about pay timing in our sample.",
+  "flag": "",
+  "promo": false,
+  "format": "Checklist post",
+  "score": 10
+ },
+ "X18": {
+  "hook": "A six-line brand brief and the four questions it never answers",
+  "what": "A teardown post that shows a made-up, clearly labelled brief and the four questions it leaves out: how many posts, which dates, usage end date and who pays when.",
+  "why": "For creators who want to spot gaps in briefs before saying yes.",
+  "proof": "A radar note from 9 Dec and a fine-print listicle pattern from a creator account (@TechWithTimm, counts not verified). The example brief is invented and labelled.",
+  "flag": "Verify",
+  "promo": false,
+  "format": "Text post",
+  "score": 10
+ },
+ "X19": {
+  "hook": "We made one rule early: DealDock drafts, you approve, nothing sends itself.",
+  "what": "A build-log post about DealDock's rule: it drafts a reply in your voice, you approve it, nothing sends itself. It ties this to X now labelling machine-written replies. No links or asks.",
+  "why": "For creators who worry about AI sending messages on their behalf.",
+  "proof": "Our own product document (never auto-send rule) plus one community site, thexalgorithmbook.com (5 Dec 2026), on X labelling machine-written replies.",
+  "flag": "Promo post, single community source: verify",
+  "promo": true,
+  "format": "Build-log post",
+  "score": 10
+ },
+ "X20": {
+  "hook": "A brief that says \"comment LINK\"? X may now score that lower.",
+  "what": "A short news post: X's AI review now treats asking for replies or shares as a negative and lowers a post's score. Creators should ask the brand if the call to action can change.",
+  "why": "For creators whose briefs ask for \"comment LINK\" style calls to action.",
+  "proof": "One community site, thexalgorithmbook.com (4 to 5 Dec 2026), opened; single source and must be confirmed against the original code repository.",
+  "flag": "Verify: single community source",
+  "promo": false,
+  "format": "News post",
+  "score": 10
+ },
+ "L1": {
+  "hook": "Usage rights are not one line: split them into 5 clauses.",
+  "what": "An 8-slide PDF swipe post that splits usage rights into five clauses: organic use, paid use, whitelisting, exclusivity and duration. No prices are shown.",
+  "why": "For managers who sign creator deals and want a clear checklist to save.",
+  "proof": "An IAB survey reported by Tubefilter on 12 Nov 2026 found 66% back standard contract terms; vendor guides on separate line items are search results only.",
+  "flag": "Verify: vendor guides not opened",
+  "promo": false,
+  "format": "PDF swipe post",
+  "score": 11
+ },
+ "L2": {
+  "hook": "Brands and agencies report zero confidence in the metrics they get.",
+  "what": "A text post with data showing a confidence gap in creator metrics, and telling brands to put the measurement definition in the brief. It says the sample is small.",
+  "why": "For agency leads who write briefs and want to avoid metric disputes.",
+  "proof": "An IAB survey of 53 brand and agency leaders, reported by Tubefilter on 12 Nov 2026; we opened it. The sample is small, so say so.",
+  "flag": "Small sample, say so",
+  "promo": false,
+  "format": "Data post",
+  "score": 12
+ },
+ "L3": {
+  "hook": "Where the logo goes in the first seconds, and what it costs you.",
+  "what": "A guide post with a brief checklist for when to show the brand's logo in a creator video. It is based on figures showing 36% versus 12% attention before the brand appears.",
+  "why": "For brand marketers writing the next creator brief.",
+  "proof": "A playbook from xpln.ai, a company, reported by thekeyword.co on 8 Dec 2026: 36% versus 12% pre-brand attention. Company's own data, check before using.",
+  "flag": "Vendor data, check before using",
+  "promo": false,
+  "format": "Guide post",
+  "score": 11
+ },
+ "L4": {
+  "hook": "The one clause you now refuse to leave out of a creator contract?",
+  "what": "A one-question post asking industry experts for their must-have contract clause. Replies feed our research notes. No tagging.",
+  "why": "For managers who read the replies and save the best answers.",
+  "proof": "An IAB survey (Tubefilter, 12 Nov 2026) found 66% back standard contract terms, and guides disagree on how to price usage.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 12
+ },
+ "L5": {
+  "hook": "46% of creators rely on brand deals for most income.",
+  "what": "A data post with two figures: 46% of creators rely on brand deals for most of their income, and 35% say inconsistent deals are their top barrier. It adds what managers can standardise.",
+  "why": "For talent managers who want data to justify standard deal terms.",
+  "proof": "A CreatorIQ and influencers.club survey of 5,095 creators, reported by Tubefilter on 16 Aug 2026; we opened it.",
+  "flag": "",
+  "promo": false,
+  "format": "Data post",
+  "score": 12
+ },
+ "L6": {
+  "hook": "One creator deal leaves six pieces of paper. Where does yours live?",
+  "what": "An 8-slide PDF swipe post mapping the six documents in a deal: brief, quote, contract, approvals, usage scope and pay confirmation, and where each gets lost. No prices.",
+  "why": "For producers who run deals across email and chat.",
+  "proof": "AuthoredUp (company data, check before using, 5 Nov 2026): documents get 12.92% of saves versus 4.88% for posts. IAB (Tubefilter, 12 Nov 2026): 66% back standard terms.",
+  "flag": "Part vendor data, check before using",
+  "promo": false,
+  "format": "PDF swipe post",
+  "score": 11
+ },
+ "L7": {
+  "hook": "Same word, two meanings: how legal and managers read deal terms.",
+  "what": "An 8-slide PDF glossary with one plain sentence per term for exclusivity, deliverable, approved, revision, live and term, comparing how a brand's legal team and a talent manager read each.",
+  "why": "For junior coordinators learning creator deals who would save a glossary.",
+  "proof": "An IAB survey (Tubefilter, 12 Nov 2026): 66% back standard terms and 31% cite pricing inconsistency. The term examples are our own writing.",
+  "flag": "Verify the term examples before scripting",
+  "promo": false,
+  "format": "PDF swipe post",
+  "score": 10
+ },
+ "L8": {
+  "hook": "38% of leaders in IAB's survey back agency fee transparency.",
+  "what": "A data post on what a fee line in a creator proposal can show, so brands compare quotes like with like. It says the sample is small.",
+  "why": "For agency leads who write proposals and want clearer fee lines.",
+  "proof": "An IAB survey of 53 leaders, reported by Tubefilter on 12 Nov 2026, found 38% back agency fee transparency; we opened it.",
+  "flag": "Small sample, say so",
+  "promo": false,
+  "format": "Data post",
+  "score": 12
+ },
+ "L9": {
+  "hook": "Rewrite \"keep it authentic\" into three instructions a creator can deliver.",
+  "what": "A before-and-after text post that turns the vague brief line \"keep it authentic\" into three instructions a creator can deliver and a brand can check.",
+  "why": "For brand marketers writing the next brief.",
+  "proof": "A xpln.ai playbook (company's own data, check before using), reported by thekeyword.co on 8 Dec 2026, on creator ad attention and when the brand appears.",
+  "flag": "Vendor data, check before using",
+  "promo": false,
+  "format": "Guide post",
+  "score": 11
+ },
+ "L10": {
+  "hook": "ASCI checked 1,609 influencer ads and 97.3% needed changes.",
+  "what": "A data post on the Indian ad-standards body's finding, then a question: in a brief, who owns the disclosure line, the brand or the creator? Not legal advice.",
+  "why": "For agency account leads who share responsibility for ad disclosure.",
+  "proof": "ASCI's 2025-26 report, reported by Storyboard18 on 7 Dec 2026 and Manifest on 28 May 2026: 1,609 influencer ads reviewed, 97.3% needed changes.",
+  "flag": "",
+  "promo": false,
+  "format": "Data post",
+  "score": 12
+ },
+ "L11": {
+  "hook": "Before legal reads the contract, write the one-page deal sheet.",
+  "what": "A guide post listing what a one-page deal sheet holds: fee line, deliverables, dates, usage scope, approver and pay trigger. The contract must match it. No amounts.",
+  "why": "For managers who sign deals and want a quick check before legal reviews.",
+  "proof": "An IAB survey (Tubefilter, 12 Nov 2026) found 66% back standard contract terms; one creator question in our research asked for a standard contract.",
+  "flag": "",
+  "promo": false,
+  "format": "Guide post",
+  "score": 11
+ },
+ "L12": {
+  "hook": "Three quotes for the \"same\" video are three different jobs.",
+  "what": "A guide post telling buyers to send a scope sheet (deliverables, rounds, usage window) before asking for a number, so quotes can be compared fairly.",
+  "why": "For agency buyers collecting quotes from several creators.",
+  "proof": "An IAB survey (Tubefilter, 12 Nov 2026): 31% of leaders cite pricing inconsistency; one creator question asked why pricing is inconsistent.",
+  "flag": "",
+  "promo": false,
+  "format": "Guide post",
+  "score": 12
+ },
+ "L13": {
+  "hook": "A licence is not ownership.",
+  "what": "A five-line text post on who owns the raw footage and the final edit, and what a brand may do with each. Not legal advice.",
+  "why": "For brand lawyers and managers who sign creator contracts.",
+  "proof": "Storyboard18 (3 Mar 2026) on the contract standard covers usage terms, but the ownership point itself still needs a source.",
+  "flag": "Still needs a source for the ownership point",
+  "promo": false,
+  "format": "Guide post",
+  "score": 12
+ },
+ "L14": {
+  "hook": "The brand adds a second video because you are already shooting.",
+  "what": "A guide post with a one-line change note that keeps scope, dates and pay in step when a brand adds work mid-shoot.",
+  "why": "For producers who take the call when a brand adds extra work.",
+  "proof": "The Nod (7 Aug 2026), opened, reported scope creep and no-budget asks; one creator question in our research raised pricing.",
+  "flag": "",
+  "promo": false,
+  "format": "Guide post",
+  "score": 11
+ },
+ "L15": {
+  "hook": "A creator quote lands at twice your budget. First question you ask?",
+  "what": "A one-question post asking agency and brand experts what they ask first when a creator quote is double their budget. Replies feed our research notes.",
+  "why": "For agency and brand buyers who save the replies.",
+  "proof": "An IAB survey (Tubefilter, 12 Nov 2026): 31% of leaders cite pricing inconsistency; one creator question in our research raised it.",
+  "flag": "",
+  "promo": false,
+  "format": "Question post",
+  "score": 11
+ },
+ "L16": {
+  "hook": "Which of your 2026 deals still bind you in 2027?",
+  "what": "A year-end PDF checklist for listing the usage and exclusivity end dates that lapse or renew in January. No prices.",
+  "why": "For talent managers closing the year who need to know which deals still apply.",
+  "proof": "Our year-end moments calendar and Storyboard18 (3 Mar 2026) on usage terms; AuthoredUp (company data, check before using) says PDF documents get saved more.",
+  "flag": "",
+  "promo": false,
+  "format": "PDF swipe post",
+  "score": 12
+ },
+ "L17": {
+  "hook": "Discovery is not what breaks creator deals. The paper trail is.",
+  "what": "A hot-take news post: LinkedIn is building creator discovery for select brands, but 35% of creators name inconsistent deals as their top barrier. Use only this angle.",
+  "why": "For marketers who see platform news and may agree that terms matter more.",
+  "proof": "ppc.land (10 Jun 2026) on LinkedIn's creator marketplace test; CreatorIQ via Tubefilter (16 Aug 2026): 35% of creators cite inconsistent deals. Both opened.",
+  "flag": "Old news (June): fresh angle only, never as launch news",
+  "promo": false,
+  "format": "News post",
+  "score": 11
+ },
+ "L18": {
+  "hook": "Five 2026 reports, one finding: the terms are the problem, not the talent.",
+  "what": "A roundup data post combining five 2026 reports, each number shown with its source and sample: standard terms, inconsistent deals, payment clarity, paid media spend and one-off relationships.",
+  "why": "For managers who save it as a citable list of figures.",
+  "proof": "IAB, CreatorIQ, ANA, Ad Age and Hello Partner reports from 2026, all opened; each figure must be re-checked before scripting.",
+  "flag": "Re-check each number before scripting",
+  "promo": false,
+  "format": "Data post",
+  "score": 12
+ },
+ "L19": {
+  "hook": "Brand briefs land on the creator's phone and never reach the manager.",
+  "what": "A soft company note for talent managers about DealDock's sorted inbox, where the creator approves every reply. No roster feature claim, no numbers, no prices.",
+  "why": "For talent managers whose creators receive briefs on their own phones.",
+  "proof": "Our own product document names this manager pain, and our list of true claims covers drafts, creator approval before sending, Instagram DMs and email.",
+  "flag": "Promo post: no roster claim",
+  "promo": true,
+  "format": "Company note",
+  "score": 10
+ },
+ "L20": {
+  "hook": "The standard creator contract will arrive as a brand procurement form first.",
+  "what": "A hot-take post: the side that writes the form sets the defaults, so creators should bring their own rider. It labels itself as opinion.",
+  "why": "For managers who negotiate riders and want a view to argue with.",
+  "proof": "An IAB survey of 53 leaders reported by Tubefilter on 12 Nov 2026: 66% back standard terms. Who answered the survey is still to be checked.",
+  "flag": "Verify who the survey respondents were",
+  "promo": false,
+  "format": "Hot-take post",
+  "score": 11
+ }
+}

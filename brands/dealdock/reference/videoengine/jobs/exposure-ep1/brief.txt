@@ -1,0 +1,5 @@
+User request (21 Nov 2026): make "Exposure" from DealDock Content/character-story-scripts.md, in the style of the reference videos in DealDock Content/refference (engaging, informative + funny, strong emotions).
+Rules: the character (internal name Dock) is never named on screen or in the voiceover; not promotional.
+Story (11 s): a "Collab? We'll give you exposure" DM, the character is thrilled; a gift box floats down; it holds one sticker; deadpan stare and a single tear; tip "Ask: What's the budget for this?"; determined; ends "Politely." with a wink.
+Voice: ElevenLabs premade "Jessica" (cute, playful), one line per emotion. Free-tier account on 21 Nov 2026, so not cleared for commercial posting.
+SFX: CC0 bundled library. Music and the sad "wah-wah" sting are synthesised originals.

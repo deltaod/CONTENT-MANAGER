@@ -1,0 +1,47 @@
+{
+  "record_type": "revision source history; not an owner-liked favourite",
+  "owner_note": "Try a different style",
+  "parent_prompt_verbatim": {
+    "tool": "built-in ImageGen",
+    "mode": "generate",
+    "prompt": "Use case: ads-marketing. Create a finished, exquisitely composed portrait 4:5 Instagram educational bitmap, target 1080x1350, not a photograph of a poster or book. A fresh bookcraft-inspired export field note: warm ivory paper (#F4EFE5), near-black serif type, deep burgundy (#7E2439) annotations, subtle paper grain, book gutters and thin rules. Contemporary English editorial print, beautifully restrained, tactile and aesthetic. Large type, comfortable line lengths, no cramped tiny notes. Full bleed paper background, flat stylised ink/paper art, not photoreal. Upper half has this exact large headline broken into intentional lines: 'Export one copy without the captions.' Below in readable type: 'Burned-in text becomes part of the video image.' Centre/lower area: a generously spaced two-part archival file example, equal visual weight for both versions, clearly labelled 'Example'. Above both, prominent phrase 'Keep both versions.' Left paper/file tab: 'lesson-clean.mp4' and 'No captions'. Right paper/file tab: 'lesson-captioned.mp4' and 'Captions in video'. Small simple film-frame pictograms distinguish empty picture and picture with caption bars, no new lettering. The two filenames must fit without clipping. Under the example in comfortably readable body: 'Keep the project and editable captions too.' Bottom single CTA: 'Save for your next export.' Small but readable plain footer: 'Source: Adobe Help'. Every listed string exactly once. Retain ample outer safe margins ~80px; keep footer fully inside. No chapter/page numbers, Chinese writing, stamps, people, faces, mascot, logos, wordmarks, DealDock in any case, replacement branding, prices, fake results, charts, extra captions, option labels, watermarks or orange/yellow accents. Burgundy is wine red, not rust/orange. Bookcraft grammar informs hierarchy and white space, not copying any existing composition. It should feel collectable and highly legible on a phone.",
+    "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-dd524944-93b9-436c-8305-e96c6e5832c8.png",
+    "reference_specimen": "C:/Users/Nahush Patel/.claude/skills/huashu-design/assets/style-specimens/east/01-lu-jingren-bookcraft.jpg",
+    "reference_role": "Inspected for typography/layout grammar; not used as an edit target. No historical favourite reuse.",
+    "style_no": 5,
+    "edit_history": [],
+    "branding": "None; Adobe Help is plain source attribution",
+    "actual_native_dimensions": [
+      1122,
+      1402
+    ]
+  },
+  "revision_prompt_verbatim": {
+    "tool": "built-in ImageGen",
+    "mode": "edit / complete style redesign",
+    "owner_request": "Try a different style",
+    "prompt": "Use case ads-marketing, style-transfer redesign of the attached existing educational single-image post. EDIT TARGET is the attached original; its exact message and hook must survive. Owner note: Try a different style. Rebuild composition completely in Swiss monochrome print/digital design: optical white and pure black only, confident extra-heavy condensed sans-serif, disciplined asymmetric grid, razor-sharp typography, generous white space, technical file-name microtypography enlarged for phone reading. No serif, beige parchment, burgundy, retro folders, wax seals or paper grain. This should feel like a striking contemporary design-studio poster, polished and original, not a screenshot or generic website. Portrait 4:5 target 1080x1350, match existing 1122x1402 proportions. Huge hook at top, black on white, line breaks chosen artfully: 'Export one copy without the captions.' Supporting exact line, comfortably readable: 'Burned-in text becomes part of the video image.' Middle teaching visual: two equal-weight black cinematic video frames side-by-side, abstract white triangular landscape motif SAME in both frames; the right frame has two clear white subtitle bars overlaid, left has none. No realistic people or scene. A crisp white document tab overlapping the bottom of EACH video frame carries its exact filename in black: left 'lesson-clean.mp4', right 'lesson-captioned.mp4'. Use practical readable type and make room for each filename without cutting or abbreviating it. Above this pair: 'Keep both versions.' and clearly visible 'Example'. Under each respective frame, equal-sized exact labels: 'No captions' and 'Captions in video'. A small bold rule joins the pair visually to indicate versions of one source, not opposing choices; do not add labels, arrows, numerals or icons that imply discard/publish. Lower body text, comfortable size: 'Keep the project and editable captions too.' Bottom CTA in a restrained black horizontal band with white type: 'Save for your next export.' Plain readable footer 'Source: Adobe Help'. All provided strings once, spelled exactly, same meaning and one save CTA. Keep text within safe outer margins, footers fully inside. No extra words, chapter numbers, page numbers, Cover option labels, logos, wordmarks, DealDock name in any case, substitute branding, faces, mascots, prices, fake results, yellow/orange or any chromatic accent. No glow, gradients, glass cards or mockups. Deliver one finished postable image, not cover options or a preview board.",
+    "original": "C:\\Users\\Nahush Patel\\.codex\\generated_images\\01a23cab-395d-7d52-9d85-22ca776e7136\\exec-7b7f3e0f-45d0-4b2c-bac4-d4b326d9c100.png",
+    "edit_target": "D:/Documents/ChatGPT/DealDock/artifacts/social/2026-12-13_clean-caption-export/publish/slide-01.png",
+    "reference_specimen": "C:/Users/Nahush Patel/.claude/skills/huashu-design/assets/style-specimens/web/19-swiss-monochrome.jpg",
+    "specimen_role": "Inspected for design grammar; not an edit target or copied content",
+    "style_no": 79,
+    "parent_exact_prompt_record": "../2026-12-13_clean-caption-export/generated-assets.json",
+    "saved_favourite_reuse": false,
+    "liked": false,
+    "native_dimensions": [
+      1122,
+      1402
+    ]
+  },
+  "references": [
+    "parent-cover.png",
+    "revision.png"
+  ],
+  "palette": "pure black / optical white",
+  "type": "heavy condensed grotesk, technical filename labels",
+  "composition": "asymmetric headline and paired movie frames",
+  "texture": "clean flat ink; no parchment",
+  "liked": false,
+  "reuse": "Dormant for other posts; only on explicit owner request, never automatically"
+}

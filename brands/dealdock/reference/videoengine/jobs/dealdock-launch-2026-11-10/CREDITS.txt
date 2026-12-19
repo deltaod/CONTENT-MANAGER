@@ -1,0 +1,27 @@
+DealDock
+User project: E:/Codex/Workspaces/DealDock/DealDock/src/app/apple-icon.png
+User-authorized DealDock brand asset
+
+
+Coffee or Tea by Michael Ramir C. / Mixkit #1168
+https://mixkit.co/free-stock-music/electronica/
+Mixkit Stock Music Free License
+https://mixkit.co/license/modal/musicFree/
+
+Whoosh by qubodup / Freesound
+https://freesound.org/people/qubodup/sounds/60013/
+CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Classic Click by adh.dreaming / Freesound
+https://freesound.org/people/adh.dreaming/sounds/671105/
+CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Eric / Eleven v4, ElevenLabs
+https://elevenlabs.io/
+Generated through user-authorized account; commercial publication subject to account entitlement and ElevenLabs terms
+https://elevenlabs.io/terms-of-use
+
+Sound-pass workflow credit: Voxyz_ai / https://x.com/Voxyz_ai/status/2109358372873183564
+No standalone Mixkit music included in editable source package.

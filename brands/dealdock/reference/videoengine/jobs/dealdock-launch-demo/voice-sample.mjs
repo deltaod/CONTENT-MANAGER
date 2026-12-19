@@ -1,0 +1,15 @@
+import {existsSync,writeFileSync} from 'node:fs';
+const key=process.env.ELEVENLABS_API_KEY;
+if(!key?.trim()) throw Error('ELEVENLABS_API_KEY is not configured.');
+const headers={'xi-api-key':key};
+const voices=await fetch('https://api.elevenlabs.io/v2/voices?page_size=30',{headers,signal:AbortSignal.timeout(30000)});
+if(!voices.ok)throw Error(`Voice lookup failed: HTTP ${voices.status}`);
+const data=await voices.json();
+const voice=data.voices?.find(v=>/english/i.test(JSON.stringify(v.labels||{})))||data.voices?.[0];
+if(!voice)throw Error('No account voices available.');
+const path='public/jobs/dealdock-launch-demo/voice-sample.mp3';
+if(existsSync(path))throw Error('Voice sample already exists; choose a new output filename.');
+const result=await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice.voice_id)}?output_format=mp3_44100_128`,{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({text:'Some DMs mean business. Meet DealDock.',model_id:'eleven_multilingual_v2'}),signal:AbortSignal.timeout(120000)});
+if(!result.ok)throw Error(`Voice generation failed: HTTP ${result.status}`);
+writeFileSync(path,Buffer.from(await result.arrayBuffer()),{flag:'wx'});
+console.log(`Voice sample created: ${voice.name}`);

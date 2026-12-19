@@ -1,0 +1,117 @@
+{
+  "language": "en",
+  "languageProbability": 1,
+  "duration": 12.08,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.78,
+      "text": "A collab?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.22,
+          "word": "A"
+        },
+        {
+          "start": 0.22,
+          "end": 0.78,
+          "word": "collab?"
+        }
+      ]
+    },
+    {
+      "start": 2.26,
+      "end": 4.44,
+      "text": "Ooh, what's inside?",
+      "words": [
+        {
+          "start": 2.26,
+          "end": 3.06,
+          "word": "Ooh,"
+        },
+        {
+          "start": 3.64,
+          "end": 4.04,
+          "word": "what's"
+        },
+        {
+          "start": 4.04,
+          "end": 4.44,
+          "word": "inside?"
+        }
+      ]
+    },
+    {
+      "start": 5.24,
+      "end": 5.94,
+      "text": "A sticker.",
+      "words": [
+        {
+          "start": 5.24,
+          "end": 5.64,
+          "word": "A"
+        },
+        {
+          "start": 5.64,
+          "end": 5.94,
+          "word": "sticker."
+        }
+      ]
+    },
+    {
+      "start": 7.56,
+      "end": 10.44,
+      "text": "Next time, I'm asking about the budget.",
+      "words": [
+        {
+          "start": 7.56,
+          "end": 8.36,
+          "word": "Next"
+        },
+        {
+          "start": 8.36,
+          "end": 8.72,
+          "word": "time,"
+        },
+        {
+          "start": 9.12,
+          "end": 9.3,
+          "word": "I'm"
+        },
+        {
+          "start": 9.3,
+          "end": 9.64,
+          "word": "asking"
+        },
+        {
+          "start": 9.64,
+          "end": 9.9,
+          "word": "about"
+        },
+        {
+          "start": 9.9,
+          "end": 10.1,
+          "word": "the"
+        },
+        {
+          "start": 10.1,
+          "end": 10.44,
+          "word": "budget."
+        }
+      ]
+    },
+    {
+      "start": 11.44,
+      "end": 11.96,
+      "text": "Politely.",
+      "words": [
+        {
+          "start": 11.44,
+          "end": 11.96,
+          "word": "Politely."
+        }
+      ]
+    }
+  ]
+}

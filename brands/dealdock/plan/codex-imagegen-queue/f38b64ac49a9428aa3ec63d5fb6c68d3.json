@@ -1,0 +1,40 @@
+{
+  "id": "f38b64ac49a9428aa3ec63d5fb6c68d3",
+  "kind": "revision",
+  "piece": "2026-12-13_clean-caption-export-v2",
+  "details": {
+    "requests": [
+      "Try a different style"
+    ]
+  },
+  "target_thread_id": "01a23cab-395d-7d52-9d85-22ca776e7136",
+  "created_at": "2026-12-13T20:19:26",
+  "status": "superseded by owner rejection",
+  "resume_warning": true,
+  "chat_busy": true,
+  "build_piece": "2026-12-13_clean-caption-export-v3",
+  "build_stage": "four fresh standalone redesign choices; final image after selection",
+  "started_at": "2026-12-13T20:20:52.7246914+05:30",
+  "delivery": {
+    "piece": "2026-12-13_clean-caption-export-v3",
+    "kind": "covers",
+    "card_message_id": 866,
+    "url": "https://t.me/c/5915224441/2/866",
+    "status": "awaiting owner style choice",
+    "option_album_attempt": {
+      "started_at": "2026-12-13T20:25:58.588289+05:30",
+      "status": "delivered"
+    },
+    "option_album_message_ids": [
+      868,
+      869,
+      870,
+      871
+    ]
+  },
+  "cover_options_delivered_at": "2026-12-13T20:27:59.445962+05:30",
+  "completed_at": null,
+  "final_image_count": 1,
+  "owner_review": "style selection pending; no final approval or publication",
+  "next_request": "6b269c57846342c28cab3d7770c59acb"
+}

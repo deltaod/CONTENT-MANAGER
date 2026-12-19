@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet DealDock Carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#191D1B; --yellow:#F9D84A; --purple:#7B5CFA; --igblue:#0095F6;
+    --page:#F2F1EC; --text:#191D1B; --muted:#5d625f; --card:#fff; --line:#dcdad2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#101211; --text:#ECEDEA; --muted:#a2a7a4; --card:#1c1f1e; --line:#2d312f; } }
+  :root[data-theme="dark"] { --page:#101211; --text:#ECEDEA; --muted:#a2a7a4; --card:#1c1f1e; --line:#2d312f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font-family:Inter, system-ui, sans-serif; line-height:1.5; }
+  main { max-width:1200px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:28px; font-weight:900; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 24px; max-width:780px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:26px; }
+  figure { margin:0; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:10px; }
+  figcaption b { color:var(--text); }
+
+  .slide { position:relative; aspect-ratio:4/5; border-radius:12px; overflow:hidden; padding:12% 8% 10%; display:flex; flex-direction:column; justify-content:center; gap:2.4cqw; container-type:inline-size; box-shadow:0 6px 22px rgba(0,0,0,.13); }
+  .ct { position:absolute; top:4.5%; left:8%; right:8%; display:flex; justify-content:space-between; font-size:3.3cqw; font-weight:700; opacity:.6; }
+  .ink{background:var(--ink);color:#fff} .yel{background:var(--yellow);color:var(--ink)} .pur{background:var(--purple);color:#fff} .wht{background:#fff;color:var(--ink)}
+  .xl{font-size:12.5cqw;font-weight:900;line-height:1;letter-spacing:-.025em;margin:0}
+  .l{font-size:9.5cqw;font-weight:900;line-height:1.04;letter-spacing:-.015em;margin:0}
+  .m{font-size:6.4cqw;font-weight:800;line-height:1.12;margin:0}
+  .s{font-size:4.5cqw;font-weight:600;line-height:1.32;margin:0}
+  .xs{font-size:3.2cqw;opacity:.7;margin:0}
+  .hy{color:var(--yellow)}
+  .lbl{align-self:flex-start;font-size:2.8cqw;font-weight:800;padding:.6cqw 2cqw;border-radius:99px;background:rgba(127,127,127,.18)}
+  .swipe{position:absolute;bottom:5%;right:8%;font-size:3.4cqw;font-weight:800;opacity:.75}
+
+  /* realistic Instagram inbox */
+  .ig{background:#fff;color:#000;border-radius:3cqw;overflow:hidden;border:1px solid #e9e9e9;font-size:3.3cqw}
+  .ig-top{display:flex;justify-content:space-between;align-items:center;padding:2.6cqw 3.4cqw 1.6cqw;font-weight:800;font-size:4.2cqw}
+  .ig-tabs{display:flex;gap:4cqw;padding:0 3.4cqw 1.6cqw;font-weight:700;font-size:3.2cqw}
+  .ig-tabs span:last-child{color:#737373;font-weight:600}
+  .ig-row{display:flex;gap:2.6cqw;align-items:center;padding:1.2cqw 3.4cqw}
+  .av{width:7.4cqw;height:7.4cqw;border-radius:50%;flex:none}
+  .who{flex:1;min-width:0;line-height:1.25}
+  .who b{display:block;font-weight:700;font-size:3.3cqw}
+  .who span{display:block;color:#737373;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:3.1cqw}
+  .unread .who span{color:#000;font-weight:700}
+  .dot{width:2cqw;height:2cqw;border-radius:50%;background:var(--igblue);flex:none}
+  .ig-row.deal{background:#FFF6CC}
+  .more{text-align:center;color:#737373;font-size:2.8cqw;padding:.6cqw 0 1cqw}
+
+  /* chat bubble */
+  .chat{background:#fff;color:#000;border-radius:3cqw;padding:3cqw;border:1px solid #e9e9e9}
+  .chat-h{display:flex;align-items:center;gap:2.4cqw;font-weight:700;font-size:3.6cqw;margin-bottom:2.4cqw}
+  .bub{background:#EFEFEF;border-radius:4.5cqw;padding:2.4cqw 3.6cqw;font-size:3.8cqw;font-weight:500;max-width:90%;line-height:1.3}
+  .stamp{text-align:center;color:#737373;font-size:2.8cqw;margin:1.6cqw 0}
+
+  /* product preview */
+  .app{background:#fff;color:var(--ink);border-radius:3cqw;padding:2.8cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25)}
+  .app-h{display:flex;align-items:center;gap:2cqw;font-weight:800;font-size:3.6cqw;margin-bottom:1.8cqw}
+  .badge{display:inline-flex;align-items:center;gap:1.4cqw;background:var(--yellow);color:var(--ink);font-weight:800;font-size:3.2cqw;padding:1cqw 2.4cqw;border-radius:99px}
+  .badge.p{background:#ECE7FF;color:#4B33C7}
+  .app-msg{font-size:3.3cqw;margin:1.8cqw 0;padding:2cqw;background:#F6F6F4;border-radius:2cqw;line-height:1.3}
+  .draft{font-size:3.3cqw;border:1.5px dashed #c9c6bb;border-radius:2cqw;padding:2.2cqw;line-height:1.35}
+  .draft b{display:block;font-size:2.8cqw;opacity:.6;margin-bottom:.8cqw}
+  .btns{display:flex;gap:2cqw;margin-top:2cqw}
+  .btn{flex:1;text-align:center;font-weight:800;font-size:3.4cqw;padding:2cqw;border-radius:2cqw;border:1.5px solid var(--ink)}
+  .btn.go{background:var(--ink);color:var(--yellow)}
+  .key{background:var(--yellow);color:var(--ink);padding:0 2.4cqw;border-radius:2cqw}
+  .logo{width:13cqw;height:13cqw}
+
+  .notes{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:14px}
+  .card h2{font-size:16px;margin:0 0 10px}
+  .card ul,.card ol{padding-left:20px;margin:0}
+  .card li{margin-bottom:6px}
+  pre{white-space:pre-wrap;font-family:inherit;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Meet DealDock carousel, v3</h1>
+  <p class="sub">6 slides, 1080 x 1350. Rebuilt from the review: an emotional hook, a realistic inbox, the product shown instead of described, a trust slide with one idea, and one call to action. Layout is a guide for the final images.</p>
+
+  <div class="grid">
+    <!-- 1 -->
+    <figure>
+      <div class="slide ink">
+        <div class="ct"><span>DealDock</span><span>1/6</span></div>
+        <p class="xl">You might have lost a paid brand deal today.</p>
+        <p class="m hy" style="margin-top:2cqw">And you don't even know it.</p>
+        <span class="swipe">Swipe →</span>
+      </div>
+      <figcaption><b>Hook.</b> Fear of a loss you can't see. No money amount (see notes).</figcaption>
+    </figure>
+
+    <!-- 2 -->
+    <figure>
+      <div class="slide wht">
+        <div class="ct"><span>DealDock</span><span>2/6</span></div>
+        <span class="lbl">Sample chat</span>
+        <div class="ig">
+          <div class="ig-top"><span>your.handle ⌄</span><span>✎</span></div>
+          <div class="ig-tabs"><span>Primary</span><span>General</span><span>Requests (47)</span></div>
+          <div class="ig-row unread"><div class="av" style="background:linear-gradient(135deg,#f9ce34,#ee2a7b)"></div><div class="who"><b>riya.makes</b><span>Love your content 😍😍 · 2m</span></div><div class="dot"></div></div>
+          <div class="ig-row unread"><div class="av" style="background:#9ad0f5"></div><div class="who"><b>aman_vlogs</b><span>Heyyy · 5m</span></div><div class="dot"></div></div>
+          <div class="ig-row"><div class="av" style="background:#c7c7c7"></div><div class="who"><b>promo.page.99</b><span>Promotion available 🚀 DM now · 11m</span></div></div>
+          <div class="ig-row"><div class="av" style="background:#f5b28a"></div><div class="who"><b>bestie_k</b><span>check my reel pls · 1h</span></div></div>
+          <div class="more">⋯ 22 more chats ⋯</div>
+          <div class="ig-row deal"><div class="av" style="background:var(--purple)"></div><div class="who"><b>glowco.brand</b><span>We'd love to collaborate. What's your rate? · 1d</span></div></div>
+        </div>
+        <p class="s" style="font-size:4cqw">Somewhere between the compliments and the spam, there was a paid opportunity.</p>
+      </div>
+      <figcaption><b>Relatable problem.</b> Looks like a real Instagram inbox, so people recognise their own.</figcaption>
+    </figure>
+
+    <!-- 3 -->
+    <figure>
+      <div class="slide ink">
+        <div class="ct"><span>DealDock</span><span>3/6</span></div>
+        <p class="l">4 days later...</p>
+        <span class="lbl">Sample chat</span>
+        <div class="chat">
+          <div class="chat-h"><div class="av" style="background:var(--purple);width:7cqw;height:7cqw"></div>glowco.brand</div>
+          <div class="bub">We'd love to collaborate. What's your rate?</div>
+          <div class="stamp">4 days later</div>
+          <div class="bub">Sorry, we've already selected another creator.</div>
+        </div>
+        <p class="m" style="margin-top:2cqw">Good content. <span class="hy">Bad timing.</span></p>
+      </div>
+      <figcaption><b>Emotional peak.</b> Kept simple: the same chat, four days apart.</figcaption>
+    </figure>
+
+    <!-- 4 -->
+    <figure>
+      <div class="slide yel">
+        <div class="ct"><span>DealDock</span><span>4/6</span></div>
+        <p class="m" style="font-size:8cqw">Meet DealDock.</p>
+        <span class="lbl">Product preview · sample data</span>
+        <div class="app">
+          <div class="app-h"><svg class="logo" style="width:7cqw;height:7cqw" viewBox="56 53 192 192"><rect x="74" y="71" width="145" height="145" rx="40" fill="#191d1b"/><path fill="#f9d84a" fill-rule="evenodd" d="M163.5 90h23.5v96h-23v-10.5c-5.3 8.1-12.2 12.2-21.9 12.2-18.9 0-29.8-14.3-29.8-37.8 0-23.7 11-38.3 30.1-38.3 8.7 0 15.8 3.8 21.1 11.6V90Zm-13.2 38.8c-8.9 0-14 7.6-14 21.1 0 13.4 5.1 20.5 14 20.5 8.9 0 14-7.5 14-20.8 0-13.2-5.1-20.8-14-20.8Z"/></svg>DealDock</div>
+          <span class="badge">● Opportunity detected</span> <span class="badge p">Brand collaboration</span>
+          <div class="app-msg"><b>glowco.brand</b> · We'd love to collaborate. What's your rate?</div>
+          <div class="draft"><b>Reply draft ready</b>Hi! Thanks for reaching out. Could you share the deliverables, timeline and budget?</div>
+          <div class="btns"><span class="btn">Edit</span><span class="btn go">Review reply</span></div>
+        </div>
+        <p class="m">Less noise. More opportunities.</p>
+      </div>
+      <figcaption><b>The solution, shown.</b> A product card instead of three lines of text. Labelled as a preview.</figcaption>
+    </figure>
+
+    <!-- 5 -->
+    <figure>
+      <div class="slide pur">
+        <div class="ct"><span>DealDock</span><span>5/6</span></div>
+        <p class="l">Your inbox.<br>Your voice.<br>Your control.</p>
+        <div class="btns" style="max-width:70%"><span class="btn go" style="border-color:var(--yellow);background:var(--yellow);color:var(--ink)">✓ Approve &amp; send</span></div>
+        <p class="m hy" style="margin-top:2cqw">Nothing sends without your approval.</p>
+        <p class="s">We do the sorting. You stay in charge.</p>
+      </div>
+      <figcaption><b>Trust.</b> One idea: freedom and control, not a comparison with bots.</figcaption>
+    </figure>
+
+    <!-- 6 -->
+    <figure>
+      <div class="slide ink">
+        <div class="ct"><span>DealDock</span><span>6/6</span></div>
+        <svg class="logo" viewBox="56 53 192 192"><rect x="74" y="71" width="145" height="145" rx="40" fill="#f9d84a"/><path fill="#191d1b" fill-rule="evenodd" d="M163.5 90h23.5v96h-23v-10.5c-5.3 8.1-12.2 12.2-21.9 12.2-18.9 0-29.8-14.3-29.8-37.8 0-23.7 11-38.3 30.1-38.3 8.7 0 15.8 3.8 21.1 11.6V90Zm-13.2 38.8c-8.9 0-14 7.6-14 21.1 0 13.4 5.1 20.5 14 20.5 8.9 0 14-7.5 14-20.8 0-13.2-5.1-20.8-14-20.8Z"/></svg>
+        <p class="l">Your next deal deserves a reply.</p>
+        <p class="l" style="margin-top:3cqw">Comment <span class="key">PILOT</span></p>
+        <p class="s">Get early access.</p>
+      </div>
+      <figcaption><b>One action.</b> Only "Comment PILOT". No follow, save or share asks.</figcaption>
+    </figure>
+  </div>
+
+  <section class="notes">
+    <div class="card">
+      <h2>Caption</h2>
+<pre>Imagine losing a paid brand deal because you replied too late. 💸
+
+Not because of your content.
+Not because of your followers.
+Just because the message got buried.
+
+That's why we're building DealDock.
+
+Less inbox chaos. More opportunities. Always in your control.
+
+Comment PILOT to get early access. 🚀
+
+#dealdock #creatoreconomy #branddeals #contentcreator #creatortips</pre>
+    </div>
+    <div class="card">
+      <h2>Where I changed the review's suggestions</h2>
+      <ul>
+        <li><b>No "₹25,000".</b> DealDock's rules say no money amounts, and an invented figure reads like a claim. "A paid brand deal" keeps the fear. Say the word if you want the amount back.</li>
+        <li><b>"We do the sorting" instead of "AI does the boring work".</b> The research found creators are tired of AI hype; control lands better.</li>
+        <li><b>Mascot left out for now.</b> You removed it from the reel. I can add it on slides 1, 3 and 4 (worried, sad, relieved) if you want it in carousels.</li>
+        <li><b>Product card is a mock-up</b>, labelled "Product preview, sample data". A real screenshot is better once the app screen is ready.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Check before posting</h2>
+      <ul>
+        <li>Someone answers PILOT comments by hand the same day.</li>
+        <li>"Your voice": drafts must match the creator's tone today, or change slide 5 to "Your inbox. Your reply. Your control."</li>
+        <li>Pin this post to the profile as the intro.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

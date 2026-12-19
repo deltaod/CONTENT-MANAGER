@@ -1,0 +1,500 @@
+{
+  "file": "C:\\Users\\Nahush Patel\\Desktop\\VIDEO EDITOR\\motion-studio\\src\\clients\\dealdock\\reference\\reels-2026-11-25\\r2-faceless-edit.mp4",
+  "flags": [
+    {
+      "level": "info",
+      "text": "No cut in the first 3 s. Fine only if the frame itself keeps changing."
+    },
+    {
+      "level": "warn",
+      "text": "Freeze frames at 11.23s."
+    },
+    {
+      "level": "warn",
+      "text": "Freeze frames at 21.30s."
+    },
+    {
+      "level": "warn",
+      "text": "Freeze frames at 24.50s."
+    },
+    {
+      "level": "warn",
+      "text": "True peak 0.97 dBTP is above -1 dBTP."
+    }
+  ],
+  "technical": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "duration": 26.42,
+    "videoCodec": "h264",
+    "pixFmt": "yuv420p",
+    "audioCodec": "aac"
+  },
+  "pacing": {
+    "shots": 1,
+    "cuts": [],
+    "averageShotSeconds": 26.42,
+    "longestShot": {
+      "start": 0.0,
+      "seconds": 26.42
+    },
+    "cutsPerTenSeconds": 0.0
+  },
+  "motion": {
+    "firstMotionSeconds": 0.1,
+    "energyPerSecond": [
+      4.83,
+      5.43,
+      8.53,
+      7.2,
+      1.64,
+      1.66,
+      4.54,
+      0.82,
+      0.81,
+      0.63,
+      0.33,
+      1.49,
+      0.2,
+      1.3,
+      0.89,
+      0.73,
+      0.71,
+      0.57,
+      0.25,
+      0.9,
+      0.66,
+      1.44,
+      0.25,
+      1.82,
+      1.3,
+      0.05,
+      0.04
+    ],
+    "staticStretches": []
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 26.42,
+      "frame": "shot-01-000.0s.jpg",
+      "text": "Aren'tloud",
+      "faces": [],
+      "brightness": 0.99,
+      "sharpness": 42.9,
+      "palette": [
+        "#FEFEFE",
+        "#AFAFAF",
+        "#656565"
+      ]
+    }
+  ],
+  "defects": {
+    "black": [],
+    "freeze": [
+      11.23,
+      21.3,
+      24.5
+    ]
+  },
+  "loudness": {
+    "integratedLUFS": -14.22,
+    "truePeakDbTP": 0.97,
+    "rangeLU": 4.3
+  },
+  "music": {
+    "tempoBPM": 98.7,
+    "beats": 39,
+    "beatTimes": [
+      1.18,
+      1.73,
+      2.34,
+      2.98,
+      3.58,
+      4.16,
+      4.74,
+      5.31,
+      5.89,
+      6.43,
+      6.98,
+      7.65,
+      8.29,
+      8.9,
+      9.54,
+      10.14,
+      10.78,
+      11.42,
+      12.03,
+      12.64,
+      13.31,
+      13.86,
+      14.43,
+      15.04,
+      15.68,
+      16.29,
+      16.96,
+      17.66,
+      18.34,
+      18.98,
+      19.68,
+      20.32,
+      20.9,
+      21.57,
+      22.21,
+      22.88,
+      23.49,
+      24.13,
+      24.67
+    ],
+    "strongOnsets": [
+      0.1,
+      0.29,
+      0.38,
+      0.42,
+      0.67,
+      0.9,
+      1.09,
+      1.15,
+      1.41,
+      1.54,
+      1.7,
+      1.73,
+      1.92,
+      2.18,
+      2.21,
+      2.34,
+      2.37,
+      2.53,
+      2.66,
+      2.88,
+      3.26,
+      3.39,
+      3.55,
+      3.58,
+      3.87,
+      3.9,
+      4.45,
+      4.51,
+      4.74,
+      4.83,
+      4.96,
+      5.12,
+      5.31,
+      5.34,
+      5.47,
+      5.5,
+      5.7,
+      5.73,
+      5.89,
+      5.92,
+      6.14,
+      6.46,
+      6.5,
+      6.66,
+      6.82,
+      6.98,
+      7.01,
+      7.14,
+      7.42,
+      7.65,
+      7.74,
+      7.78,
+      8.06,
+      8.29,
+      8.32,
+      8.48,
+      8.64,
+      8.67,
+      8.9,
+      9.06,
+      9.09,
+      9.25,
+      9.5,
+      9.54,
+      9.7,
+      9.73,
+      9.86,
+      10.02,
+      10.14,
+      10.37,
+      10.53,
+      10.66,
+      10.88,
+      11.14,
+      11.94,
+      12.03,
+      12.19,
+      12.35,
+      12.38,
+      12.42,
+      12.58,
+      12.61,
+      13.06,
+      13.31,
+      13.34,
+      13.86,
+      13.89,
+      14.08,
+      14.27,
+      14.3,
+      14.43,
+      14.59,
+      14.69,
+      14.72,
+      15.04,
+      15.33,
+      15.36,
+      15.55,
+      15.68,
+      15.78,
+      15.81,
+      15.94,
+      16.1,
+      16.26,
+      16.29,
+      16.42,
+      16.58,
+      16.61,
+      16.74,
+      16.8,
+      16.83,
+      16.96,
+      16.99,
+      17.12,
+      17.15,
+      17.25,
+      17.28,
+      17.66,
+      17.82,
+      17.86,
+      18.02,
+      18.05,
+      18.3,
+      18.34,
+      18.46,
+      18.69,
+      18.72,
+      18.98,
+      19.1,
+      19.14,
+      19.3,
+      19.33,
+      19.49,
+      19.68,
+      19.71,
+      19.9,
+      20.32,
+      20.35,
+      20.7,
+      20.9,
+      21.06,
+      21.09,
+      21.22,
+      21.57,
+      21.73,
+      21.82,
+      21.98,
+      22.02,
+      22.21,
+      22.46,
+      22.59,
+      22.69,
+      22.88,
+      23.33,
+      23.71,
+      23.74,
+      23.9,
+      24.13,
+      24.64,
+      24.67,
+      25.34
+    ],
+    "levelPerSecondDb": [
+      -18.8,
+      -19.9,
+      -17.8,
+      -19.9,
+      -17.7,
+      -19.0,
+      -18.5,
+      -16.4,
+      -17.8,
+      -16.0,
+      -16.5,
+      -16.8,
+      -16.8,
+      -19.5,
+      -22.3,
+      -21.3,
+      -18.2,
+      -20.5,
+      -18.8,
+      -20.2,
+      -20.0,
+      -20.0,
+      -17.0,
+      -21.0,
+      -44.2,
+      -61.4,
+      -91.7
+    ],
+    "silences": []
+  },
+  "speech": {
+    "firstWordSeconds": 0.0,
+    "words": 55,
+    "wordsPerSecond": 2.3,
+    "spokenShare": 0.77,
+    "first3Seconds": "Attention is expensive because every second your audience",
+    "lastLine": "They make decisions feel effortless because clarity isn't an advantage, it's leverage.",
+    "text": "Attention is expensive because every second your audience spends trying to understand your message is a second of losing prospects, losing momentum, and losing opportunities. The brands leading the market aren't louder, they're clearer, sharper, more intentional. They remove friction, they accelerate understanding. They make decisions feel effortless because clarity isn't an advantage, it's leverage."
+  },
+  "voiceEmotion": [
+    {
+      "start": 0.0,
+      "end": 5.74,
+      "text": "Attention is expensive because every second your audience spends trying to understand your message",
+      "label": "angry/intense",
+      "score": 0.79,
+      "second": "neutral"
+    },
+    {
+      "start": 5.74,
+      "end": 10.92,
+      "text": "is a second of losing prospects, losing momentum, and losing opportunities.",
+      "label": "angry/intense",
+      "score": 0.77,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 11.26,
+      "end": 15.92,
+      "text": "The brands leading the market aren't louder, they're clearer, sharper, more intentional.",
+      "label": "angry/intense",
+      "score": 0.81,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 16.22,
+      "end": 18.82,
+      "text": "They remove friction, they accelerate understanding.",
+      "label": "angry/intense",
+      "score": 0.92,
+      "second": "happy/energetic"
+    },
+    {
+      "start": 19.22,
+      "end": 23.88,
+      "text": "They make decisions feel effortless because clarity isn't an advantage, it's leverage.",
+      "label": "angry/intense",
+      "score": 0.88,
+      "second": "neutral"
+    }
+  ],
+  "soundCharacter": [
+    {
+      "start": 0.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.51
+        ],
+        [
+          "a person speaking clearly",
+          0.25
+        ],
+        [
+          "Indian or Bollywood style music",
+          0.05
+        ]
+      ]
+    },
+    {
+      "start": 5.0,
+      "top": [
+        [
+          "Indian or Bollywood style music",
+          0.39
+        ],
+        [
+          "a person speaking over loud music",
+          0.31
+        ],
+        [
+          "a person speaking clearly",
+          0.06
+        ]
+      ]
+    },
+    {
+      "start": 10.0,
+      "top": [
+        [
+          "a person speaking over loud music",
+          0.45
+        ],
+        [
+          "a person speaking clearly",
+          0.4
+        ],
+        [
+          "lo-fi chill music",
+          0.05
+        ]
+      ]
+    },
+    {
+      "start": 15.0,
+      "top": [
+        [
+          "a person speaking clearly",
+          0.51
+        ],
+        [
+          "a person speaking over loud music",
+          0.32
+        ],
+        [
+          "lo-fi chill music",
+          0.09
+        ]
+      ]
+    },
+    {
+      "start": 20.0,
+      "top": [
+        [
+          "a person speaking clearly",
+          0.62
+        ],
+        [
+          "a person speaking over loud music",
+          0.21
+        ],
+        [
+          "lo-fi chill music",
+          0.06
+        ]
+      ]
+    },
+    {
+      "start": 25.0,
+      "top": [
+        [
+          "notification pop or chime",
+          0.43
+        ],
+        [
+          "click or tap sound effect",
+          0.34
+        ],
+        [
+          "lo-fi chill music",
+          0.08
+        ]
+      ]
+    }
+  ]
+}

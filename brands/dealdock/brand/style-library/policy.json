@@ -1,0 +1,9 @@
+{
+  "save": "exact original prompt plus reference on explicit like or owner selection",
+  "reuse": "only on explicit user request for that saved style",
+  "automatic_reuse": false,
+  "cooldown_reuse": false,
+  "new_posts": "fresh directions",
+  "same_carousel": "keep the selected look consistent",
+  "unselected_options": "not marked as liked"
+}

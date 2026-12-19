@@ -1,0 +1,18 @@
+{
+  "assets": [],
+  "requiredFields": [
+    "id",
+    "path",
+    "kind",
+    "sourceUrl",
+    "author",
+    "license",
+    "licenseUrl",
+    "verifiedOn",
+    "allowedUse",
+    "attribution",
+    "redistributionAllowed",
+    "sha256"
+  ],
+  "note": "Record original assets as original and user assets as user-provided; verify external licences for the actual use."
+}

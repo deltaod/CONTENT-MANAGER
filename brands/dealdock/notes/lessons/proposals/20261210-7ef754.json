@@ -1,0 +1,8 @@
+{
+  "id": "20261210-7ef754",
+  "ts": "2026-12-10T23:30:17",
+  "tag": "pitfall",
+  "lesson": "Do not use browser or computer-use automation to post or engage on X, Threads or LinkedIn, because all three platforms ban it. Use only official APIs, and extending the 28 Nov posting exception to those platforms needs the founder's OK first.",
+  "target": "claude_md",
+  "status": "pending"
+}

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="940" viewBox="0 0 1254 940" role="img" aria-label="Dock: smiling purple ray mascot wearing goggles">
+  <title>Dock mascot — editable SVG</title>
+  <defs>
+    <radialGradient id="purple" gradientUnits="userSpaceOnUse" cx="430" cy="235" r="850">
+      <stop offset="0" stop-color="#9959d7"/>
+      <stop offset=".32" stop-color="#8549bd"/>
+      <stop offset=".7" stop-color="#6c329f"/>
+      <stop offset="1" stop-color="#502377"/>
+    </radialGradient>
+    <linearGradient id="leftEar" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#a868df"/><stop offset=".46" stop-color="#8644b9"/><stop offset="1" stop-color="#522477"/>
+    </linearGradient>
+    <linearGradient id="rightEar" x1="1" y1="0" x2="0" y2="1">
+      <stop stop-color="#b071e0"/><stop offset=".5" stop-color="#8640b6"/><stop offset="1" stop-color="#5b2881"/>
+    </linearGradient>
+    <radialGradient id="face" gradientUnits="userSpaceOnUse" cx="605" cy="380" r="630">
+      <stop stop-color="#fff0e7"/><stop offset=".47" stop-color="#f8ded1"/><stop offset=".8" stop-color="#ecc6b7"/><stop offset="1" stop-color="#c8998a"/>
+    </radialGradient>
+    <linearGradient id="leftWing" x1=".18" y1=".1" x2=".77" y2=".95">
+      <stop stop-color="#f5d4bf"/><stop offset=".32" stop-color="#e3bca9"/><stop offset=".72" stop-color="#ca9e88"/><stop offset="1" stop-color="#ae8376"/>
+    </linearGradient>
+    <linearGradient id="rightWing" x1=".8" y1=".05" x2=".28" y2=".96">
+      <stop stop-color="#ffdfca"/><stop offset=".45" stop-color="#e9c2ad"/><stop offset="1" stop-color="#bb8f7e"/>
+    </linearGradient>
+    <linearGradient id="legLeft" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#693399"/><stop offset=".48" stop-color="#7c40af"/><stop offset="1" stop-color="#512376"/>
+    </linearGradient>
+    <linearGradient id="legRight" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8748bd"/><stop offset=".5" stop-color="#7540a8"/><stop offset="1" stop-color="#4d246f"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff8f7"/><stop offset=".43" stop-color="#fff2e8"/><stop offset=".73" stop-color="#f0ddd6"/><stop offset="1" stop-color="#d3aeb0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#68529a"/><stop offset=".35" stop-color="#a98fd5"/><stop offset=".64" stop-color="#d8c0f2"/><stop offset="1" stop-color="#9877c4"/>
+    </linearGradient>
+    <linearGradient id="mouth" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#3c121d"/><stop offset=".43" stop-color="#67202d"/><stop offset="1" stop-color="#bc394b"/>
+    </linearGradient>
+    <linearGradient id="tongue" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d84e60"/><stop offset="1" stop-color="#ff8178"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-250%" width="160%" height="600%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <filter id="goggleShadow" x="-20%" y="-25%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="subtleGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".4" numOctaves="3" seed="4" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feComponentTransfer in="mono" result="faded"><feFuncA type="linear" slope=".085"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="faded" mode="soft-light"/>
+    </filter>
+  </defs>
+
+  <!-- A feathered grounding shadow, with an otherwise transparent canvas. -->
+
+
+  <!-- The two little upright fins, behind the head. -->
+  <path id="left-ear" d="M 386,320 C 363,279 368,214 392,164 C 419,109 469,80 490,85 C 519,89 521,108 514,146 C 508,168 513,184 535,210 L 497,314 Z" fill="url(#leftEar)"/>
+  <path id="right-ear" d="M 727,206 C 741,186 737,168 731,144 C 721,108 732,88 758,85 C 793,78 837,121 855,167 C 876,220 869,280 850,326 L 764,309 Z" fill="url(#rightEar)"/>
+  <path d="M375 290 Q437 229 513 219 L514 245 Q426 267 356 343Z" fill="#532678" opacity=".92"/>
+  <path d="M740 226 Q831 238 883 308 L887 352 Q802 265 746 249Z" fill="#522273" opacity=".9"/>
+
+  <!-- Purple back and wide, gliding wing tips. -->
+  <path id="body" d="M 625,236 C 721,227 799,275 859,344 C 931,410 1021,449 1102,471 C 1150,483 1173,503 1172,528 C 1173,558 1139,580 1083,610 C 1039,636 965,656 898,700 C 857,726 824,755 807,781 C 807,828 810,856 785,873 C 763,891 701,889 684,869 C 670,851 664,816 651,791 Q 627,786 607,792 C 583,811 579,853 559,869 C 538,887 470,890 449,871 C 429,853 428,815 432,776 C 406,750 364,721 306,693 C 244,663 182,635 119,600 C 79,579 65,561 67,529 C 68,500 90,480 143,466 C 247,438 309,417 376,360 C 435,302 519,241 625,236 Z" fill="url(#purple)"/>
+
+  <!-- Lower wing membranes: shaded to give the swept-up 3-D ray fin. -->
+  <path id="left-underside" d="M 96,546 C 118,512 156,512 206,518 C 271,525 328,573 373,631 C 406,672 431,712 459,755 C 383,730 300,699 228,659 C 178,633 137,613 111,597 C 87,582 81,563 96,546 Z" fill="url(#leftWing)"/>
+  <path id="right-underside" d="M 1145,521 C 1108,501 1062,519 1025,538 C 958,571 909,635 853,706 C 825,740 807,756 772,777 C 849,759 965,683 1032,642 C 1082,610 1122,587 1153,562 C 1166,546 1162,533 1145,521 Z" fill="url(#rightWing)"/>
+
+  <!-- Cream face & belly, its top edge forming the distinctive purple 'M'. -->
+  <path id="cream-belly" d="M 96,546 C 129,511 164,512 207,519 C 286,539 343,517 375,482 C 409,443 408,387 456,353 C 494,324 530,332 570,354 C 603,372 624,396 654,397 C 690,396 714,360 746,345 C 783,327 818,345 841,371 C 867,404 863,462 906,490 C 965,532 1016,527 1094,508 C 1134,499 1149,508 1152,522 C 1159,537 1125,569 1095,587 C 1042,623 964,660 907,696 C 846,736 784,774 717,787 C 672,797 625,792 608,793 C 559,792 525,782 479,764 C 415,738 373,704 316,669 C 259,633 174,610 114,592 C 88,578 84,558 96,546 Z" fill="url(#face)"/>
+
+  <!-- Subtle belly contour gives soft plush depth. -->
+  <path d="M 325,668 C 411,721 499,782 606,788 C 706,804 788,773 875,720 C 800,783 727,798 614,795 C 501,789 410,741 325,668Z" fill="#b88e84" opacity=".12"/>
+
+  <!-- Goggles: dark purple head strap, warm ivory rings, lavender lenses. -->
+  <path d="M 349,312 C 375,269 434,233 480,227 L 488,263 C 427,280 380,314 350,351 Z" fill="#4b1c6c"/>
+  <path d="M 778,231 C 816,240 857,263 880,304 L 883,341 C 849,301 823,282 772,267Z" fill="#4d216f"/>
+  <g id="goggles" transform="rotate(-2 638 231)">
+    <path d="M 466,213 C 476,174 512,163 545,165 C 579,166 621,184 633,209 C 642,246 613,279 579,285 C 542,294 492,284 470,263 C 458,249 456,228 466,213Z" fill="#3d2054" opacity=".32" filter="url(#goggleShadow)"/>
+    <path d="M 668,213 C 686,177 718,171 754,173 C 792,173 812,196 813,222 C 820,251 801,277 769,288 C 732,298 695,282 672,260 C 659,247 659,229 668,213Z" fill="#3d2054" opacity=".28" filter="url(#goggleShadow)"/>
+    <!-- bridge -->
+    <path d="M 622,218 C 637,208 655,207 672,218" stroke="#e8d0cb" stroke-width="21" fill="none" stroke-linecap="round"/>
+    <!-- left rim -->
+    <path d="M 468,218 C 472,187 502,171 535,168 C 575,162 605,175 619,193 C 640,213 626,253 605,269 C 586,285 556,292 521,290 C 487,287 460,270 461,243 C 461,233 464,225 468,218Z" fill="url(#rim)"/>
+    <path d="M 484,217 C 492,193 515,185 543,181 C 574,177 595,187 608,205 C 620,226 603,245 589,252 C 561,267 526,272 503,258 C 485,249 476,234 484,217Z" fill="url(#glass)" stroke="#846ab1" stroke-width="2"/>
+    <path d="M 538,184 Q 562,180 575,188 L 521,262 Q 505,258 498,250Z" fill="#f7eaff" opacity=".30"/>
+    <path d="M 580,192 L 600,206 L 558,263 L 536,267Z" fill="#ffffff" opacity=".16"/>
+    <!-- right rim -->
+    <path d="M 670,193 C 690,172 723,165 761,170 C 799,175 813,193 818,222 C 822,247 809,273 780,286 C 749,302 708,289 685,268 C 656,244 650,214 670,193Z" fill="url(#rim)"/>
+    <path d="M 689,205 C 708,182 739,182 761,187 C 787,193 801,213 799,230 C 793,252 775,263 752,267 C 723,266 696,253 686,237 C 680,226 680,216 689,205Z" fill="url(#glass)" stroke="#846ab1" stroke-width="2"/>
+    <path d="M 729,185 L 751,187 L 706,251 Q 695,244 691,234Z" fill="#fff5ff" opacity=".32"/>
+    <path d="M 770,194 L 785,203 L 739,266 L 716,260Z" fill="#ffffff" opacity=".16"/>
+  </g>
+
+  <!-- Eye, tiny catchlight, cheek-high playful wink. -->
+  <path id="open-eye" d="M 515,367 C 488,364 479,388 478,414 C 477,451 489,472 511,473 C 535,475 554,451 554,418 C 553,389 540,368 515,367Z" fill="#2a171e" stroke="#160f15" stroke-width="2"/>
+  <ellipse cx="524" cy="393" rx="13" ry="15" fill="#fffdfa"/>
+  <ellipse cx="518" cy="385" rx="4" ry="5" fill="#ffffff" opacity=".65"/>
+  <path id="wink" d="M 735,419 C 746,388 775,377 794,385 C 809,389 821,400 821,408 C 821,417 813,414 805,406 C 783,390 759,407 744,426 C 736,432 730,429 735,419 Z" fill="#2e1920"/>
+
+  <!-- Smiling open mouth + rosy lower lip/tongue. -->
+  <path id="smile" d="M 602,448 C 612,438 624,443 640,444 C 665,446 678,439 694,443 C 706,450 697,471 690,485 C 682,508 659,517 646,514 C 624,509 606,483 601,460 C 598,454 598,451 602,448Z" fill="url(#mouth)"/>
+  <path d="M 609,476 C 625,463 641,465 654,469 C 669,473 681,472 690,466 C 690,485 678,505 660,512 C 644,519 623,502 609,476Z" fill="url(#tongue)"/>
+  <path d="M 605,446 C 624,449 641,450 657,447 C 670,444 686,441 695,447" fill="none" stroke="#4a1722" stroke-width="4" stroke-linecap="round" opacity=".48"/>
+
+</svg>
